@@ -11,7 +11,6 @@
 -keep public class com.psei.launcher.** extends android.app.Application
 -keep public class com.psei.launcher.** extends android.app.Service
 -keep public class com.psei.launcher.** extends android.content.BroadcastReceiver
--keep public class com.psei.launcher.service.LockAccessibilityService
 -keep public class com.psei.launcher.service.LauncherAdminReceiver
 
 # Keep data models used in serialization or state

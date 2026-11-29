@@ -473,7 +473,6 @@ class AppLimitMonitorService : Service() {
             tryMoveBlockedAppToBackground(keepOverlayVisible = true)
         } else {
             // Fallback when overlay permission wasn't granted yet
-            LockAccessibilityService.goHome()
             val lockoutIntent = Intent(this, MainActivity::class.java).apply {
                 addFlags(
                     Intent.FLAG_ACTIVITY_NEW_TASK or
@@ -494,9 +493,6 @@ class AppLimitMonitorService : Service() {
 
     private fun tryMoveBlockedAppToBackground(keepOverlayVisible: Boolean) {
         dismissOverlayOnHomeResume = !keepOverlayVisible
-        if (LockAccessibilityService.isServiceRunning) {
-            LockAccessibilityService.goHome()
-        }
         try {
             val homeIntent = Intent(this, MainActivity::class.java).apply {
                 addFlags(
@@ -609,7 +605,6 @@ class AppLimitMonitorService : Service() {
         }
 
         dismissOverlayOnHomeResume = true
-        LockAccessibilityService.goHome()
         try {
             val homeIntent = Intent(this, MainActivity::class.java).apply {
                 addFlags(

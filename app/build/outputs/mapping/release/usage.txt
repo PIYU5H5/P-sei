@@ -4412,23 +4412,10 @@ androidx.core.view.PointerIconCompat
 androidx.core.view.ScaleGestureDetectorCompat$Api19Impl
 androidx.core.view.ScaleGestureDetectorCompat
 androidx.core.view.ScrollingView
-androidx.core.view.SoftwareKeyboardControllerCompat$Impl20:
-    void hide()
-    private static synthetic void lambda$show$0(android.view.View)
-    void show()
 androidx.core.view.SoftwareKeyboardControllerCompat$Impl30:
-    private android.view.WindowInsetsController mWindowInsetsController
     void <init>(android.view.WindowInsetsController)
-    void hide()
-    private static synthetic void lambda$hide$0(java.util.concurrent.atomic.AtomicBoolean,android.view.WindowInsetsController,int)
-    void show()
-androidx.core.view.SoftwareKeyboardControllerCompat$Impl:
-    void hide()
-    void show()
 androidx.core.view.SoftwareKeyboardControllerCompat:
     void <init>(android.view.WindowInsetsController)
-    public void hide()
-    public void show()
 androidx.core.view.VelocityTrackerCompat$Api34Impl
 androidx.core.view.VelocityTrackerCompat$VelocityTrackableMotionEventAxis
 androidx.core.view.VelocityTrackerCompat
@@ -4799,7 +4786,6 @@ androidx.core.view.WindowCompat:
     public static final int FEATURE_ACTION_BAR_OVERLAY
     public static final int FEATURE_ACTION_MODE_OVERLAY
     private void <init>()
-    public static androidx.core.view.WindowInsetsControllerCompat getInsetsController(android.view.Window,android.view.View)
     public static android.view.View requireViewById(android.view.Window,int)
 androidx.core.view.WindowInsetsAnimationCompat$BoundsCompat
 androidx.core.view.WindowInsetsAnimationCompat$Callback$DispatchMode
@@ -4839,14 +4825,11 @@ androidx.core.view.WindowInsetsCompat$BuilderImpl:
     void setInsetsIgnoringVisibility(int,androidx.core.graphics.Insets)
     void setVisible(int,boolean)
 androidx.core.view.WindowInsetsCompat$Impl20:
-    public androidx.core.graphics.Insets getInsetsIgnoringVisibility(int)
     protected boolean isTypeVisible(int)
     boolean isVisible(int)
 androidx.core.view.WindowInsetsCompat$Impl30:
-    public androidx.core.graphics.Insets getInsetsIgnoringVisibility(int)
     public boolean isVisible(int)
 androidx.core.view.WindowInsetsCompat$Impl:
-    androidx.core.graphics.Insets getInsetsIgnoringVisibility(int)
     boolean isVisible(int)
 androidx.core.view.WindowInsetsCompat$Type$InsetsType
 androidx.core.view.WindowInsetsCompat$Type:
@@ -4867,15 +4850,12 @@ androidx.core.view.WindowInsetsCompat$Type:
     public static int captionBar()
     public static int ime()
     public static int mandatorySystemGestures()
-    public static int navigationBars()
-    public static int statusBars()
     public static int systemGestures()
     public static int tappableElement()
 androidx.core.view.WindowInsetsCompat$TypeImpl30:
     private void <init>()
 androidx.core.view.WindowInsetsCompat:
     private static final java.lang.String TAG
-    public androidx.core.graphics.Insets getInsetsIgnoringVisibility(int)
     public androidx.core.graphics.Insets getMandatorySystemGestureInsets()
     public int getStableInsetBottom()
     public int getStableInsetLeft()
@@ -4895,12 +4875,7 @@ androidx.core.view.WindowInsetsControllerCompat$Impl20:
     void addOnControllableInsetsChangedListener(androidx.core.view.WindowInsetsControllerCompat$OnControllableInsetsChangedListener)
     void controlWindowInsetsAnimation(int,long,android.view.animation.Interpolator,android.os.CancellationSignal,androidx.core.view.WindowInsetsAnimationControlListenerCompat)
     int getSystemBarsBehavior()
-    void hide(int)
-    private void hideForType(int)
     void removeOnControllableInsetsChangedListener(androidx.core.view.WindowInsetsControllerCompat$OnControllableInsetsChangedListener)
-    void setSystemBarsBehavior(int)
-    void show(int)
-    private void showForType(int)
 androidx.core.view.WindowInsetsControllerCompat$Impl23:
     public boolean isAppearanceLightStatusBars()
 androidx.core.view.WindowInsetsControllerCompat$Impl26:
@@ -4910,23 +4885,17 @@ androidx.core.view.WindowInsetsControllerCompat$Impl30:
     void addOnControllableInsetsChangedListener(androidx.core.view.WindowInsetsControllerCompat$OnControllableInsetsChangedListener)
     void controlWindowInsetsAnimation(int,long,android.view.animation.Interpolator,android.os.CancellationSignal,androidx.core.view.WindowInsetsAnimationControlListenerCompat)
     int getSystemBarsBehavior()
-    void hide(int)
     public boolean isAppearanceLightNavigationBars()
     public boolean isAppearanceLightStatusBars()
     private synthetic void lambda$addOnControllableInsetsChangedListener$0(androidx.core.view.WindowInsetsControllerCompat$OnControllableInsetsChangedListener,android.view.WindowInsetsController,int)
     void removeOnControllableInsetsChangedListener(androidx.core.view.WindowInsetsControllerCompat$OnControllableInsetsChangedListener)
-    void setSystemBarsBehavior(int)
-    void show(int)
 androidx.core.view.WindowInsetsControllerCompat$Impl:
     void addOnControllableInsetsChangedListener(androidx.core.view.WindowInsetsControllerCompat$OnControllableInsetsChangedListener)
     void controlWindowInsetsAnimation(int,long,android.view.animation.Interpolator,android.os.CancellationSignal,androidx.core.view.WindowInsetsAnimationControlListenerCompat)
     int getSystemBarsBehavior()
-    void hide(int)
     public boolean isAppearanceLightNavigationBars()
     public boolean isAppearanceLightStatusBars()
     void removeOnControllableInsetsChangedListener(androidx.core.view.WindowInsetsControllerCompat$OnControllableInsetsChangedListener)
-    void setSystemBarsBehavior(int)
-    void show(int)
 androidx.core.view.WindowInsetsControllerCompat$OnControllableInsetsChangedListener
 androidx.core.view.WindowInsetsControllerCompat:
     public static final int BEHAVIOR_DEFAULT
@@ -4937,12 +4906,9 @@ androidx.core.view.WindowInsetsControllerCompat:
     public void addOnControllableInsetsChangedListener(androidx.core.view.WindowInsetsControllerCompat$OnControllableInsetsChangedListener)
     public void controlWindowInsetsAnimation(int,long,android.view.animation.Interpolator,android.os.CancellationSignal,androidx.core.view.WindowInsetsAnimationControlListenerCompat)
     public int getSystemBarsBehavior()
-    public void hide(int)
     public boolean isAppearanceLightNavigationBars()
     public boolean isAppearanceLightStatusBars()
     public void removeOnControllableInsetsChangedListener(androidx.core.view.WindowInsetsControllerCompat$OnControllableInsetsChangedListener)
-    public void setSystemBarsBehavior(int)
-    public void show(int)
     public static androidx.core.view.WindowInsetsControllerCompat toWindowInsetsControllerCompat(android.view.WindowInsetsController)
 androidx.core.view.accessibility.AccessibilityClickableSpanCompat:
     public static final java.lang.String SPAN_ID
@@ -18296,10 +18262,14 @@ androidx.core.view.NestedScrollingParentHelper:
 androidx.core.view.OnReceiveContentListener:
     public abstract androidx.core.view.ContentInfoCompat onReceiveContent(android.view.View,androidx.core.view.ContentInfoCompat)
 androidx.core.view.OneShotPreDrawListener
-androidx.core.view.SoftwareKeyboardControllerCompat$Impl20
-androidx.core.view.SoftwareKeyboardControllerCompat$Impl30
-androidx.core.view.SoftwareKeyboardControllerCompat$Impl
-androidx.core.view.SoftwareKeyboardControllerCompat
+androidx.core.view.SoftwareKeyboardControllerCompat$Impl30:
+    public android.view.WindowInsetsController mWindowInsetsController
+androidx.core.view.SoftwareKeyboardControllerCompat$Impl:
+    public void hide()
+    public void show()
+androidx.core.view.SoftwareKeyboardControllerCompat:
+    public final void hide()
+    public final void show()
 androidx.core.view.TintableBackgroundView
 androidx.core.view.ViewCompat$1:
     public final java.lang.Boolean frameworkGet()
@@ -18424,6 +18394,7 @@ androidx.core.view.WindowInsetsCompat:
     public final void copyRootViewBounds(android.view.View)
     public static androidx.core.view.DisplayCutoutCompat getDisplayCutout()
     public static androidx.core.graphics.Insets getInsets()
+    public static androidx.core.graphics.Insets getInsetsIgnoringVisibility()
     public static androidx.core.graphics.Insets getStableInsets()
     public final int getSystemWindowInsetBottom()
     public final int getSystemWindowInsetLeft()
@@ -18437,10 +18408,9 @@ androidx.core.view.WindowInsetsCompat:
     public final void setRootWindowInsets(androidx.core.view.WindowInsetsCompat)
     public static void setStableInsets()
 androidx.core.view.WindowInsetsControllerCompat$Impl20:
-    public final androidx.core.view.SoftwareKeyboardControllerCompat mSoftwareKeyboardControllerCompat
-    public final void setSystemUiFlag(int)
+    public static void hideForType()
     public final void setWindowFlag()
-    public final void unsetSystemUiFlag(int)
+    public static void showForType()
     public final void unsetWindowFlag(int)
 androidx.core.view.WindowInsetsControllerCompat$Impl30:
     public final androidx.core.view.WindowInsetsControllerCompat mCompatController
@@ -22325,6 +22295,10 @@ com.psei.launcher.MainActivity$showGentleLockoutDialog$cooldownHandle$1:
     public final void invoke$1()
 com.psei.launcher.MainActivity$showGentleLockoutDialog$cooldownHandle$2:
     public final void invoke$1()
+com.psei.launcher.MainActivity$showMindfulDelayDialog$1:
+    public final void invoke$2()
+com.psei.launcher.MainActivity$showMindfulDelayDialog$2:
+    public final void invoke$1()
 com.psei.launcher.MainActivity$showProShowcaseDialog$5$1:
     public final void invoke$2()
 com.psei.launcher.MainActivity$showRenameDialog$saveAction$1:
@@ -22348,6 +22322,7 @@ com.psei.launcher.MainActivity:
     public static void setupSearch()
     public static void setupShortcuts()
     public static void showMindfulDelayDialog()
+    public static synthetic void showMindfulDelayDialog$crossfadeText$default(android.widget.TextView,java.lang.String,float)
     public static void showRenameDialog()
     public static void showSingleFocusActionMenu()
     public static void unregisterCalendarObserver()
@@ -22363,7 +22338,7 @@ com.psei.launcher.SettingsActivity$openShortcutPicker$pickerAdapter$1:
     public final void invoke()
 com.psei.launcher.SettingsActivity$openSwipeShortcutPicker$pickerAdapter$1:
     public final void invoke()
-com.psei.launcher.SettingsActivity$setupListeners$31$1:
+com.psei.launcher.SettingsActivity$setupListeners$32$1:
     public final void invoke$1()
 com.psei.launcher.SettingsActivity$showAppLimitsManagerDialog$pickerAdapter$1$1:
     public final void invoke$1()
@@ -22424,7 +22399,6 @@ com.psei.launcher.databinding.DialogKansoProBinding:
     public static android.widget.LinearLayout getRoot()
 com.psei.launcher.databinding.DialogMindfulDelayBinding:
     public final android.widget.FrameLayout mindfulRoot
-    public final android.widget.TextView tvMindfulTitle
     public static android.widget.FrameLayout getRoot()
 com.psei.launcher.databinding.DialogRenameBinding:
     public final android.widget.TextView tvRenameDialogTitle

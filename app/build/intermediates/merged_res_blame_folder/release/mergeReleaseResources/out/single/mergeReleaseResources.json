@@ -136,6 +136,10 @@
         "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.9\\com.psei.launcher.app-billing-7.1.1-4:\\xml\\com_android_billingclient_phenotype.xml"
     },
     {
+        "merged": "com.psei.launcher.app-release-26:/layout_activity_settings.xml.flat",
+        "source": "com.psei.launcher.app-main-27:/layout/activity_settings.xml"
+    },
+    {
         "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.9\\com.psei.launcher.app-release-26:\\drawable-xhdpi-v4_ic_call_decline_low.png.flat",
         "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.9\\com.psei.launcher.app-core-1.12.0-17:\\drawable-xhdpi-v4\\ic_call_decline_low.png"
     },
@@ -1550,10 +1554,6 @@
     {
         "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.9\\com.psei.launcher.app-release-26:\\drawable-hdpi-v4_notification_bg_normal.9.png.flat",
         "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.9\\com.psei.launcher.app-core-1.12.0-17:\\drawable-hdpi-v4\\notification_bg_normal.9.png"
-    },
-    {
-        "merged": "com.psei.launcher.app-release-26:/layout_dialog_gentle_lockout.xml.flat",
-        "source": "com.psei.launcher.app-main-27:/layout/dialog_gentle_lockout.xml"
     },
     {
         "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.9\\com.psei.launcher.app-release-26:\\color-v23_abc_btn_colored_borderless_text_material.xml.flat",

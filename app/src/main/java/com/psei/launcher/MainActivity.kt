@@ -53,7 +53,6 @@ import com.psei.launcher.data.CalendarEventModel
 import com.psei.launcher.data.CalendarRepository
 import com.psei.launcher.data.DailyFocusItem
 import com.psei.launcher.data.UsageHelper
-import com.psei.launcher.data.WallpaperHelper
 import android.os.CountDownTimer
 import com.psei.launcher.data.Prefs
 import com.psei.launcher.databinding.ActivityMainBinding
@@ -71,7 +70,6 @@ import com.psei.launcher.databinding.ItemHomeSlotBinding
 import com.psei.launcher.service.AppLimitMonitorService
 import com.psei.launcher.service.DuolingoNotificationListener
 import com.psei.launcher.service.LauncherAdminReceiver
-import com.psei.launcher.service.LockAccessibilityService
 import com.psei.launcher.ui.AppLimitDialogHelper
 import com.psei.launcher.ui.AppListAdapter
 import com.psei.launcher.ui.GestureHandler
@@ -212,6 +210,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         binding.rootLayout.setBackgroundColor(bgColor)
         binding.homeContainer.setBackgroundColor(Color.TRANSPARENT)
         binding.drawerContainer.setBackgroundColor(bgColor)
+        InsetsUtils.applyStatusBarBehavior(window, prefs.hideStatusBar, bgColor)
         setupRecyclerView()
         setupSearch()
         setupGestures()
@@ -220,15 +219,6 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         setupDuolingoWidget()
         setupDailyIntent()
         setupScreenTimeGlance()
-
-        // Automatically sync pure black system wallpaper to terminate heavy OEM dynamic live wallpapers
-        // (removes the old UI wallpaper from Recents and eliminates Gaussian blur frame drops).
-        if (!prefs.isBlackWallpaperSynced) {
-            appRepo.executeInBackground {
-                WallpaperHelper.setPureBlackWallpaper(this@MainActivity)
-                prefs.isBlackWallpaperSynced = true
-            }
-        }
 
         try {
             val filter = IntentFilter(DuolingoNotificationListener.ACTION_DUOLINGO_UPDATED)
@@ -271,12 +261,13 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         isForeground = true
         AppLimitMonitorService.onLauncherResumed(this)
         AppLimitMonitorService.syncMonitoringState(this)
-        LockAccessibilityService.syncEventSubscription(this)
+        SoftLockActivity.restoreTimeoutIfNeeded(this)
 
         if (prefs.theme != currentAppliedTheme) {
             recreate()
             return
         }
+        InsetsUtils.applyStatusBarBehavior(window, prefs.hideStatusBar, getThemeColor(R.attr.launcherBackground))
 
         // Check if returning from Duolingo session
         if (duolingoLaunchTime > 0L) {
@@ -360,6 +351,9 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) {
+            InsetsUtils.applyStatusBarBehavior(window, prefs.hideStatusBar, getThemeColor(R.attr.launcherBackground))
+        }
         // Intentionally no-op on focus loss to ensure system Power Menu (Restart/Power off),
         // incoming calls, and in-app emergency exit dialogs are NEVER forcibly dismissed.
     }
@@ -780,14 +774,21 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
             startActivity(intent)
         } catch (e: Exception) {
             try {
-                val launchIntent = packageManager.getLaunchIntentForPackage("com.google.android.calendar")
-                if (launchIntent != null) {
-                    startActivity(launchIntent)
-                } else {
+                val selectorIntent = Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_CALENDAR).apply {
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+                startActivity(selectorIntent)
+            } catch (e2: Exception) {
+                try {
+                    val launchIntent = packageManager.getLaunchIntentForPackage("com.google.android.calendar")
+                    if (launchIntent != null) {
+                        startActivity(launchIntent)
+                    } else {
+                        Toast.makeText(this, "Could not open Calendar", Toast.LENGTH_SHORT).show()
+                    }
+                } catch (e3: Exception) {
                     Toast.makeText(this, "Could not open Calendar", Toast.LENGTH_SHORT).show()
                 }
-            } catch (e2: Exception) {
-                Toast.makeText(this, "Could not open Calendar", Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -1509,19 +1510,137 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         dialog.setContentView(dialogBinding.root)
         AppLimitDialogHelper.configureFullscreenDialog(dialog)
         AppLimitDialogHelper.applyBottomSystemBarInsets(dialogBinding.bottomControlsContainer)
-        AppLimitDialogHelper.attachBreathingGuidance(dialogBinding.breathingBackdrop, dialogBinding.tvBreathPhase)
+
+        fun crossfadeText(
+            view: TextView,
+            newText: String,
+            targetAlpha: Float = 1f,
+            newSizeSp: Float? = null
+        ) {
+            if (view.text == newText && (newSizeSp == null)) return
+            view.animate()
+                .alpha(0f)
+                .setDuration(200)
+                .withEndAction {
+                    if (newSizeSp != null) {
+                        view.textSize = newSizeSp
+                    }
+                    view.text = newText
+                    view.animate()
+                        .alpha(targetAlpha)
+                        .setDuration(260)
+                        .start()
+                }
+                .start()
+        }
 
         val secondsTotal = prefs.mindfulDelaySeconds
-        dialogBinding.tvMindfulMessage.text =
-            "You're about to open ${app.label}.\nTake a slow breath, relax — is this intentional?"
-        dialogBinding.tvMindfulCountdown.text = secondsTotal.toString()
-        dialogBinding.btnContinueMindful.text = "Continue in ${secondsTotal}s"
+        var inCountdownPhase = false
+
+        // Phase 1: Guided deep breath & release with only one button ("Step Back")
+        dialogBinding.tvBreathPhase.text = "Breathe in slowly"
+        dialogBinding.tvMindfulCountdown.textSize = 34f
+        dialogBinding.tvMindfulCountdown.text = "Inhale"
+        dialogBinding.tvMindfulTitle.text = "Take a deep breath"
+        dialogBinding.tvMindfulMessage.text = "Breathe in deeply before opening ${app.label}."
+        dialogBinding.btnCancelMindful.text = "Step Back"
+        dialogBinding.btnContinueMindful.isVisible = false
         dialogBinding.btnContinueMindful.isEnabled = false
-        dialogBinding.btnContinueMindful.alpha = 0.4f
+
+        dialogBinding.breathingBackdrop.onBreathPhaseChanged = { isInhaling ->
+            if (!inCountdownPhase) {
+                if (!isInhaling) {
+                    vibrateTick()
+                    crossfadeText(dialogBinding.tvBreathPhase, "Release and relax", 0.75f)
+                    crossfadeText(dialogBinding.tvMindfulCountdown, "Exhale", 1.0f, 34f)
+                    crossfadeText(dialogBinding.tvMindfulTitle, "Release slowly", 1.0f)
+                    crossfadeText(dialogBinding.tvMindfulMessage, "Let the breath out and stay present.", 0.85f)
+                }
+            } else {
+                val cue = if (isInhaling) "Breathe in slowly" else "Breathe out and relax"
+                crossfadeText(dialogBinding.tvBreathPhase, cue, 0.75f)
+            }
+        }
+
+        dialogBinding.breathingBackdrop.onFirstCycleCompleted = {
+            if (dialog.isShowing && !inCountdownPhase) {
+                inCountdownPhase = true
+                vibrateTick()
+
+                // Phase 2: Reveal open timer after user takes & releases a full breath
+                crossfadeText(dialogBinding.tvMindfulTitle, "Still intentional?", 1.0f)
+                crossfadeText(
+                    dialogBinding.tvMindfulMessage,
+                    "You're about to open ${app.label}.\nTap Step Back if this was just a reflex.",
+                    0.85f
+                )
+                crossfadeText(dialogBinding.tvMindfulCountdown, secondsTotal.toString(), 1.0f, 52f)
+
+                val density = resources.displayMetrics.density
+                dialogBinding.btnContinueMindful.text = "Continue in ${secondsTotal}s"
+                dialogBinding.btnContinueMindful.isEnabled = false
+                dialogBinding.btnContinueMindful.alpha = 0f
+                dialogBinding.btnContinueMindful.translationY = 10f * density
+                dialogBinding.btnContinueMindful.isVisible = true
+                dialogBinding.btnContinueMindful.animate()
+                    .alpha(0.45f)
+                    .translationY(0f)
+                    .setDuration(280)
+                    .start()
+
+                mindfulTimer = object : CountDownTimer(secondsTotal * 1000L, 1000L) {
+                    override fun onTick(millisUntilFinished: Long) {
+                        val secondsRemaining = ((millisUntilFinished + 500L) / 1000L).toInt()
+                        if (secondsRemaining in 1 until secondsTotal) {
+                            dialogBinding.tvMindfulCountdown.animate().cancel()
+                            dialogBinding.tvMindfulCountdown.textSize = 52f
+                            dialogBinding.tvMindfulCountdown.text = secondsRemaining.toString()
+                            dialogBinding.tvMindfulCountdown.alpha = 0.6f
+                            dialogBinding.tvMindfulCountdown.scaleX = 1.08f
+                            dialogBinding.tvMindfulCountdown.scaleY = 1.08f
+                            dialogBinding.tvMindfulCountdown.animate()
+                                .alpha(1f)
+                                .scaleX(1f)
+                                .scaleY(1f)
+                                .setDuration(240)
+                                .start()
+                            dialogBinding.btnContinueMindful.text = "Continue in ${secondsRemaining}s"
+                            vibrateTick()
+                        }
+                    }
+
+                    override fun onFinish() {
+                        crossfadeText(dialogBinding.tvMindfulCountdown, "Ready", 0.9f, 32f)
+                        dialogBinding.btnContinueMindful.text = "Open ${app.label}"
+                        dialogBinding.btnContinueMindful.isEnabled = true
+                        dialogBinding.btnContinueMindful.setTextColor(getThemeColor(R.attr.primaryTextColor))
+                        dialogBinding.btnContinueMindful.animate()
+                            .alpha(1.0f)
+                            .scaleX(1.05f)
+                            .scaleY(1.05f)
+                            .setDuration(180)
+                            .withEndAction {
+                                dialogBinding.btnContinueMindful.animate()
+                                    .scaleX(1f)
+                                    .scaleY(1f)
+                                    .setDuration(120)
+                                    .start()
+                            }
+                            .start()
+                        dialogBinding.btnContinueMindful.setOnClickListener {
+                            dialog.dismiss()
+                            executeLaunch(app)
+                        }
+                    }
+                }.start()
+            }
+        }
 
         dialogBinding.btnCancelMindful.setOnClickListener {
             mindfulTimer?.cancel()
-            Toast.makeText(this, "Stepped away", Toast.LENGTH_SHORT).show()
+            dialogBinding.breathingBackdrop.onBreathPhaseChanged = null
+            dialogBinding.breathingBackdrop.onFirstCycleCompleted = null
+            Toast.makeText(this, "Stepped back", Toast.LENGTH_SHORT).show()
             dialogBinding.root.animate()
                 .alpha(0f)
                 .setDuration(180)
@@ -1534,65 +1653,12 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         dialog.setOnDismissListener {
             mindfulTimer?.cancel()
             mindfulTimer = null
+            dialogBinding.breathingBackdrop.onBreathPhaseChanged = null
+            dialogBinding.breathingBackdrop.onFirstCycleCompleted = null
             if (activeDialog == dialog) {
                 activeDialog = null
             }
         }
-
-        mindfulTimer = object : CountDownTimer(secondsTotal * 1000L, 1000L) {
-            override fun onTick(millisUntilFinished: Long) {
-                val secondsRemaining = ((millisUntilFinished + 500L) / 1000L).toInt()
-                if (secondsRemaining > 0) {
-                    dialogBinding.tvMindfulCountdown.text = secondsRemaining.toString()
-                    dialogBinding.tvMindfulCountdown.alpha = 0.6f
-                    dialogBinding.tvMindfulCountdown.scaleX = 1.08f
-                    dialogBinding.tvMindfulCountdown.scaleY = 1.08f
-                    dialogBinding.tvMindfulCountdown.animate()
-                        .alpha(1f)
-                        .scaleX(1f)
-                        .scaleY(1f)
-                        .setDuration(240)
-                        .start()
-                    dialogBinding.btnContinueMindful.text = "Continue in ${secondsRemaining}s"
-                    vibrateTick()
-                }
-            }
-
-            override fun onFinish() {
-                dialogBinding.tvMindfulCountdown.animate()
-                    .alpha(0f)
-                    .setDuration(180)
-                    .withEndAction {
-                        dialogBinding.tvMindfulCountdown.textSize = 32f
-                        dialogBinding.tvMindfulCountdown.text = "Ready"
-                        dialogBinding.tvMindfulCountdown.animate()
-                            .alpha(0.9f)
-                            .setDuration(240)
-                            .start()
-                    }
-                    .start()
-                dialogBinding.btnContinueMindful.text = "Open ${app.label}"
-                dialogBinding.btnContinueMindful.isEnabled = true
-                dialogBinding.btnContinueMindful.setTextColor(getThemeColor(R.attr.primaryTextColor))
-                dialogBinding.btnContinueMindful.animate()
-                    .alpha(1.0f)
-                    .scaleX(1.05f)
-                    .scaleY(1.05f)
-                    .setDuration(180)
-                    .withEndAction {
-                        dialogBinding.btnContinueMindful.animate()
-                            .scaleX(1f)
-                            .scaleY(1f)
-                            .setDuration(120)
-                            .start()
-                    }
-                    .start()
-                dialogBinding.btnContinueMindful.setOnClickListener {
-                    dialog.dismiss()
-                    executeLaunch(app)
-                }
-            }
-        }.start()
 
         activeDialog = dialog
         dialog.show()
@@ -1754,34 +1820,26 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
                 LauncherAdminReceiver.requestAdmin(this)
             }
         } else {
-            if (LockAccessibilityService.isServiceRunning) {
-                LockAccessibilityService.lockScreen()
+            if (SoftLockActivity.canWriteSettings(this)) {
+                SoftLockActivity.lockScreen(this)
             } else {
-                Toast.makeText(this, R.string.accessibility_prompt, Toast.LENGTH_LONG).show()
-                LockAccessibilityService.openSettings(this)
+                Toast.makeText(this, R.string.write_settings_prompt, Toast.LENGTH_LONG).show()
+                SoftLockActivity.promptWriteSettingsPermission(this)
             }
         }
     }
 
     /**
-     * Swipe down to expand the notification shade.
+     * Swipe down to expand the notification shade without using Accessibility Services.
      */
     private fun handleSwipeDownNotifications() {
-        if (LockAccessibilityService.isServiceRunning) {
-            LockAccessibilityService.expandNotifications()
-            return
-        }
-
-        // Fallback to statusBarManager reflection
         try {
             val statusBarService = getSystemService("statusbar")
             val statusBarManagerClass = Class.forName("android.app.StatusBarManager")
             val expandNotifications: Method = statusBarManagerClass.getMethod("expandNotificationsPanel")
             expandNotifications.invoke(statusBarService)
         } catch (e: Exception) {
-            // If reflection is blocked by OS restrictions, guide user to enable Accessibility Service
-            Toast.makeText(this, R.string.accessibility_prompt, Toast.LENGTH_SHORT).show()
-            LockAccessibilityService.openSettings(this)
+            Toast.makeText(this, "Swipe down from the top edge for notifications", Toast.LENGTH_SHORT).show()
         }
     }
 

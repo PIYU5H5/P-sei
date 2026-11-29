@@ -40,9 +40,9 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:text="5"
+            android:text="Inhale"
             android:textColor="?attr/primaryTextColor"
-            android:textSize="52sp"
+            android:textSize="34sp"
             android:textStyle="bold" />
 
         <TextView
@@ -50,7 +50,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
-            android:text="Pause and relax"
+            android:text="Take a deep breath"
             android:textColor="?attr/primaryTextColor"
             android:textSize="22sp"
             android:textStyle="bold" />
@@ -63,7 +63,7 @@
             android:alpha="0.85"
             android:gravity="center"
             android:lineSpacingExtra="4dp"
-            android:text="Opening this app.\nTake a slow breath — is this intentional?"
+            android:text="Breathe in deeply before opening this app."
             android:textColor="?attr/secondaryTextColor"
             android:textSize="14sp" />
     </LinearLayout>
@@ -87,7 +87,7 @@
             android:layout_height="52dp"
             android:background="?attr/searchBackground"
             android:gravity="center"
-            android:text="Step Away"
+            android:text="Step Back"
             android:textColor="?attr/primaryTextColor"
             android:textSize="15sp"
             android:textStyle="bold" />
@@ -104,7 +104,8 @@
             android:paddingBottom="10dp"
             android:text="Continue in 5s"
             android:textColor="?attr/secondaryTextColor"
-            android:textSize="13sp" />
+            android:textSize="13sp"
+            android:visibility="gone" />
     </LinearLayout>
 
 </FrameLayout>

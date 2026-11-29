@@ -12,30 +12,40 @@
     <!-- Offline Google Calendar Daily Events Widget -->
     <uses-permission android:name="android.permission.READ_CALENDAR" />
 
-    <!-- App Screen-Time Limits (Usage Stats + Overlay Guard + Background Limit Monitor) -->
+    <!-- App Screen-Time Limits & Soft Timeout Lock -->
     <uses-permission
         android:name="android.permission.PACKAGE_USAGE_STATS"
         tools:ignore="ProtectedPermissions" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission
+        android:name="android.permission.WRITE_SETTINGS"
+        tools:ignore="ProtectedPermissions" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-
-    <!-- Pure Black System Wallpaper Sync (Terminates OEM live wallpapers to eliminate Recents blur lag) -->
-    <uses-permission android:name="android.permission.SET_WALLPAPER" />
 
     <!-- Allows launcher to trigger app uninstallation dialogs on Android 8.0+ / 11+ -->
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
 
     <!--
         Android 11+ (API 30+) Package Visibility requirement.
-        Using a focused <queries> block for LAUNCHER intents avoids needing the high-risk
-        QUERY_ALL_PACKAGES permission while correctly discovering all user-facing launchable apps.
+        Focused <queries> for LAUNCHER apps, Dialer, Camera, and Calendar across all OEMs
+        without requesting QUERY_ALL_PACKAGES.
     -->
     <queries>
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+        </intent>
+        <intent>
+            <action android:name="android.media.action.STILL_IMAGE_CAMERA" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.APP_CALENDAR" />
         </intent>
     </queries>
 
@@ -70,8 +80,8 @@
 
         <!--
             Normal App Entry Activity (Registered ONLY with LAUNCHER).
-            This guarantees that OEM launchers (like vivo stock launcher) will display
-            "P Launcher" with its icon in the phone's app drawer and home screen.
+            This guarantees that stock OEM launchers will display
+            P-Sei with its icon in the device's app drawer and home screen.
         -->
         <activity
             android:name=".LauncherActivity"
@@ -107,22 +117,16 @@
             android:screenOrientation="portrait"
             tools:ignore="LockedOrientationActivity" />
 
-        <!--
-            Lock Screen Accessibility Service (Preferred modern lock method).
-            Uses GLOBAL_ACTION_LOCK_SCREEN on Android 9+ (API 28+).
-            Crucially, this does NOT invalidate biometric/fingerprint unlock on Funtouch OS.
-        -->
-        <service
-            android:name=".service.LockAccessibilityService"
-            android:exported="true"
-            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
-            <intent-filter>
-                <action android:name="android.accessibilityservice.AccessibilityService" />
-            </intent-filter>
-            <meta-data
-                android:name="android.accessibilityservice"
-                android:resource="@xml/accessibility_service_config" />
-        </service>
+        <!-- Fingerprint-safe & GPay-safe Timeout Screen Lock Activity -->
+        <activity
+            android:name=".SoftLockActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleInstance"
+            android:noHistory="true"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.MinimalLauncher.Dark"
+            tools:ignore="LockedOrientationActivity" />
 
         <!--
             Duolingo Notification Listener Service (Optional auto-sync).
@@ -164,7 +168,7 @@
 
         <!--
             Alternative Device Admin Receiver for legacy lockNow().
-            Allows users who prefer Device Admin over Accessibility to lock screen.
+            Allows users who prefer instant Device Admin lock over Timeout Blackout Lock.
         -->
         <receiver
             android:name=".service.LauncherAdminReceiver"

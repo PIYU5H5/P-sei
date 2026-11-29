@@ -943,7 +943,6 @@ id rowAutoKeyboard
 id rowAutoLaunch
 id rowAutoSyncAccess
 id rowBiometricLock
-id rowBlackWallpaper
 id rowCalendarWidget
 id rowDailyFocus
 id rowDailyIntent
@@ -953,6 +952,7 @@ id rowDuolingoStreak
 id rowDuolingoWidget
 id rowFuntouchHelp
 id rowHiddenApps
+id rowHideStatusBar
 id rowHomeSlotsCount
 id rowLockMethod
 id rowMindfulApps
@@ -1008,6 +1008,7 @@ id switchBiometricLock
 id switchCalendarWidget
 id switchDailyIntent
 id switchDuolingoWidget
+id switchHideStatusBar
 id switchMindfulDelay
 id switchPracticedToday
 id switchScreenTimeGlance

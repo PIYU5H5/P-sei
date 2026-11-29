@@ -31,14 +31,12 @@ import com.psei.launcher.data.AppModel
 import com.psei.launcher.data.AppRepository
 import com.psei.launcher.data.Prefs
 import com.psei.launcher.data.UsageHelper
-import com.psei.launcher.data.WallpaperHelper
 import com.psei.launcher.databinding.ActivitySettingsBinding
 import com.psei.launcher.databinding.DialogAppPickerBinding
 import com.psei.launcher.databinding.DialogKansoProBinding
 import com.psei.launcher.databinding.DialogSecretVipBinding
 import com.psei.launcher.service.AppLimitMonitorService
 import com.psei.launcher.service.LauncherAdminReceiver
-import com.psei.launcher.service.LockAccessibilityService
 import com.psei.launcher.ui.AppLimitDialogHelper
 import com.psei.launcher.ui.AppListAdapter
 import com.psei.launcher.ui.InsetsUtils
@@ -99,7 +97,7 @@ class SettingsActivity : AppCompatActivity() {
         super.onResume()
         updateUiState()
         AppLimitMonitorService.syncMonitoringState(this)
-        LockAccessibilityService.syncEventSubscription(this)
+        SoftLockActivity.restoreTimeoutIfNeeded(this)
     }
 
     override fun onDestroy() {
@@ -145,16 +143,6 @@ class SettingsActivity : AppCompatActivity() {
             showThemeDialog()
         }
 
-        binding.rowBlackWallpaper.setOnClickListener {
-            val success = WallpaperHelper.setPureBlackWallpaper(this)
-            if (success) {
-                prefs.isBlackWallpaperSynced = true
-                Toast.makeText(this, "Pure Black Wallpaper synced", Toast.LENGTH_SHORT).show()
-            } else {
-                Toast.makeText(this, "Could not set wallpaper.", Toast.LENGTH_SHORT).show()
-            }
-        }
-
         // Text Size
         binding.rowTextSize.setOnClickListener {
             showTextSizeDialog()
@@ -163,6 +151,15 @@ class SettingsActivity : AppCompatActivity() {
         // Text Alignment
         binding.rowAppAlignment.setOnClickListener {
             showAppAlignmentDialog()
+        }
+
+        // Hide Notification / Status Bar
+        binding.switchHideStatusBar.setOnCheckedChangeListener { _, isChecked ->
+            if (isBindingUiState) return@setOnCheckedChangeListener
+            prefs.hideStatusBar = isChecked
+        }
+        binding.rowHideStatusBar.setOnClickListener {
+            binding.switchHideStatusBar.toggle()
         }
 
         // Widgets: Calendar Toggle (Pro)
@@ -373,21 +370,6 @@ class SettingsActivity : AppCompatActivity() {
             showLockMethodDialog()
         }
 
-        binding.btnDisableAccessibility.setOnClickListener {
-            val disabled = LockAccessibilityService.disableService()
-            prefs.lockMethod = Prefs.LOCK_METHOD_DEVICE_ADMIN
-            if (!LauncherAdminReceiver.isActive(this)) {
-                LauncherAdminReceiver.requestAdmin(this)
-            }
-            if (disabled) {
-                Toast.makeText(this, "Accessibility disabled. Google Pay is safe to use.", Toast.LENGTH_LONG).show()
-            } else {
-                Toast.makeText(this, "Please turn off P-Sei in Accessibility settings to unblock Google Pay.", Toast.LENGTH_LONG).show()
-                LockAccessibilityService.openSettings(this)
-            }
-            updateUiState()
-        }
-
         // Bottom Left Shortcut
         binding.rowShortcutBottomLeft.setOnClickListener {
             openShortcutPicker(isBottomLeft = true)
@@ -408,9 +390,9 @@ class SettingsActivity : AppCompatActivity() {
             openSwipeShortcutPicker(isSwipeLeft = false)
         }
 
-        // vivo / Funtouch OS Help
-        binding.rowFuntouchHelp.setOnClickListener {
-            showFuntouchHelpDialog()
+        // Device & Battery Stability Help
+        binding.rowStabilityHelp.setOnClickListener {
+            showStabilityHelpDialog()
         }
     }
 
@@ -421,7 +403,7 @@ class SettingsActivity : AppCompatActivity() {
             if (prefs.isProUser) {
                 binding.tvProBadge.text = "PRO"
                 binding.tvProBadge.setBackgroundResource(R.drawable.bg_pro_badge)
-                binding.tvProSubtitle.text = "All Pro features unlocked (Preview Mode)"
+                binding.tvProSubtitle.text = "All Pro features unlocked"
             } else {
                 binding.tvProBadge.text = "FREE"
                 binding.tvProBadge.setBackgroundColor(Color.parseColor("#444444"))
@@ -455,6 +437,7 @@ class SettingsActivity : AppCompatActivity() {
                 Prefs.ALIGNMENT_RIGHT -> "Right"
                 else -> "Left (Default)"
             }
+            binding.switchHideStatusBar.isChecked = prefs.hideStatusBar
 
             binding.switchAutoKeyboard.isChecked = prefs.autoOpenKeyboard
             binding.switchAutoLaunch.isChecked = prefs.isProUser && prefs.autoLaunchSingleResult
@@ -498,18 +481,16 @@ class SettingsActivity : AppCompatActivity() {
             }
             binding.switchBiometricLock.isChecked = prefs.isProUser && prefs.isBiometricLockEnabled
 
-            val isAccessibilityActive = LockAccessibilityService.isServiceRunning
-            binding.cardAccessibilityWarning.isVisible = isAccessibilityActive
-
             binding.tvLockMethodSummary.text = if (prefs.lockMethod == Prefs.LOCK_METHOD_DEVICE_ADMIN) {
-                "Device Administrator (Recommended • Google Pay Safe)"
+                "Device Administrator (Instant Lock • Requires PIN, Google Pay Safe)"
             } else {
-                if (isAccessibilityActive) {
-                "Accessibility Service (Active • Blocks Google Pay)"
-            } else {
-                "Accessibility Service (Incompatible with Google Pay)"
+                val permissionStatus = if (SoftLockActivity.canWriteSettings(this)) {
+                    "Ready"
+                } else {
+                    "Permission Needed"
+                }
+                "Timeout Blackout Lock (Fingerprint & Google Pay Safe • $permissionStatus)"
             }
-        }
 
         // Shortcuts
         val leftKey = prefs.shortcutBottomLeft
@@ -888,41 +869,26 @@ class SettingsActivity : AppCompatActivity() {
 
     private fun showLockMethodDialog() {
         val options = arrayOf(
-            "Device Administrator (Recommended • Google Pay & Banking Safe)",
-            "Accessibility Service (Incompatible with Google Pay & UPI)"
+            "Timeout Blackout Lock (Recommended • Keeps Fingerprint & Google Pay)",
+            "Device Administrator (Instant Lock • Requires PIN, Google Pay Safe)"
         )
-        val currentIndex = if (prefs.lockMethod == Prefs.LOCK_METHOD_DEVICE_ADMIN) 0 else 1
+        val currentIndex = if (prefs.lockMethod == Prefs.LOCK_METHOD_DEVICE_ADMIN) 1 else 0
 
         AlertDialog.Builder(this)
             .setTitle(R.string.pref_lock_method)
             .setSingleChoiceItems(options, currentIndex) { dialog, which ->
                 if (which == 0) {
-                    prefs.lockMethod = Prefs.LOCK_METHOD_DEVICE_ADMIN
-                    if (LockAccessibilityService.isServiceRunning) {
-                        LockAccessibilityService.disableService()
+                    prefs.lockMethod = Prefs.LOCK_METHOD_TIMEOUT
+                    if (!SoftLockActivity.canWriteSettings(this)) {
+                        Toast.makeText(this, R.string.write_settings_prompt, Toast.LENGTH_LONG).show()
+                        SoftLockActivity.promptWriteSettingsPermission(this)
                     }
+                } else {
+                    prefs.lockMethod = Prefs.LOCK_METHOD_DEVICE_ADMIN
                     if (!LauncherAdminReceiver.isActive(this)) {
                         Toast.makeText(this, R.string.device_admin_prompt, Toast.LENGTH_LONG).show()
                         LauncherAdminReceiver.requestAdmin(this)
                     }
-                    updateUiState()
-                } else {
-                    AlertDialog.Builder(this)
-                        .setTitle("Google Pay & UPI Notice")
-                        .setMessage("Enabling Accessibility Service may cause Google Pay, PhonePe, and other UPI banking apps in India to block payments for security.\n\nDo you still want to enable Accessibility?")
-                        .setPositiveButton("Enable Anyway") { _, _ ->
-                            prefs.lockMethod = Prefs.LOCK_METHOD_ACCESSIBILITY
-                            if (!LockAccessibilityService.isServiceRunning) {
-                                Toast.makeText(this, R.string.accessibility_prompt, Toast.LENGTH_LONG).show()
-                                LockAccessibilityService.openSettings(this)
-                            }
-                            updateUiState()
-                        }
-                        .setNegativeButton("Cancel") { _, _ ->
-                            prefs.lockMethod = Prefs.LOCK_METHOD_DEVICE_ADMIN
-                            updateUiState()
-                        }
-                        .show()
                 }
                 updateUiState()
                 dialog.dismiss()
@@ -1096,44 +1062,78 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     /**
-     * vivo Funtouch OS 11.1 Stability Guide Dialog.
-     * Details steps to prevent Funtouch OS's aggressive background killer from killing launcher
-     * or resetting the default home app.
+     * Multi-OEM Device & Battery Stability Guide Dialog.
+     * Helps users across Samsung, Xiaomi, Oppo, Realme, OnePlus, Vivo, Honor, and Pixel
+     * keep P-Sei running reliably in the background and set as the default home app.
      */
-    private fun showFuntouchHelpDialog() {
+    private fun showStabilityHelpDialog() {
         val message = """
-            vivo / Funtouch OS 11.1 Stability Tips:
+            Tips to keep P-Sei active and set as your home screen across Android devices:
 
-            1. Enable Autostart:
-            Go to Settings -> Applications and Permissions -> Autostart (or open iManager -> App manager -> Autostart) and turn ON P-Sei.
+            1. Allow Unrestricted Battery Usage:
+            Open Settings -> Apps -> P-Sei -> Battery and choose Unrestricted / Don't optimize so daily limits and shortcuts stay active.
 
-            2. Battery Optimization:
-            Go to Settings -> Battery -> High background power consumption, and allow P-Sei to continue running.
+            2. Allow Background / Autostart (Xiaomi, Oppo, Realme, OnePlus, Vivo, Honor):
+            On devices with background managers, enable Autostart / Background activity for P-Sei and lock P-Sei in Recents if needed.
 
-            3. Set as Default Launcher:
-            Go to Settings -> Applications and Permissions -> Permission management -> Default app settings -> Home screen -> select P-Sei.
+            3. Set as Default Home App:
+            Open Settings -> Apps -> Default apps -> Home app and choose P-Sei.
+
+            4. Keep Screen Lock & Google Pay Working Together:
+            Use Timeout Blackout Lock (default) with "Modify system settings" enabled so Fingerprint unlock and Google Pay / UPI both work.
         """.trimIndent()
 
         AlertDialog.Builder(this)
-            .setTitle(R.string.pref_funtouch_help)
+            .setTitle(R.string.pref_stability_help)
             .setMessage(message)
-            .setPositiveButton("Open Autostart Settings") { _, _ ->
-                tryOpenAutostartSettings()
+            .setPositiveButton("Open Battery Settings") { _, _ ->
+                tryOpenBatterySettings()
             }
             .setNegativeButton("Close", null)
             .show()
     }
 
-    private fun tryOpenAutostartSettings() {
-        // Try vivo proprietary autostart intent first
-        val vivoIntents = listOf(
-            Intent().setComponent(ComponentName("com.iqoo.secure", "com.iqoo.secure.ui.phoneoptimize.AddWhiteListActivity")),
-            Intent().setComponent(ComponentName("com.vivo.permissionmanager", "com.vivo.permissionmanager.activity.PurviewTabActivity")),
-            Intent().setComponent(ComponentName("com.iqoo.secure", "com.iqoo.secure.MainGuideActivity")),
-            Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS)
-        )
+    private fun tryOpenBatterySettings() {
+        val manufacturer = android.os.Build.MANUFACTURER.lowercase(java.util.Locale.ROOT)
+        val oemIntents = mutableListOf<Intent>()
 
-        for (intent in vivoIntents) {
+        when {
+            manufacturer.contains("xiaomi") || manufacturer.contains("redmi") || manufacturer.contains("poco") -> {
+                oemIntents.add(Intent().setComponent(ComponentName("com.miui.securitycenter", "com.miui.permcenter.autostart.AutoStartManagementActivity")))
+                oemIntents.add(
+                    Intent().setComponent(ComponentName("com.miui.powerkeeper", "com.miui.powerkeeper.ui.HiddenAppsConfigActivity"))
+                        .putExtra("package_name", packageName)
+                        .putExtra("package_label", getString(R.string.app_name))
+                )
+            }
+            manufacturer.contains("oppo") || manufacturer.contains("realme") || manufacturer.contains("oneplus") -> {
+                oemIntents.add(Intent().setComponent(ComponentName("com.oplus.battery", "com.oplus.powermanager.fuelgaue.PowerUsageModelActivity")))
+                oemIntents.add(Intent().setComponent(ComponentName("com.coloros.safecenter", "com.coloros.safecenter.permission.startup.StartupAppListActivity")))
+                oemIntents.add(Intent().setComponent(ComponentName("com.coloros.safecenter", "com.coloros.safecenter.startupapp.StartupAppListActivity")))
+                oemIntents.add(Intent().setComponent(ComponentName("com.oneplus.security", "com.oneplus.security.chainlaunch.view.ChainLaunchAppListActivity")))
+            }
+            manufacturer.contains("vivo") || manufacturer.contains("iqoo") -> {
+                oemIntents.add(Intent().setComponent(ComponentName("com.iqoo.secure", "com.iqoo.secure.ui.phoneoptimize.AddWhiteListActivity")))
+                oemIntents.add(Intent().setComponent(ComponentName("com.vivo.permissionmanager", "com.vivo.permissionmanager.activity.PurviewTabActivity")))
+                oemIntents.add(Intent().setComponent(ComponentName("com.iqoo.secure", "com.iqoo.secure.MainGuideActivity")))
+            }
+            manufacturer.contains("samsung") -> {
+                oemIntents.add(Intent().setComponent(ComponentName("com.samsung.android.lool", "com.samsung.android.sm.battery.ui.BatteryActivity")))
+                oemIntents.add(Intent().setComponent(ComponentName("com.samsung.android.sm", "com.samsung.android.sm.battery.ui.BatteryActivity")))
+            }
+            manufacturer.contains("huawei") || manufacturer.contains("honor") -> {
+                oemIntents.add(Intent().setComponent(ComponentName("com.huawei.systemmanager", "com.huawei.systemmanager.startupmgr.ui.StartupNormalAppListActivity")))
+                oemIntents.add(Intent().setComponent(ComponentName("com.huawei.systemmanager", "com.huawei.systemmanager.optimize.process.ProtectActivity")))
+            }
+        }
+
+        // Standard Android fallbacks: App Details -> Battery Optimization list
+        oemIntents.add(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
+            data = Uri.fromParts("package", packageName, null)
+        })
+        oemIntents.add(Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))
+
+        for (intent in oemIntents) {
             try {
                 intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 startActivity(intent)
@@ -1143,15 +1143,7 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
 
-        // Generic fallback to app details settings
-        try {
-            val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS).apply {
-                data = Uri.fromParts("package", packageName, null)
-            }
-            startActivity(intent)
-        } catch (e: Exception) {
-            Toast.makeText(this, "Could not open system settings", Toast.LENGTH_SHORT).show()
-        }
+        Toast.makeText(this, "Could not open system settings", Toast.LENGTH_SHORT).show()
     }
 
     private var secretTapCount = 0

@@ -1,5 +1,7 @@
 package com.psei.launcher.ui
 
+import android.animation.Animator
+import android.animation.AnimatorListenerAdapter
 import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.Canvas
@@ -28,8 +30,10 @@ class BreathingBackdropView @JvmOverloads constructor(
     private var themeAccentColor: Int = Color.WHITE
     private var breathCyclePhase: Float = 0f
     private var lastIsInhaling: Boolean? = null
+    private var firstCycleNotified = false
 
     var onBreathPhaseChanged: ((isInhaling: Boolean) -> Unit)? = null
+    var onFirstCycleCompleted: (() -> Unit)? = null
 
     private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.FILL
@@ -71,6 +75,20 @@ class BreathingBackdropView @JvmOverloads constructor(
 
     private fun startAnimation() {
         if (animator?.isRunning == true) return
+        if (!ValueAnimator.areAnimatorsEnabled()) {
+            // Fallback when system animations are globally disabled
+            if (!firstCycleNotified) {
+                postDelayed({ onBreathPhaseChanged?.invoke(false) }, 3600L)
+                postDelayed({
+                    if (!firstCycleNotified && isAttachedToWindow) {
+                        firstCycleNotified = true
+                        onFirstCycleCompleted?.invoke()
+                    }
+                }, 7200L)
+            }
+            return
+        }
+        val animStartMs = System.currentTimeMillis()
         animator = ValueAnimator.ofFloat(0f, 1f).apply {
             duration = 7200L
             repeatCount = ValueAnimator.INFINITE
@@ -86,6 +104,14 @@ class BreathingBackdropView @JvmOverloads constructor(
                 }
                 invalidate()
             }
+            addListener(object : AnimatorListenerAdapter() {
+                override fun onAnimationRepeat(animation: Animator) {
+                    if (!firstCycleNotified && (System.currentTimeMillis() - animStartMs >= 3000L)) {
+                        firstCycleNotified = true
+                        onFirstCycleCompleted?.invoke()
+                    }
+                }
+            })
             start()
         }
     }

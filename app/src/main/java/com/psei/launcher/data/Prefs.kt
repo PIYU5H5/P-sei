@@ -34,7 +34,7 @@ class Prefs private constructor(context: Context) {
         const val ALIGNMENT_CENTER = "center"
         const val ALIGNMENT_RIGHT = "right"
 
-        const val LOCK_METHOD_ACCESSIBILITY = "accessibility"
+        const val LOCK_METHOD_TIMEOUT = "timeout"
         const val LOCK_METHOD_DEVICE_ADMIN = "device_admin"
 
         private const val KEY_IS_PRO_USER = "pref_is_pro_user"
@@ -44,6 +44,7 @@ class Prefs private constructor(context: Context) {
         private const val KEY_SLOT_PREFIX = "pref_slot_"
         private const val KEY_TEXT_SIZE = "pref_text_size"
         private const val KEY_APP_ALIGNMENT = "pref_app_alignment"
+        private const val KEY_HIDE_STATUS_BAR = "pref_hide_status_bar"
         private const val KEY_AUTO_KEYBOARD = "pref_auto_keyboard"
         private const val KEY_AUTO_LAUNCH = "pref_auto_launch"
         private const val KEY_HIDDEN_PACKAGES = "pref_hidden_packages"
@@ -99,9 +100,9 @@ class Prefs private constructor(context: Context) {
         get() = sp.getBoolean("pref_is_vip_user", false)
         set(value) = sp.edit().putBoolean("pref_is_vip_user", value).apply()
 
-    var isBlackWallpaperSynced: Boolean
-        get() = sp.getBoolean("pref_black_wallpaper_synced", false)
-        set(value) = sp.edit().putBoolean("pref_black_wallpaper_synced", value).apply()
+    var savedSoftLockTimeoutMs: Int
+        get() = sp.getInt("pref_saved_soft_lock_timeout", -1)
+        set(value) = sp.edit().putInt("pref_saved_soft_lock_timeout", value).apply()
 
     var theme: String
         get() = sp.getString(KEY_THEME, THEME_DARK) ?: THEME_DARK
@@ -135,6 +136,10 @@ class Prefs private constructor(context: Context) {
     var appAlignment: String
         get() = sp.getString(KEY_APP_ALIGNMENT, ALIGNMENT_LEFT) ?: ALIGNMENT_LEFT
         set(value) = sp.edit().putString(KEY_APP_ALIGNMENT, value).apply()
+
+    var hideStatusBar: Boolean
+        get() = sp.getBoolean(KEY_HIDE_STATUS_BAR, true)
+        set(value) = sp.edit().putBoolean(KEY_HIDE_STATUS_BAR, value).apply()
 
     var autoOpenKeyboard: Boolean
         get() = sp.getBoolean(KEY_AUTO_KEYBOARD, false)
@@ -193,7 +198,10 @@ class Prefs private constructor(context: Context) {
         set(value) = sp.edit().putString(KEY_SHORTCUT_SWIPE_RIGHT, value).apply()
 
     var lockMethod: String
-        get() = sp.getString(KEY_LOCK_METHOD, LOCK_METHOD_DEVICE_ADMIN) ?: LOCK_METHOD_DEVICE_ADMIN
+        get() {
+            val saved = sp.getString(KEY_LOCK_METHOD, LOCK_METHOD_TIMEOUT) ?: LOCK_METHOD_TIMEOUT
+            return if (saved == LOCK_METHOD_DEVICE_ADMIN) LOCK_METHOD_DEVICE_ADMIN else LOCK_METHOD_TIMEOUT
+        }
         set(value) = sp.edit().putString(KEY_LOCK_METHOD, value).apply()
 
     var showCalendarWidget: Boolean

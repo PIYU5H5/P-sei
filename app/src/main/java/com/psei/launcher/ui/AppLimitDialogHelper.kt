@@ -5,7 +5,6 @@ import android.app.Dialog
 import android.content.Context
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
-import android.os.Build
 import android.os.CountDownTimer
 import android.util.TypedValue
 import android.view.View
@@ -17,18 +16,15 @@ import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
-import androidx.core.graphics.ColorUtils
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.core.view.WindowInsetsControllerCompat
 import androidx.core.view.isVisible
 import com.psei.launcher.R
 import com.psei.launcher.data.AppModel
 import com.psei.launcher.data.Prefs
 import com.psei.launcher.data.UsageHelper
 import com.psei.launcher.service.AppLimitMonitorService
-import com.psei.launcher.service.LockAccessibilityService
 
 /**
  * Shared UI dialogs and lockout snooze animations for daily app limits, avoiding
@@ -76,8 +72,8 @@ object AppLimitDialogHelper {
         val builder = AlertDialog.Builder(context)
             .setTitle("Display Over Other Apps")
             .setMessage(
-                "To automatically close limited apps when time runs out—and block opening them from notifications, Recents, or links—allow P-Sei to display over other apps.\n\n" +
-                    "This does not use Accessibility Services and keeps Google Pay / UPI working normally."
+                "To automatically close limited apps when time runs out and block opening them from notifications, Recents, or links, allow P-Sei to display over other apps.\n\n" +
+                    "This keeps banking and payment apps such as Google Pay and UPI working normally."
             )
             .setPositiveButton("Allow in Settings") { _, _ ->
                 UsageHelper.openOverlayPermissionSettings(context)
@@ -109,7 +105,6 @@ object AppLimitDialogHelper {
                 prefs.setAppScreenTimeLimit(app.packageName, chosen)
 
                 AppLimitMonitorService.syncMonitoringState(context)
-                LockAccessibilityService.syncEventSubscription(context)
 
                 if (chosen > 0) {
                     Toast.makeText(context, "Daily limit set to ${chosen}m for ${app.label}", Toast.LENGTH_SHORT).show()
@@ -162,8 +157,7 @@ object AppLimitDialogHelper {
             start()
         }
 
-        var timer: CountDownTimer? = null
-        timer = object : CountDownTimer(10_000L, 100L) {
+        val timer = object : CountDownTimer(10_000L, 100L) {
             override fun onTick(millisUntilFinished: Long) {
                 val secondsLeft = (millisUntilFinished + 999) / 1000
                 btnSnooze.text = "Emergency +5m (${secondsLeft}s)"
@@ -215,19 +209,14 @@ object AppLimitDialogHelper {
         window.statusBarColor = Color.TRANSPARENT
         window.navigationBarColor = Color.TRANSPARENT
         WindowCompat.setDecorFitsSystemWindows(window, false)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            window.attributes = window.attributes.apply {
-                layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
-            }
-        }
         val bgTyped = TypedValue()
-        if (dialog.context.theme.resolveAttribute(R.attr.launcherBackground, bgTyped, true)) {
-            val isLightBg = ColorUtils.calculateLuminance(bgTyped.data) > 0.5
-            WindowInsetsControllerCompat(window, window.decorView).apply {
-                isAppearanceLightStatusBars = isLightBg
-                isAppearanceLightNavigationBars = isLightBg
-            }
+        val bgColor = if (dialog.context.theme.resolveAttribute(R.attr.launcherBackground, bgTyped, true)) {
+            bgTyped.data
+        } else {
+            Color.BLACK
         }
+        val hideStatus = Prefs.getInstance(dialog.context).hideStatusBar
+        InsetsUtils.applyStatusBarBehavior(window, hideStatus, bgColor)
     }
 
     /**

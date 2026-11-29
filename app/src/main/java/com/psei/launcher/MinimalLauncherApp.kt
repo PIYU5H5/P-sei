@@ -15,6 +15,7 @@ class MinimalLauncherApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        SoftLockActivity.restoreTimeoutIfNeeded(this)
         applyThemeSetting()
         BillingManager.getInstance(this).startConnection()
         AppLimitMonitorService.syncMonitoringState(this)

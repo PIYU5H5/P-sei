@@ -36,7 +36,6 @@ import com.psei.launcher.databinding.DialogAppPickerBinding
 import com.psei.launcher.databinding.DialogKansoProBinding
 import com.psei.launcher.databinding.DialogSecretVipBinding
 import com.psei.launcher.service.AppLimitMonitorService
-import com.psei.launcher.service.LauncherAdminReceiver
 import com.psei.launcher.ui.AppLimitDialogHelper
 import com.psei.launcher.ui.AppListAdapter
 import com.psei.launcher.ui.InsetsUtils
@@ -89,15 +88,24 @@ class SettingsActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         setupInsets()
+        InsetsUtils.applyStatusBarBehavior(window, prefs.hideStatusBar)
+        InsetsUtils.attachStatusBarGuard(window) { prefs.hideStatusBar }
         setupListeners()
         updateUiState()
     }
 
     override fun onResume() {
         super.onResume()
+        InsetsUtils.applyStatusBarBehavior(window, prefs.hideStatusBar)
         updateUiState()
         AppLimitMonitorService.syncMonitoringState(this)
-        SoftLockActivity.restoreTimeoutIfNeeded(this)
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) {
+            InsetsUtils.applyStatusBarBehavior(window, prefs.hideStatusBar)
+        }
     }
 
     override fun onDestroy() {
@@ -157,6 +165,7 @@ class SettingsActivity : AppCompatActivity() {
         binding.switchHideStatusBar.setOnCheckedChangeListener { _, isChecked ->
             if (isBindingUiState) return@setOnCheckedChangeListener
             prefs.hideStatusBar = isChecked
+            InsetsUtils.applyStatusBarBehavior(window, isChecked)
         }
         binding.rowHideStatusBar.setOnClickListener {
             binding.switchHideStatusBar.toggle()
@@ -365,11 +374,6 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
 
-        // Lock Method
-        binding.rowLockMethod.setOnClickListener {
-            showLockMethodDialog()
-        }
-
         // Bottom Left Shortcut
         binding.rowShortcutBottomLeft.setOnClickListener {
             openShortcutPicker(isBottomLeft = true)
@@ -481,17 +485,6 @@ class SettingsActivity : AppCompatActivity() {
             }
             binding.switchBiometricLock.isChecked = prefs.isProUser && prefs.isBiometricLockEnabled
 
-            binding.tvLockMethodSummary.text = if (prefs.lockMethod == Prefs.LOCK_METHOD_DEVICE_ADMIN) {
-                "Device Administrator (Instant Lock • Requires PIN, Google Pay Safe)"
-            } else {
-                val permissionStatus = if (SoftLockActivity.canWriteSettings(this)) {
-                    "Ready"
-                } else {
-                    "Permission Needed"
-                }
-                "Timeout Blackout Lock (Fingerprint & Google Pay Safe • $permissionStatus)"
-            }
-
         // Shortcuts
         val leftKey = prefs.shortcutBottomLeft
         binding.tvShortcutBottomLeft.text = if (leftKey == Prefs.SPECIAL_SHORTCUT_PHONE) {
@@ -571,7 +564,7 @@ class SettingsActivity : AppCompatActivity() {
                 dialog.dismiss()
             }
             .setNegativeButton(R.string.cancel, null)
-            .show()
+            .create().also { InsetsUtils.showDialogPreservingStatusBar(it, prefs.hideStatusBar) }
     }
 
     private fun showThemeDialog() {
@@ -622,7 +615,7 @@ class SettingsActivity : AppCompatActivity() {
                 recreate()
             }
             .setNegativeButton(R.string.cancel, null)
-            .show()
+            .create().also { InsetsUtils.showDialogPreservingStatusBar(it, prefs.hideStatusBar) }
     }
 
     private fun showMindfulDurationDialog() {
@@ -643,7 +636,7 @@ class SettingsActivity : AppCompatActivity() {
                 dialog.dismiss()
             }
             .setNegativeButton(R.string.cancel, null)
-            .show()
+            .create().also { InsetsUtils.showDialogPreservingStatusBar(it, prefs.hideStatusBar) }
     }
 
     private fun showMindfulAppsDialog() {
@@ -673,7 +666,7 @@ class SettingsActivity : AppCompatActivity() {
             .setPositiveButton("Done") { _, _ ->
                 updateUiState()
             }
-            .show()
+            .create().also { InsetsUtils.showDialogPreservingStatusBar(it, prefs.hideStatusBar) }
     }
 
     private fun showProShowcaseDialog(reason: String? = null) {
@@ -769,7 +762,7 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         activeProDialog = dialog
-        dialog.show()
+        InsetsUtils.showDialogPreservingStatusBar(dialog, prefs.hideStatusBar)
     }
 
     private fun showAppLimitsManagerDialog() {
@@ -808,7 +801,7 @@ class SettingsActivity : AppCompatActivity() {
             }
         })
 
-        dialog.show()
+        InsetsUtils.showDialogPreservingStatusBar(dialog, prefs.hideStatusBar)
     }
 
     private fun showTextSizeDialog() {
@@ -836,7 +829,7 @@ class SettingsActivity : AppCompatActivity() {
                 dialog.dismiss()
             }
             .setNegativeButton(R.string.cancel, null)
-            .show()
+            .create().also { InsetsUtils.showDialogPreservingStatusBar(it, prefs.hideStatusBar) }
     }
 
     private fun showAppAlignmentDialog() {
@@ -864,37 +857,7 @@ class SettingsActivity : AppCompatActivity() {
                 dialog.dismiss()
             }
             .setNegativeButton(R.string.cancel, null)
-            .show()
-    }
-
-    private fun showLockMethodDialog() {
-        val options = arrayOf(
-            "Timeout Blackout Lock (Recommended • Keeps Fingerprint & Google Pay)",
-            "Device Administrator (Instant Lock • Requires PIN, Google Pay Safe)"
-        )
-        val currentIndex = if (prefs.lockMethod == Prefs.LOCK_METHOD_DEVICE_ADMIN) 1 else 0
-
-        AlertDialog.Builder(this)
-            .setTitle(R.string.pref_lock_method)
-            .setSingleChoiceItems(options, currentIndex) { dialog, which ->
-                if (which == 0) {
-                    prefs.lockMethod = Prefs.LOCK_METHOD_TIMEOUT
-                    if (!SoftLockActivity.canWriteSettings(this)) {
-                        Toast.makeText(this, R.string.write_settings_prompt, Toast.LENGTH_LONG).show()
-                        SoftLockActivity.promptWriteSettingsPermission(this)
-                    }
-                } else {
-                    prefs.lockMethod = Prefs.LOCK_METHOD_DEVICE_ADMIN
-                    if (!LauncherAdminReceiver.isActive(this)) {
-                        Toast.makeText(this, R.string.device_admin_prompt, Toast.LENGTH_LONG).show()
-                        LauncherAdminReceiver.requestAdmin(this)
-                    }
-                }
-                updateUiState()
-                dialog.dismiss()
-            }
-            .setNegativeButton(R.string.cancel, null)
-            .show()
+            .create().also { InsetsUtils.showDialogPreservingStatusBar(it, prefs.hideStatusBar) }
     }
 
     private fun showDuolingoEditDialog() {
@@ -950,7 +913,7 @@ class SettingsActivity : AppCompatActivity() {
             dialog.dismiss()
         }
 
-        dialog.show()
+        InsetsUtils.showDialogPreservingStatusBar(dialog, prefs.hideStatusBar)
     }
 
     private fun openShortcutPicker(isBottomLeft: Boolean) {
@@ -1004,7 +967,7 @@ class SettingsActivity : AppCompatActivity() {
             }
         })
 
-        dialog.show()
+        InsetsUtils.showDialogPreservingStatusBar(dialog, prefs.hideStatusBar)
     }
 
     private fun openSwipeShortcutPicker(isSwipeLeft: Boolean) {
@@ -1058,7 +1021,7 @@ class SettingsActivity : AppCompatActivity() {
             }
         })
 
-        dialog.show()
+        InsetsUtils.showDialogPreservingStatusBar(dialog, prefs.hideStatusBar)
     }
 
     /**
@@ -1078,19 +1041,17 @@ class SettingsActivity : AppCompatActivity() {
 
             3. Set as Default Home App:
             Open Settings -> Apps -> Default apps -> Home app and choose P-Sei.
-
-            4. Keep Screen Lock & Google Pay Working Together:
-            Use Timeout Blackout Lock (default) with "Modify system settings" enabled so Fingerprint unlock and Google Pay / UPI both work.
         """.trimIndent()
 
-        AlertDialog.Builder(this)
+        val dialog = AlertDialog.Builder(this)
             .setTitle(R.string.pref_stability_help)
             .setMessage(message)
             .setPositiveButton("Open Battery Settings") { _, _ ->
                 tryOpenBatterySettings()
             }
             .setNegativeButton("Close", null)
-            .show()
+            .create()
+        InsetsUtils.showDialogPreservingStatusBar(dialog, prefs.hideStatusBar)
     }
 
     private fun tryOpenBatterySettings() {
@@ -1195,7 +1156,7 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
 
-        dialog.show()
+        InsetsUtils.showDialogPreservingStatusBar(dialog, prefs.hideStatusBar)
     }
 
     private fun vibrateTick() {

@@ -57,15 +57,20 @@ object AppLimitDialogHelper {
         "2 hours (120m)"
     )
 
+    private fun showAlertPreservingStatusBar(context: Context, builder: AlertDialog.Builder) {
+        val dialog = builder.create()
+        InsetsUtils.showDialogPreservingStatusBar(dialog, Prefs.getInstance(context).hideStatusBar)
+    }
+
     fun showUsageAccessPromptDialog(context: Context) {
-        AlertDialog.Builder(context)
+        val builder = AlertDialog.Builder(context)
             .setTitle("Usage Access Required")
             .setMessage("To track daily screen time accurately and enforce app timers, P-Sei needs Usage Access permission.")
             .setPositiveButton("Open Settings") { _, _ ->
                 UsageHelper.openUsageAccessSettings(context)
             }
             .setNegativeButton(R.string.cancel, null)
-            .show()
+        showAlertPreservingStatusBar(context, builder)
     }
 
     fun showOverlayPermissionPromptDialog(context: Context, onContinueAnyway: (() -> Unit)? = null) {
@@ -86,7 +91,7 @@ object AppLimitDialogHelper {
         } else {
             builder.setNegativeButton(R.string.cancel, null)
         }
-        builder.show()
+        showAlertPreservingStatusBar(context, builder)
     }
 
     fun showSetAppLimitDialog(
@@ -98,7 +103,7 @@ object AppLimitDialogHelper {
         val currentLimit = prefs.getAppScreenTimeLimit(app.packageName)
         val currentIdx = LIMIT_MINUTES.indexOf(currentLimit).let { if (it >= 0) it else 0 }
 
-        AlertDialog.Builder(context)
+        val builder = AlertDialog.Builder(context)
             .setTitle("Daily Limit: ${app.label}")
             .setSingleChoiceItems(LIMIT_LABELS, currentIdx) { dialog, which ->
                 val chosen = LIMIT_MINUTES[which]
@@ -120,7 +125,7 @@ object AppLimitDialogHelper {
                 }
             }
             .setNegativeButton(R.string.cancel, null)
-            .show()
+        showAlertPreservingStatusBar(context, builder)
     }
 
     /**
@@ -209,14 +214,12 @@ object AppLimitDialogHelper {
         window.statusBarColor = Color.TRANSPARENT
         window.navigationBarColor = Color.TRANSPARENT
         WindowCompat.setDecorFitsSystemWindows(window, false)
-        val bgTyped = TypedValue()
-        val bgColor = if (dialog.context.theme.resolveAttribute(R.attr.launcherBackground, bgTyped, true)) {
-            bgTyped.data
-        } else {
-            Color.BLACK
-        }
+        val bgColor = InsetsUtils.resolveThemeBackgroundColor(dialog.context)
         val hideStatus = Prefs.getInstance(dialog.context).hideStatusBar
         InsetsUtils.applyStatusBarBehavior(window, hideStatus, bgColor)
+        dialog.setOnShowListener {
+            InsetsUtils.applyStatusBarBehavior(window, hideStatus, bgColor)
+        }
     }
 
     /**

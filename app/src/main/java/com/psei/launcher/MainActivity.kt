@@ -69,7 +69,6 @@ import com.psei.launcher.databinding.ItemDailyFocusBinding
 import com.psei.launcher.databinding.ItemHomeSlotBinding
 import com.psei.launcher.service.AppLimitMonitorService
 import com.psei.launcher.service.DuolingoNotificationListener
-import com.psei.launcher.service.LauncherAdminReceiver
 import com.psei.launcher.ui.AppLimitDialogHelper
 import com.psei.launcher.ui.AppListAdapter
 import com.psei.launcher.ui.GestureHandler
@@ -134,7 +133,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
     private val timeDateReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
             loadTodayCalendarEvents(force = true)
-            renderScreenTimeGlance(force = false)
+            renderScreenTimeGlance(force = true)
             if (intent?.action == Intent.ACTION_DATE_CHANGED || intent?.action == Intent.ACTION_TIMEZONE_CHANGED) {
                 renderDailyIntent()
             }
@@ -211,6 +210,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         binding.homeContainer.setBackgroundColor(Color.TRANSPARENT)
         binding.drawerContainer.setBackgroundColor(bgColor)
         InsetsUtils.applyStatusBarBehavior(window, prefs.hideStatusBar, bgColor)
+        InsetsUtils.attachStatusBarGuard(window) { prefs.hideStatusBar }
         setupRecyclerView()
         setupSearch()
         setupGestures()
@@ -261,7 +261,6 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         isForeground = true
         AppLimitMonitorService.onLauncherResumed(this)
         AppLimitMonitorService.syncMonitoringState(this)
-        SoftLockActivity.restoreTimeoutIfNeeded(this)
 
         if (prefs.theme != currentAppliedTheme) {
             recreate()
@@ -458,10 +457,6 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
 
     private fun setupGestures() {
         val gestureCallbacks = object : GestureHandler.Callbacks {
-            override fun onDoubleTap() {
-                handleDoubleTapLock()
-            }
-
             override fun onSwipeUp() {
                 openDrawer()
             }
@@ -910,7 +905,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         }
 
         activeDialog = dialog
-        dialog.show()
+        InsetsUtils.showDialogPreservingStatusBar(dialog, prefs.hideStatusBar)
     }
 
     // =========================================================================
@@ -1133,7 +1128,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         }
 
         activeDialog = dialog
-        dialog.show()
+        InsetsUtils.showDialogPreservingStatusBar(dialog, prefs.hideStatusBar)
 
         // Focus appropriate field smoothly
         dialogBinding.etDailyIntent1.postDelayed({
@@ -1157,7 +1152,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
             getString(R.string.daily_intent_clear_all)
         )
 
-        AlertDialog.Builder(this)
+        val menuDialog = AlertDialog.Builder(this)
             .setTitle(item.text)
             .setItems(options) { _, which ->
                 when (which) {
@@ -1178,7 +1173,8 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
                     }
                 }
             }
-            .show()
+            .create()
+        InsetsUtils.showDialogPreservingStatusBar(menuDialog, prefs.hideStatusBar)
     }
 
     // =========================================================================
@@ -1217,8 +1213,8 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         }
 
         val now = System.currentTimeMillis()
-        if (!force && (now - lastScreenTimeQueryTime < 60_000L)) {
-            // Already up-to-date within 1 minute; prevent background system_server query thrashing
+        if (!force && (now - lastScreenTimeQueryTime < 2_000L)) {
+            // Brief debounce to avoid redundant IPC calls within the same gesture transition
             return
         }
         lastScreenTimeQueryTime = now
@@ -1370,6 +1366,15 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         binding.etSearch.text?.clear()
         binding.etSearch.clearFocus()
 
+        if (prefs.hideStatusBar) {
+            InsetsUtils.applyStatusBarBehavior(window, true)
+            binding.rootLayout.postDelayed({
+                if (!isFinishing && !isDestroyed && prefs.hideStatusBar && hasWindowFocus()) {
+                    InsetsUtils.applyStatusBarBehavior(window, true)
+                }
+            }, 160L)
+        }
+
         binding.drawerContainer.animate()
             .alpha(0f)
             .setDuration(100)
@@ -1472,7 +1477,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         }
 
         activeDialog = dialog
-        dialog.show()
+        InsetsUtils.showDialogPreservingStatusBar(dialog, prefs.hideStatusBar)
         AppLimitDialogHelper.animateFullscreenEntrance(
             dialogBinding.root,
             dialogBinding.centerLockoutContainer,
@@ -1661,7 +1666,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         }
 
         activeDialog = dialog
-        dialog.show()
+        InsetsUtils.showDialogPreservingStatusBar(dialog, prefs.hideStatusBar)
         AppLimitDialogHelper.animateFullscreenEntrance(
             dialogBinding.root,
             dialogBinding.centerPromptContainer,
@@ -1768,7 +1773,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         }
 
         activeDialog = dialog
-        dialog.show()
+        InsetsUtils.showDialogPreservingStatusBar(dialog, prefs.hideStatusBar)
     }
 
     private fun handleBottomShortcut(shortcutKey: String, isPhone: Boolean) {
@@ -1807,30 +1812,8 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
     }
 
     /**
-     * Double tap on empty space to lock screen.
-     * Uses Accessibility Service by default (preserves fingerprint unlock on vivo Y53s / Funtouch OS).
-     */
-    private fun handleDoubleTapLock() {
-        vibrateTick()
-        if (prefs.lockMethod == Prefs.LOCK_METHOD_DEVICE_ADMIN) {
-            if (LauncherAdminReceiver.isActive(this)) {
-                LauncherAdminReceiver.lockScreen(this)
-            } else {
-                Toast.makeText(this, R.string.device_admin_prompt, Toast.LENGTH_LONG).show()
-                LauncherAdminReceiver.requestAdmin(this)
-            }
-        } else {
-            if (SoftLockActivity.canWriteSettings(this)) {
-                SoftLockActivity.lockScreen(this)
-            } else {
-                Toast.makeText(this, R.string.write_settings_prompt, Toast.LENGTH_LONG).show()
-                SoftLockActivity.promptWriteSettingsPermission(this)
-            }
-        }
-    }
-
-    /**
      * Swipe down to expand the notification shade without using Accessibility Services.
+     * Falls back to temporarily revealing the status bar if OS/OEM blocks shade reflection.
      */
     private fun handleSwipeDownNotifications() {
         try {
@@ -1839,6 +1822,9 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
             val expandNotifications: Method = statusBarManagerClass.getMethod("expandNotificationsPanel")
             expandNotifications.invoke(statusBarService)
         } catch (e: Exception) {
+            if (prefs.hideStatusBar) {
+                InsetsUtils.temporarilyRevealStatusBar(window) { prefs.hideStatusBar }
+            }
             Toast.makeText(this, "Swipe down from the top edge for notifications", Toast.LENGTH_SHORT).show()
         }
     }
@@ -1970,7 +1956,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         }
 
         activeDialog = dialog
-        dialog.show()
+        InsetsUtils.showDialogPreservingStatusBar(dialog, prefs.hideStatusBar)
     }
 
     private fun showRenameDialog(app: AppModel) {
@@ -2031,7 +2017,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         }
 
         activeDialog = dialog
-        dialog.show()
+        InsetsUtils.showDialogPreservingStatusBar(dialog, prefs.hideStatusBar)
     }
 
     private fun openSlotReassignPicker(slotIndex: Int) {
@@ -2073,7 +2059,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         })
 
         activeDialog = dialog
-        dialog.show()
+        InsetsUtils.showDialogPreservingStatusBar(dialog, prefs.hideStatusBar)
     }
 
     private fun openAppPickerForShortcut(isBottomLeft: Boolean) {
@@ -2128,7 +2114,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         })
 
         activeDialog = dialog
-        dialog.show()
+        InsetsUtils.showDialogPreservingStatusBar(dialog, prefs.hideStatusBar)
     }
 
     private fun vibrateTick() {

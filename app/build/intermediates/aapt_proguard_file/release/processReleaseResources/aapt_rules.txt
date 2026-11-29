@@ -14,8 +14,6 @@
 -keep class com.psei.launcher.service.AppLimitMonitorService { <init>(); }
 -keep class com.psei.launcher.service.BootReceiver { <init>(); }
 -keep class com.psei.launcher.service.DuolingoNotificationListener { <init>(); }
--keep class com.psei.launcher.service.LauncherAdminReceiver { <init>(); }
--keep class com.psei.launcher.service.LockAccessibilityService { <init>(); }
 -keep class android.widget.Space { <init>(android.content.Context, android.util.AttributeSet); }
 
 -keep class androidx.appcompat.app.AlertController$RecycleListView { <init>(android.content.Context, android.util.AttributeSet); }

@@ -34,9 +34,6 @@ class Prefs private constructor(context: Context) {
         const val ALIGNMENT_CENTER = "center"
         const val ALIGNMENT_RIGHT = "right"
 
-        const val LOCK_METHOD_TIMEOUT = "timeout"
-        const val LOCK_METHOD_DEVICE_ADMIN = "device_admin"
-
         private const val KEY_IS_PRO_USER = "pref_is_pro_user"
 
         private const val KEY_THEME = "pref_theme"
@@ -54,7 +51,6 @@ class Prefs private constructor(context: Context) {
         private const val KEY_SHORTCUT_BOTTOM_RIGHT = "pref_shortcut_bottom_right"
         private const val KEY_SHORTCUT_SWIPE_LEFT = "pref_shortcut_swipe_left"
         private const val KEY_SHORTCUT_SWIPE_RIGHT = "pref_shortcut_swipe_right"
-        private const val KEY_LOCK_METHOD = "pref_lock_method"
 
         private const val KEY_SHOW_CALENDAR_WIDGET = "pref_show_calendar_widget"
         private const val KEY_SHOW_DUOLINGO_WIDGET = "pref_show_duolingo_widget"
@@ -99,10 +95,6 @@ class Prefs private constructor(context: Context) {
     var isVipUser: Boolean
         get() = sp.getBoolean("pref_is_vip_user", false)
         set(value) = sp.edit().putBoolean("pref_is_vip_user", value).apply()
-
-    var savedSoftLockTimeoutMs: Int
-        get() = sp.getInt("pref_saved_soft_lock_timeout", -1)
-        set(value) = sp.edit().putInt("pref_saved_soft_lock_timeout", value).apply()
 
     var theme: String
         get() = sp.getString(KEY_THEME, THEME_DARK) ?: THEME_DARK
@@ -196,13 +188,6 @@ class Prefs private constructor(context: Context) {
     var shortcutSwipeRight: String?
         get() = sp.getString(KEY_SHORTCUT_SWIPE_RIGHT, null)
         set(value) = sp.edit().putString(KEY_SHORTCUT_SWIPE_RIGHT, value).apply()
-
-    var lockMethod: String
-        get() {
-            val saved = sp.getString(KEY_LOCK_METHOD, LOCK_METHOD_TIMEOUT) ?: LOCK_METHOD_TIMEOUT
-            return if (saved == LOCK_METHOD_DEVICE_ADMIN) LOCK_METHOD_DEVICE_ADMIN else LOCK_METHOD_TIMEOUT
-        }
-        set(value) = sp.edit().putString(KEY_LOCK_METHOD, value).apply()
 
     var showCalendarWidget: Boolean
         get() = sp.getBoolean(KEY_SHOW_CALENDAR_WIDGET, true)

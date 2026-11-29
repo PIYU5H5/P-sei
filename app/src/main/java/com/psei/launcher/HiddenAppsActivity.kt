@@ -1,4 +1,4 @@
-﻿package com.psei.launcher
+package com.psei.launcher
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
@@ -45,6 +45,8 @@ class HiddenAppsActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         setupInsets()
+        InsetsUtils.applyStatusBarBehavior(window, prefs.hideStatusBar)
+        InsetsUtils.attachStatusBarGuard(window) { prefs.hideStatusBar }
         setupRecyclerView()
 
         binding.btnBackHidden.setOnClickListener {
@@ -52,6 +54,18 @@ class HiddenAppsActivity : AppCompatActivity() {
         }
 
         loadHiddenApps()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        InsetsUtils.applyStatusBarBehavior(window, prefs.hideStatusBar)
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) {
+            InsetsUtils.applyStatusBarBehavior(window, prefs.hideStatusBar)
+        }
     }
 
     private fun setupInsets() {

@@ -18,29 +18,42 @@
     <!-- Offline Google Calendar Daily Events Widget -->
     <uses-permission android:name="android.permission.READ_CALENDAR" />
 
-    <!-- App Screen-Time Limits (Usage Stats + Overlay Guard + Background Limit Monitor) -->
+    <!-- App Screen-Time Limits -->
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
-    <!-- Pure Black System Wallpaper Sync (Terminates OEM live wallpapers to eliminate Recents blur lag) -->
-    <uses-permission android:name="android.permission.SET_WALLPAPER" />
-
     <!-- Allows launcher to trigger app uninstallation dialogs on Android 8.0+ / 11+ -->
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
 
     <!--
         Android 11+ (API 30+) Package Visibility requirement.
-        Using a focused <queries> block for LAUNCHER intents avoids needing the high-risk
-        QUERY_ALL_PACKAGES permission while correctly discovering all user-facing launchable apps.
+        Focused <queries> for LAUNCHER apps, Dialer, Camera, and Calendar across all OEMs
+        without requesting QUERY_ALL_PACKAGES.
     -->
     <queries>
         <intent>
             <action android:name="android.intent.action.MAIN" />
 
             <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+
+            <category android:name="android.intent.category.HOME" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.DIAL" />
+        </intent>
+        <intent>
+            <action android:name="android.media.action.STILL_IMAGE_CAMERA" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+
+            <category android:name="android.intent.category.APP_CALENDAR" />
         </intent>
         <intent>
             <action android:name="com.android.vending.billing.InAppBillingService.BIND" />
@@ -94,8 +107,8 @@
 
         <!--
             Normal App Entry Activity (Registered ONLY with LAUNCHER).
-            This guarantees that OEM launchers (like vivo stock launcher) will display
-            "P Launcher" with its icon in the phone's app drawer and home screen.
+            This guarantees that stock OEM launchers will display
+            P-Sei with its icon in the device's app drawer and home screen.
         -->
         <activity
             android:name="com.psei.launcher.LauncherActivity"
@@ -129,24 +142,6 @@
             android:exported="false"
             android:label="@string/title_hidden_apps"
             android:screenOrientation="portrait" />
-
-        <!--
-            Lock Screen Accessibility Service (Preferred modern lock method).
-            Uses GLOBAL_ACTION_LOCK_SCREEN on Android 9+ (API 28+).
-            Crucially, this does NOT invalidate biometric/fingerprint unlock on Funtouch OS.
-        -->
-        <service
-            android:name="com.psei.launcher.service.LockAccessibilityService"
-            android:exported="true"
-            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE" >
-            <intent-filter>
-                <action android:name="android.accessibilityservice.AccessibilityService" />
-            </intent-filter>
-
-            <meta-data
-                android:name="android.accessibilityservice"
-                android:resource="@xml/accessibility_service_config" />
-        </service>
 
         <!--
             Duolingo Notification Listener Service (Optional auto-sync).
@@ -183,25 +178,6 @@
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
-            </intent-filter>
-        </receiver>
-
-        <!--
-            Alternative Device Admin Receiver for legacy lockNow().
-            Allows users who prefer Device Admin over Accessibility to lock screen.
-        -->
-        <receiver
-            android:name="com.psei.launcher.service.LauncherAdminReceiver"
-            android:description="@string/admin_receiver_description"
-            android:exported="true"
-            android:label="@string/admin_receiver_label"
-            android:permission="android.permission.BIND_DEVICE_ADMIN" >
-            <meta-data
-                android:name="android.app.device_admin"
-                android:resource="@xml/device_admin_sample" />
-
-            <intent-filter>
-                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
             </intent-filter>
         </receiver>
 

@@ -15,14 +15,22 @@ import java.util.Calendar
 
 /**
  * Lightweight helper to query daily app screen-time usage from native UsageStatsManager.
- * - Uses native INTERVAL_DAILY buckets for total daily screen-time glance to match Digital Wellbeing.
- * - Uses exact live UsageEvents intervals (including active ongoing foreground sessions) for
- *   second-accurate app time-limit enforcement without OS bucket flush lag.
+ * - Uses strict local-midnight-aligned live UsageEvents timelines across all foreground user apps
+ *   and active launcher sessions while excluding SystemUI, lockscreens, AOD, and system prompts,
+ *   matching Android Device Settings / Digital Wellbeing.
+ * - Uses the same exact UsageEvents state machine for second-accurate app time-limit enforcement.
  * Zero external libraries, zero battery drain, zero network calls.
  */
 object UsageHelper {
 
-    private val SYSTEM_IGNORED_PACKAGES = setOf(
+    private const val EVENT_KEYGUARD_HIDDEN = 17
+    private const val EVENT_KEYGUARD_SHOWN = 18
+    private const val EVENT_DEVICE_SHUTDOWN = 26
+    private const val EVENT_DEVICE_STARTUP = 27
+    private const val PRE_MIDNIGHT_LOOKBACK_MS = 6 * 3600 * 1000L
+    private const val MAX_SINGLE_SESSION_MS = 12 * 3600 * 1000L
+
+    private val SYSTEM_CHROME_PACKAGES = setOf(
         "com.android.systemui",
         "android",
         "com.google.android.permissioncontroller",
@@ -30,14 +38,23 @@ object UsageHelper {
         "com.google.android.packageinstaller",
         "com.android.packageinstaller",
         "com.vivo.upslide",
-        "com.bbk.launcher2",
         "com.vivo.floatingball",
+        "com.samsung.android.app.aodservice",
+        "com.vivo.alwayson",
+        "com.miui.aod",
+        "com.oplus.aod",
+        "com.oneplus.aod"
+    )
+
+    private val SYSTEM_IGNORED_PACKAGES = SYSTEM_CHROME_PACKAGES + setOf(
+        "com.bbk.launcher2",
         "com.android.launcher3",
         "com.vivo.simplelauncher",
         "com.vivo.privacylauncher",
         "com.google.android.apps.nexuslauncher",
         "com.sec.android.app.launcher",
         "com.miui.home",
+        "com.mi.android.globallauncher",
         "com.oppo.launcher",
         "com.oneplus.launcher",
         "com.huawei.android.launcher",
@@ -171,123 +188,186 @@ object UsageHelper {
     }
 
     /**
+     * Core single-timeline UsageEvents engine anchored to local midnight (00:00:00).
+     * Queries a short pre-midnight lookback so sessions crossing midnight are trimmed cleanly
+     * at [startOfDay], ensures overlapping activities never double-count wall-clock time,
+     * and pauses counting whenever the screen becomes non-interactive or locked.
+     */
+    /**
+     * Collects per-package foreground durations since local midnight [startOfDay] from live UsageEvents.
+     * Uses a short pre-midnight lookback so sessions crossing midnight are clamped cleanly at [startOfDay],
+     * prevents overlapping multi-activity double counting, and closes sessions on screen-off / keyguard.
+     */
+    private fun queryTodayEventsPerPackage(
+        context: Context,
+        usageStatsManager: UsageStatsManager,
+        startOfDay: Long,
+        now: Long,
+        targetPackage: String?,
+        nonCountedPackages: Set<String>
+    ): Map<String, Long> {
+        val perPackage = HashMap<String, Long>()
+        val queryStart = (startOfDay - PRE_MIDNIGHT_LOOKBACK_MS).coerceAtLeast(0L)
+
+        val events = try {
+            usageStatsManager.queryEvents(queryStart, now)
+        } catch (e: Exception) {
+            return perPackage
+        } ?: return perPackage
+
+        var activePackage: String? = null
+        var sessionStart = -1L
+        var isScreenInteractive = true
+        val activeCounts = HashMap<String, Int>()
+        val event = UsageEvents.Event()
+
+        fun commitSession(endTs: Long) {
+            val pkg = activePackage ?: return
+            if (sessionStart == -1L || !isScreenInteractive) return
+            val clampedStart = maxOf(sessionStart, startOfDay)
+            val clampedEnd = minOf(endTs, now)
+            val delta = clampedEnd - clampedStart
+            if (delta in 1 until MAX_SINGLE_SESSION_MS) {
+                if (targetPackage == null || pkg == targetPackage) {
+                    perPackage[pkg] = (perPackage[pkg] ?: 0L) + delta
+                }
+            }
+        }
+
+        fun closeActiveSession(endTs: Long) {
+            commitSession(endTs)
+            activePackage = null
+            sessionStart = -1L
+            activeCounts.clear()
+        }
+
+        while (events.hasNextEvent()) {
+            events.getNextEvent(event)
+            val ts = event.timeStamp
+            if (ts < queryStart || ts > now) continue
+
+            when (event.eventType) {
+                UsageEvents.Event.SCREEN_INTERACTIVE,
+                EVENT_KEYGUARD_HIDDEN -> {
+                    isScreenInteractive = true
+                }
+                UsageEvents.Event.SCREEN_NON_INTERACTIVE,
+                EVENT_DEVICE_SHUTDOWN -> {
+                    closeActiveSession(ts)
+                    isScreenInteractive = false
+                }
+                EVENT_DEVICE_STARTUP -> {
+                    activePackage = null
+                    sessionStart = -1L
+                    activeCounts.clear()
+                    isScreenInteractive = true
+                }
+                EVENT_KEYGUARD_SHOWN -> {
+                    closeActiveSession(ts)
+                }
+                UsageEvents.Event.ACTIVITY_RESUMED -> {
+                    val pkg = event.packageName ?: continue
+                    val compKey = event.className.orEmpty()
+                    if (nonCountedPackages.contains(pkg)) {
+                        closeActiveSession(ts)
+                    } else {
+                        if (activePackage != null && activePackage != pkg) {
+                            closeActiveSession(ts)
+                        }
+                        if (activePackage == null) {
+                            activePackage = pkg
+                            sessionStart = ts
+                        }
+                        activeCounts[compKey] = (activeCounts[compKey] ?: 0) + 1
+                    }
+                }
+                UsageEvents.Event.ACTIVITY_PAUSED -> {
+                    val pkg = event.packageName ?: continue
+                    if (activePackage == pkg) {
+                        val compKey = event.className.orEmpty()
+                        val prev = activeCounts[compKey] ?: 0
+                        if (prev <= 1) {
+                            activeCounts.remove(compKey)
+                        } else {
+                            activeCounts[compKey] = prev - 1
+                        }
+                        if (activeCounts.isEmpty()) {
+                            closeActiveSession(ts)
+                        }
+                    }
+                }
+            }
+        }
+
+        if (activePackage != null && sessionStart != -1L && isScreenInteractive) {
+            val powerManager = context.getSystemService(Context.POWER_SERVICE) as? PowerManager
+            if (powerManager?.isInteractive != false) {
+                commitSession(now)
+            }
+        }
+
+        return perPackage
+    }
+
+    /**
+     * Collects per-package foreground durations from INTERVAL_DAILY buckets that strictly started
+     * today ([firstTimeStamp] >= [startOfDay]), recovering usage when raw UsageEvents were trimmed
+     * or cleared (e.g. reinstall or ring-buffer rollover) without ever pulling yesterday's data.
+     */
+    private fun queryTodayOnlyBucketsPerPackage(
+        usageStatsManager: UsageStatsManager,
+        startOfDay: Long,
+        now: Long,
+        targetPackage: String?,
+        nonCountedPackages: Set<String>
+    ): Map<String, Long> {
+        val perPackage = HashMap<String, Long>()
+        val stats = try {
+            usageStatsManager.queryUsageStats(UsageStatsManager.INTERVAL_DAILY, startOfDay, now)
+        } catch (e: Exception) {
+            null
+        } ?: return perPackage
+
+        val maxTodayWindow = (now - startOfDay).coerceAtLeast(0L)
+        for (stat in stats) {
+            val pkg = stat.packageName ?: continue
+            if (nonCountedPackages.contains(pkg)) continue
+            if (targetPackage != null && pkg != targetPackage) continue
+            if (stat.firstTimeStamp >= startOfDay && stat.lastTimeUsed >= startOfDay && stat.totalTimeInForeground > 0L) {
+                val updated = ((perPackage[pkg] ?: 0L) + stat.totalTimeInForeground).coerceAtMost(maxTodayWindow)
+                perPackage[pkg] = updated
+            }
+        }
+        return perPackage
+    }
+
+    /**
      * Returns real-time active foreground usage in milliseconds today (since local midnight)
      * for a specific package, including any ongoing active foreground session right now.
-     *
-     * Handles multi-activity intra-app transitions cleanly (ActivityA.PAUSED -> ActivityB.RESUMED
-     * -> ActivityA.STOPPED) so active sessions are never prematurely dropped.
      */
     fun getTodayUsageMillis(context: Context, packageName: String): Long {
         if (!hasUsagePermission(context)) return 0L
         val usageStatsManager = context.getSystemService(Context.USAGE_STATS_SERVICE) as? UsageStatsManager ?: return 0L
-
         val startOfDay = getStartOfDayMillis()
         val now = System.currentTimeMillis()
         if (now <= startOfDay) return 0L
 
-        var totalMillis = 0L
-        var hadEvents = false
-
-        try {
-            val events = usageStatsManager.queryEvents(startOfDay, now)
-            if (events != null) {
-                val event = UsageEvents.Event()
-                val activeCounts = HashMap<String, Int>()
-                var sessionStart = -1L
-
-                val maxSingleSessionMs = 12 * 3600 * 1000L
-
-                while (events.hasNextEvent()) {
-                    events.getNextEvent(event)
-                    val ts = event.timeStamp
-                    if (ts < startOfDay) continue
-
-                    val pkg = event.packageName ?: continue
-                    val type = event.eventType
-
-                    if (pkg == packageName) {
-                        hadEvents = true
-                        val compKey = event.className.orEmpty()
-
-                        when (type) {
-                            UsageEvents.Event.ACTIVITY_RESUMED -> {
-                                activeCounts[compKey] = (activeCounts[compKey] ?: 0) + 1
-                                if (sessionStart == -1L) {
-                                    sessionStart = ts
-                                }
-                            }
-                            UsageEvents.Event.ACTIVITY_PAUSED -> {
-                                val prev = activeCounts[compKey] ?: 0
-                                if (prev <= 1) {
-                                    activeCounts.remove(compKey)
-                                } else {
-                                    activeCounts[compKey] = prev - 1
-                                }
-                                if (activeCounts.isEmpty() && sessionStart != -1L) {
-                                    val delta = ts - sessionStart
-                                    if (delta in 1 until maxSingleSessionMs) {
-                                        totalMillis += delta
-                                    }
-                                    sessionStart = -1L
-                                }
-                            }
-                        }
-                    } else {
-                        // Screen locked / display turned off / launcher resumed closes any open foreground session cleanly
-                        val closesSession = type == UsageEvents.Event.SCREEN_NON_INTERACTIVE ||
-                            type == UsageEvents.Event.KEYGUARD_SHOWN ||
-                            type == UsageEvents.Event.DEVICE_SHUTDOWN ||
-                            (pkg == context.packageName && type == UsageEvents.Event.ACTIVITY_RESUMED)
-
-                        if (closesSession && sessionStart != -1L) {
-                            val delta = ts - sessionStart
-                            if (delta in 1 until maxSingleSessionMs) {
-                                totalMillis += delta
-                            }
-                            sessionStart = -1L
-                            activeCounts.clear()
-                        }
-                    }
-                }
-
-                // Include currently running foreground session if screen is on
-                if (sessionStart != -1L && now > sessionStart) {
-                    val powerManager = context.getSystemService(Context.POWER_SERVICE) as? PowerManager
-                    val isInteractive = powerManager?.isInteractive ?: true
-                    if (isInteractive) {
-                        val delta = now - sessionStart
-                        if (delta in 1 until maxSingleSessionMs) {
-                            totalMillis += delta
-                        }
-                    }
-                }
-            }
-        } catch (e: Exception) {
-            // Fall through to bucket fallback
-        }
-
-        // Fallback if UsageEvents buffer was unavailable or empty
-        if (!hadEvents || totalMillis == 0L) {
-            try {
-                val statsList = usageStatsManager.queryUsageStats(UsageStatsManager.INTERVAL_DAILY, startOfDay, now)
-                if (!statsList.isNullOrEmpty()) {
-                    val pkgStats = statsList.filter { it.packageName == packageName && it.lastTimeUsed >= startOfDay }
-                    val todayBuckets = pkgStats.filter { it.firstTimeStamp >= startOfDay }
-                    val bucketMillis = if (todayBuckets.isNotEmpty()) {
-                        todayBuckets.sumOf { it.totalTimeInForeground }
-                    } else {
-                        0L
-                    }
-                    if (bucketMillis > totalMillis) {
-                        return bucketMillis
-                    }
-                }
-            } catch (e: Exception) {
-                // Ignored
-            }
-        }
-
-        return totalMillis
+        val eventsMap = queryTodayEventsPerPackage(
+            context = context,
+            usageStatsManager = usageStatsManager,
+            startOfDay = startOfDay,
+            now = now,
+            targetPackage = packageName,
+            nonCountedPackages = SYSTEM_CHROME_PACKAGES
+        )
+        val bucketsMap = queryTodayOnlyBucketsPerPackage(
+            usageStatsManager = usageStatsManager,
+            startOfDay = startOfDay,
+            now = now,
+            targetPackage = packageName,
+            nonCountedPackages = SYSTEM_CHROME_PACKAGES
+        )
+        return maxOf(eventsMap[packageName] ?: 0L, bucketsMap[packageName] ?: 0L)
     }
 
     /**
@@ -298,61 +378,43 @@ object UsageHelper {
     }
 
     /**
-     * Returns the total active screen time spent across all user applications today
-     * (since midnight 00:00:00) in minutes. Returns -1 if usage permission is not granted.
-     *
-     * Production Multi-OEM Architecture:
-     * - Uses Android's native INTERVAL_DAILY usage stats.
-     * - Filters for usage strictly used today (lastTimeUsed >= startOfDay).
-     * - Groups by package and aggregates all buckets started today (firstTimeStamp >= startOfDay)
-     *   which captures full usage even if the phone rebooted or updated today.
-     * - For non-standard OEM daily buckets that straddle midnight, falls back to the latest active bucket.
-     * - Dynamically excludes all OEM stock home launchers (Samsung One UI, Pixel Launcher,
-     *   Xiaomi HyperOS/MIUI, Vivo, Oppo, OnePlus, Motorola, etc.) and P-Sei itself so only actual app usage counts.
-     * - Directly matches Google Digital Wellbeing and Android System Settings.
+     * Returns the total active screen time today (strictly since local midnight 00:00:00)
+     * in minutes, matching Android Device Settings / Digital Wellbeing.
+     * Combines live local-midnight UsageEvents with today-only INTERVAL_DAILY buckets
+     * (firstTimeStamp >= startOfDay) per package so neither UTC rollover nor event-buffer
+     * pruning/reinstall gaps cause discrepancies.
      */
     fun getTotalScreenTimeTodayMinutes(context: Context): Int {
         if (!hasUsagePermission(context)) return -1
         val usageStatsManager = context.getSystemService(Context.USAGE_STATS_SERVICE) as? UsageStatsManager ?: return -1
-
-        val calendar = Calendar.getInstance().apply {
-            set(Calendar.HOUR_OF_DAY, 0)
-            set(Calendar.MINUTE, 0)
-            set(Calendar.SECOND, 0)
-            set(Calendar.MILLISECOND, 0)
-        }
-        val startOfDay = calendar.timeInMillis
+        val startOfDay = getStartOfDayMillis()
         val now = System.currentTimeMillis()
         if (now <= startOfDay) return 0
 
-        val ignoredPackages = getIgnoredPackages(context)
+        val eventsMap = queryTodayEventsPerPackage(
+            context = context,
+            usageStatsManager = usageStatsManager,
+            startOfDay = startOfDay,
+            now = now,
+            targetPackage = null,
+            nonCountedPackages = SYSTEM_CHROME_PACKAGES
+        )
+        val bucketsMap = queryTodayOnlyBucketsPerPackage(
+            usageStatsManager = usageStatsManager,
+            startOfDay = startOfDay,
+            now = now,
+            targetPackage = null,
+            nonCountedPackages = SYSTEM_CHROME_PACKAGES
+        )
 
-        try {
-            val statsList = usageStatsManager.queryUsageStats(UsageStatsManager.INTERVAL_DAILY, startOfDay, now)
-            if (!statsList.isNullOrEmpty()) {
-                val statsByPackage = statsList
-                    .filter { it.lastTimeUsed >= startOfDay && !ignoredPackages.contains(it.packageName) }
-                    .groupBy { it.packageName }
-
-                var totalMillis = 0L
-                for ((_, list) in statsByPackage) {
-                    val todayBuckets = list.filter { it.firstTimeStamp >= startOfDay }
-                    val appTime = if (todayBuckets.isNotEmpty()) {
-                        todayBuckets.sumOf { it.totalTimeInForeground }
-                    } else {
-                        list.maxByOrNull { it.lastTimeStamp }?.totalTimeInForeground ?: 0L
-                    }
-                    if (appTime > 0L) {
-                        totalMillis += appTime
-                    }
-                }
-                return (totalMillis / 60_000L).toInt()
-            }
-        } catch (e: Exception) {
-            // Fallback
+        var totalMillis = 0L
+        val allPackages = HashSet<String>(eventsMap.size + bucketsMap.size)
+        allPackages.addAll(eventsMap.keys)
+        allPackages.addAll(bucketsMap.keys)
+        for (pkg in allPackages) {
+            totalMillis += maxOf(eventsMap[pkg] ?: 0L, bucketsMap[pkg] ?: 0L)
         }
-
-        return 0
+        return (totalMillis / 60_000L).toInt()
     }
 
     /**

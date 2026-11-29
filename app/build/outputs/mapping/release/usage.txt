@@ -1327,6 +1327,7 @@ androidx.appcompat.app.AlertDialog$Builder:
     public androidx.appcompat.app.AlertDialog$Builder setView(int)
     public androidx.appcompat.app.AlertDialog$Builder setView(android.view.View)
     public androidx.appcompat.app.AlertDialog$Builder setView(android.view.View,int,int,int,int)
+    public androidx.appcompat.app.AlertDialog show()
 androidx.appcompat.app.AlertDialog:
     static final int LAYOUT_HINT_NONE
     static final int LAYOUT_HINT_SIDE
@@ -4824,13 +4825,6 @@ androidx.core.view.WindowInsetsCompat$BuilderImpl:
     void setInsets(int,androidx.core.graphics.Insets)
     void setInsetsIgnoringVisibility(int,androidx.core.graphics.Insets)
     void setVisible(int,boolean)
-androidx.core.view.WindowInsetsCompat$Impl20:
-    protected boolean isTypeVisible(int)
-    boolean isVisible(int)
-androidx.core.view.WindowInsetsCompat$Impl30:
-    public boolean isVisible(int)
-androidx.core.view.WindowInsetsCompat$Impl:
-    boolean isVisible(int)
 androidx.core.view.WindowInsetsCompat$Type$InsetsType
 androidx.core.view.WindowInsetsCompat$Type:
     static final int CAPTION_BAR
@@ -4848,7 +4842,6 @@ androidx.core.view.WindowInsetsCompat$Type:
     private void <init>()
     static int all()
     public static int captionBar()
-    public static int ime()
     public static int mandatorySystemGestures()
     public static int systemGestures()
     public static int tappableElement()
@@ -4869,7 +4862,6 @@ androidx.core.view.WindowInsetsCompat:
     public boolean hasSystemWindowInsets()
     public androidx.core.view.WindowInsetsCompat inset(androidx.core.graphics.Insets)
     public boolean isRound()
-    public boolean isVisible(int)
     public androidx.core.view.WindowInsetsCompat replaceSystemWindowInsets(android.graphics.Rect)
 androidx.core.view.WindowInsetsControllerCompat$Impl20:
     void addOnControllableInsetsChangedListener(androidx.core.view.WindowInsetsControllerCompat$OnControllableInsetsChangedListener)
@@ -9659,15 +9651,11 @@ com.psei.launcher.R$layout:
     private void <init>()
 com.psei.launcher.R$mipmap
 com.psei.launcher.R$string:
-    public static int accessibility_service_desc
     public static int action_hide
     public static int action_info
     public static int action_rename
     public static int action_uninstall
-    public static int admin_receiver_description
-    public static int admin_receiver_label
     public static int all_day
-    public static int app_name
     public static int clear_slot
     public static int connect_calendar
     public static int daily_intent_action_toggle
@@ -9701,8 +9689,6 @@ com.psei.launcher.R$string:
     public static int pref_default_launcher_summary
     public static int pref_duolingo_auto_sync
     public static int pref_duolingo_auto_sync_summary
-    public static int pref_funtouch_help_summary
-    public static int pref_lock_method_summary
     public static int pref_manage_hidden
     public static int pref_show_calendar
     public static int pref_show_calendar_summary
@@ -9712,6 +9698,7 @@ com.psei.launcher.R$string:
     public static int pref_show_duolingo_summary
     public static int pref_show_screen_time_glance
     public static int pref_show_screen_time_glance_summary
+    public static int pref_stability_help_summary
     public static int pref_theme_light
     public static int pref_theme_system
     public static int rename_dialog_title
@@ -9725,7 +9712,6 @@ com.psei.launcher.R$string:
 com.psei.launcher.R$style:
     public static int Theme_MinimalLauncher
     private void <init>()
-com.psei.launcher.R$xml
 com.psei.launcher.R
 com.psei.launcher.billing.BillingManager:
     public static final java.lang.String PRODUCT_LIFETIME
@@ -9767,6 +9753,9 @@ com.psei.launcher.databinding.ItemHiddenAppBinding:
     public synthetic bridge android.view.View getRoot()
 com.psei.launcher.databinding.ItemHomeSlotBinding:
     public synthetic bridge android.view.View getRoot()
+com.psei.launcher.service.AppLimitMonitorService$Companion:
+    public final void onAccessibilityPackageEntered(java.lang.String)
+    private static final void onAccessibilityPackageEntered$lambda$4(com.psei.launcher.service.AppLimitMonitorService,java.lang.String)
 com.psei.launcher.service.AppLimitMonitorService:
     private static final java.lang.String ACTION_APP_LAUNCHED
     private static final java.lang.String ACTION_LAUNCHER_RESUMED
@@ -9775,11 +9764,10 @@ com.psei.launcher.service.AppLimitMonitorService:
     private static final java.lang.String EXTRA_PACKAGE_NAME
     private static final int NOTIFICATION_ID
     private static final long POLL_INTERVAL_MS
+    public static final synthetic boolean access$isTransientOverlayPackage(com.psei.launcher.service.AppLimitMonitorService,java.lang.String)
 com.psei.launcher.service.DuolingoNotificationListener:
     public static final java.lang.String ACTION_DUOLINGO_UPDATED
     private static final java.lang.String DUOLINGO_PACKAGE
-com.psei.launcher.service.LockAccessibilityService$Companion:
-    public final void openAccessibilitySettings(android.content.Context)
 com.psei.launcher.ui.AppLimitDialogHelper$CooldownHandle:
     public void <init>()
 com.psei.launcher.ui.AppLimitDialogHelper:
@@ -12030,7 +12018,6 @@ kotlin.collections.CollectionsKt__IterablesKt$Iterable$1
 kotlin.collections.CollectionsKt__IterablesKt:
     public void <init>()
     private static final java.lang.Iterable Iterable(kotlin.jvm.functions.Function0)
-    public static final java.lang.Integer collectionSizeOrNull(java.lang.Iterable)
     public static final java.util.List flatten(java.lang.Iterable)
     public static final kotlin.Pair unzip(java.lang.Iterable)
 kotlin.collections.CollectionsKt__IteratorsJVMKt$iterator$1
@@ -12570,7 +12557,6 @@ kotlin.collections.SetsKt___SetsKt:
     public static final java.util.Set minus(java.util.Set,kotlin.sequences.Sequence)
     public static final java.util.Set minus(java.util.Set,java.lang.Object[])
     private static final java.util.Set minusElement(java.util.Set,java.lang.Object)
-    public static final java.util.Set plus(java.util.Set,java.lang.Iterable)
     public static final java.util.Set plus(java.util.Set,java.lang.Object)
     public static final java.util.Set plus(java.util.Set,kotlin.sequences.Sequence)
     public static final java.util.Set plus(java.util.Set,java.lang.Object[])
@@ -13255,8 +13241,6 @@ kotlin.jvm.internal.Ref$CharRef
 kotlin.jvm.internal.Ref$DoubleRef
 kotlin.jvm.internal.Ref$FloatRef
 kotlin.jvm.internal.Ref$IntRef
-kotlin.jvm.internal.Ref$LongRef
-kotlin.jvm.internal.Ref$ObjectRef
 kotlin.jvm.internal.Ref$ShortRef
 kotlin.jvm.internal.Ref
 kotlin.jvm.internal.Reflection:
@@ -16503,7 +16487,7 @@ androidx.appcompat.app.AlertDialog$Builder:
     public static androidx.appcompat.app.AlertDialog$Builder setItems()
     public static androidx.appcompat.app.AlertDialog$Builder setMessage()
     public static androidx.appcompat.app.AlertDialog$Builder setMultiChoiceItems()
-    public final void setNegativeButton(java.lang.String,android.content.DialogInterface$OnClickListener)
+    public final void setNegativeButton(java.lang.String,com.psei.launcher.ui.AppLimitDialogHelper$$InternalSyntheticLambda$2$46247fa5135daaccf22054720367267ef7d2b3107044a7850c11e9de4bbba6d1$1)
     public static androidx.appcompat.app.AlertDialog$Builder setOnKeyListener()
     public static androidx.appcompat.app.AlertDialog$Builder setSingleChoiceItems()
     public static androidx.appcompat.app.AlertDialog$Builder setTitle()
@@ -18106,7 +18090,7 @@ androidx.core.os.LocaleListCompat:
     public final java.lang.String toLanguageTags()
     public static java.lang.Object unwrap()
     public static androidx.core.os.LocaleListCompat wrap(android.os.LocaleList)
-androidx.core.os.LocaleListCompatWrapper$$InternalSyntheticThrowCCEIfNotNull$194$eabde584e09f5dbef5e5c77b987ffae1119ec566c4556bde1e78e256d6ae9d7b$0
+androidx.core.os.LocaleListCompatWrapper$$InternalSyntheticThrowCCEIfNotNull$192$eabde584e09f5dbef5e5c77b987ffae1119ec566c4556bde1e78e256d6ae9d7b$0
 androidx.core.os.LocaleListCompatWrapper
 androidx.core.os.LocaleListInterface:
     public abstract java.util.Locale get()
@@ -18402,6 +18386,7 @@ androidx.core.view.WindowInsetsCompat:
     public final int getSystemWindowInsetTop()
     public static androidx.core.view.WindowInsetsCompat inset()
     public static boolean isConsumed()
+    public static boolean isVisible()
     public static androidx.core.view.WindowInsetsCompat replaceSystemWindowInsets()
     public final void setOverriddenInsets()
     public static void setRootViewData()
@@ -19500,7 +19485,7 @@ androidx.lifecycle.ProcessLifecycleOwner:
     public static void attach()
     public static void dispatchPauseIfNeeded()
     public final void dispatchStopIfNeeded()
-androidx.lifecycle.ReportFragment$$InternalSyntheticThrowCCEIfNotNull$110$0773915ba46c1dc6e587156d4f592f290c7c8a402dec6cec9554f95dc3f9b7b3$0
+androidx.lifecycle.ReportFragment$$InternalSyntheticThrowCCEIfNotNull$104$0773915ba46c1dc6e587156d4f592f290c7c8a402dec6cec9554f95dc3f9b7b3$0
 androidx.lifecycle.ReportFragment$ActivityInitializationListener
 androidx.lifecycle.ReportFragment:
     public static void dispatchCreate()
@@ -22263,6 +22248,8 @@ com.google.firebase.encoders.proto.ProtobufEncoder:
 com.google.firebase.encoders.proto.ProtobufValueEncoderContext:
     public final void checkNotUsed()
     public static void resetContext()
+com.psei.launcher.HiddenAppsActivity$onCreate$1:
+    public final java.lang.Boolean invoke()
 com.psei.launcher.HiddenAppsActivity$setupRecyclerView$1:
     public final void invoke()
 com.psei.launcher.HiddenAppsActivity:
@@ -22270,10 +22257,12 @@ com.psei.launcher.HiddenAppsActivity:
     public static void setupInsets$1()
     public static void setupRecyclerView$1()
 com.psei.launcher.MainActivity$Companion
+com.psei.launcher.MainActivity$handleSwipeDownNotifications$1:
+    public final java.lang.Boolean invoke()
 com.psei.launcher.MainActivity$loadTodayCalendarEvents$1:
     public final void invoke$1()
 com.psei.launcher.MainActivity$onCreate$1:
-    public final void invoke$1()
+    public final java.lang.Boolean invoke()
 com.psei.launcher.MainActivity$openAppPickerForShortcut$pickerAdapter$1:
     public final void invoke()
 com.psei.launcher.MainActivity$openSlotReassignPicker$pickerAdapter$1:
@@ -22281,7 +22270,6 @@ com.psei.launcher.MainActivity$openSlotReassignPicker$pickerAdapter$1:
 com.psei.launcher.MainActivity$renderScreenTimeGlance$1:
     public final void invoke$1()
 com.psei.launcher.MainActivity$setupGestures$gestureCallbacks$1:
-    public static void onDoubleTap()
     public final void onSwipeLeft()
     public final void onSwipeRight()
     public final void onSwipeUp()
@@ -22308,7 +22296,6 @@ com.psei.launcher.MainActivity:
     static void <clinit>()
     public static void applyCustomTheme()
     public static void handleCustomShortcut()
-    public static void handleDoubleTapLock()
     public static void handleSwipeDownNotifications()
     public static synthetic void openGoogleCalendarApp$default(com.psei.launcher.MainActivity)
     public static void renderCalendarEvents()
@@ -22334,6 +22321,8 @@ com.psei.launcher.R$id
 com.psei.launcher.R$layout
 com.psei.launcher.R$string
 com.psei.launcher.R$style
+com.psei.launcher.SettingsActivity$onCreate$1:
+    public final java.lang.Boolean invoke()
 com.psei.launcher.SettingsActivity$openShortcutPicker$pickerAdapter$1:
     public final void invoke()
 com.psei.launcher.SettingsActivity$openSwipeShortcutPicker$pickerAdapter$1:
@@ -22355,15 +22344,14 @@ com.psei.launcher.SettingsActivity:
     public static void setupListeners()
     public static void showAppAlignmentDialog()
     public static void showDuolingoEditDialog$1()
-    public static void showFuntouchHelpDialog()
-    public static void showLockMethodDialog()
     public static void showMindfulAppsDialog()
     public static void showMindfulDurationDialog()
     public static void showSecretRedeemDialog()
     public static void showSlotsCountDialog()
+    public static void showStabilityHelpDialog()
     public static void showTextSizeDialog()
     public static void showThemeDialog()
-    public static void tryOpenAutostartSettings()
+    public static void tryOpenBatterySettings()
 com.psei.launcher.billing.BillingManager:
     public final android.content.Context context
     public final void setCallback(com.psei.launcher.billing.BillingManager$BillingCallback)
@@ -22418,7 +22406,6 @@ com.psei.launcher.databinding.ItemHomeSlotBinding:
     public final android.widget.TextView tvSlotName
     public static android.widget.TextView getRoot()
 com.psei.launcher.service.AppLimitMonitorService$Companion:
-    public static void onAccessibilityPackageEntered()
     public static void onAppLaunchedFromLauncher()
     public static void onLauncherResumed()
 com.psei.launcher.service.AppLimitMonitorService$showLockoutOverlay$1:
@@ -22443,25 +22430,11 @@ com.psei.launcher.service.DuolingoNotificationListener$Companion
 com.psei.launcher.service.DuolingoNotificationListener:
     public static final com.psei.launcher.service.DuolingoNotificationListener$Companion Companion
     public static void checkActiveNotifications()
-com.psei.launcher.service.LauncherAdminReceiver$Companion:
-    public static android.content.ComponentName getComponentName(androidx.appcompat.app.AppCompatActivity)
-    public static boolean lockScreen()
-com.psei.launcher.service.LauncherAdminReceiver:
-    public static final com.psei.launcher.service.LauncherAdminReceiver$Companion Companion
-    static void <clinit>()
-com.psei.launcher.service.LockAccessibilityService$Companion:
-    public static boolean disableService()
-    public static boolean expandNotifications()
-    public static boolean lockScreen()
-com.psei.launcher.service.LockAccessibilityService:
-    public static final com.psei.launcher.service.LockAccessibilityService$Companion Companion
-    static void <clinit>()
 com.psei.launcher.ui.AppLimitDialogHelper$attachBreathingGuidance$1:
     public final void invoke$2()
 com.psei.launcher.ui.AppLimitDialogHelper:
     public static final com.psei.launcher.ui.AppLimitDialogHelper INSTANCE
     public static void attachBreathingGuidance(com.psei.launcher.ui.BreathingBackdropView,android.widget.TextView)
-    public static void showOverlayPermissionPromptDialog()
     public static void showUsageAccessPromptDialog()
 com.psei.launcher.ui.AppListAdapter$AppViewHolder:
     public final void bind()
@@ -22487,9 +22460,21 @@ com.psei.launcher.ui.HiddenAppsAdapter:
     public static void onBindViewHolder$2()
     public static com.psei.launcher.ui.HiddenAppsAdapter$HiddenAppViewHolder onCreateViewHolder()
     public static void submitList()
+com.psei.launcher.ui.InsetsUtils$GuardState:
+    public static long getAllowTemporaryUntilMs()
+    public static boolean getInstalled()
+    public static java.lang.Runnable getRehideRunnable()
+    public static kotlin.jvm.functions.Function0 getShouldHideStatusBar()
+    public static boolean getWasImeVisible()
+    public static void setAllowTemporaryUntilMs()
+    public static void setInstalled()
+    public static void setRehideRunnable()
+    public static void setShouldHideStatusBar()
+    public static void setWasImeVisible()
 com.psei.launcher.ui.InsetsUtils:
     public static final com.psei.launcher.ui.InsetsUtils INSTANCE
     public static void applySystemWindowInsets()
+    public static void temporarilyRevealStatusBar()
 kotlin.ExceptionsKt__ExceptionsKt
 kotlin.Function
 kotlin.KotlinNothingValueException
@@ -22534,6 +22519,8 @@ kotlin.collections.CollectionsKt__CollectionsKt:
     public static final java.util.List optimizeReadOnlyList(java.util.List)
 kotlin.collections.CollectionsKt__MutableCollectionsJVMKt:
     public static void sortWith(java.util.List,java.util.Comparator)
+kotlin.collections.CollectionsKt__MutableCollectionsKt:
+    public static void addAll(java.util.AbstractCollection,java.util.Collection)
 kotlin.collections.CollectionsKt___CollectionsKt$asSequence$$inlined$Sequence$1
 kotlin.collections.CollectionsKt___CollectionsKt
 kotlin.collections.EmptyIterator:
@@ -22563,8 +22550,10 @@ kotlin.collections.MapsKt__MapsKt:
 kotlin.collections.MapsKt___MapsJvmKt
 kotlin.collections.MapsKt___MapsKt
 kotlin.collections.SetsKt
-kotlin.collections.SetsKt__SetsJVMKt
-kotlin.collections.SetsKt__SetsKt
+kotlin.collections.SetsKt__SetsJVMKt:
+    public static final java.util.Set setOf(java.lang.Object)
+kotlin.collections.SetsKt__SetsKt:
+    public static java.util.Set emptySet()
 kotlin.collections.SetsKt___SetsKt
 kotlin.comparisons.ComparisonsKt
 kotlin.comparisons.ComparisonsKt___ComparisonsJvmKt
@@ -22707,6 +22696,7 @@ kotlin.ranges.IntRange:
     public static java.lang.Integer getStart()
 kotlin.ranges.RangesKt:
     public static long coerceAtLeast(long,long)
+    public static long coerceAtMost(long,long)
 kotlin.ranges.RangesKt___RangesKt
 kotlin.reflect.KCallable
 kotlin.reflect.KDeclarationContainer
@@ -22737,7 +22727,7 @@ kotlin.text.Charsets:
     public static final java.nio.charset.Charset UTF_16
     public static final java.nio.charset.Charset UTF_16BE
     public static final java.nio.charset.Charset UTF_16LE
-kotlin.text.MatchGroup$$InternalSyntheticThrowCCEIfNotNull$194$234763b2e86aa24b21e9c77784c4f15975906d739ef3459d1bafd5e0e45fea34$0
+kotlin.text.MatchGroup$$InternalSyntheticThrowCCEIfNotNull$192$234763b2e86aa24b21e9c77784c4f15975906d739ef3459d1bafd5e0e45fea34$0
 kotlin.text.MatchGroup
 kotlin.text.MatchGroupCollection
 kotlin.text.MatchResult

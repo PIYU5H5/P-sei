@@ -6,10 +6,6 @@
     <string name="no_hidden_apps">No hidden apps.</string>
     <string name="unhide">Unhide</string>
     
-    <!-- Screen Lock and Device Admin -->
-    <string name="admin_receiver_label">P-Sei Screen Lock</string>
-    <string name="admin_receiver_description">Allows P-Sei to lock the screen on double tap.</string>
-    
     <!-- Home screen and slots -->
     <string name="slot_empty">(Empty)</string>
     <string name="reassign_slot">Assign Slot</string>
@@ -57,8 +53,6 @@
     <string name="pref_manage_hidden_summary">%d apps currently hidden</string>
     
     <string name="pref_category_gestures">Gestures &amp; Shortcuts</string>
-    <string name="pref_lock_method">Double-tap to Lock Screen</string>
-    <string name="pref_lock_method_summary">Timeout Blackout keeps Fingerprint &amp; Google Pay working; Device Admin locks instantly</string>
     <string name="pref_shortcut_bottom_left">Bottom-Left Shortcut</string>
     <string name="pref_shortcut_bottom_right">Bottom-Right Shortcut</string>
     <string name="pref_shortcut_swipe_left">Swipe Left Shortcut</string>
@@ -70,8 +64,6 @@
     
     <string name="none_assigned">None</string>
     <string name="permission_required">Permission required</string>
-    <string name="write_settings_prompt">Please allow "Modify system settings" for P-Sei to preserve Fingerprint &amp; Google Pay.</string>
-    <string name="device_admin_prompt">Please activate Device Admin to allow screen locking.</string>
 
     <!-- Calendar Widget Strings -->
     <string name="pref_category_widgets">Widgets</string>

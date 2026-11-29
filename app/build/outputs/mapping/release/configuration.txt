@@ -104,8 +104,6 @@
 -keep public class com.psei.launcher.** extends android.app.Application
 -keep public class com.psei.launcher.** extends android.app.Service
 -keep public class com.psei.launcher.** extends android.content.BroadcastReceiver
--keep public class com.psei.launcher.service.LockAccessibilityService
--keep public class com.psei.launcher.service.LauncherAdminReceiver
 
 # Keep data models used in serialization or state
 -keepclassmembers class com.psei.launcher.data.** {
@@ -578,8 +576,6 @@
 -keep class com.psei.launcher.service.AppLimitMonitorService { <init>(); }
 -keep class com.psei.launcher.service.BootReceiver { <init>(); }
 -keep class com.psei.launcher.service.DuolingoNotificationListener { <init>(); }
--keep class com.psei.launcher.service.LauncherAdminReceiver { <init>(); }
--keep class com.psei.launcher.service.LockAccessibilityService { <init>(); }
 -keep class android.widget.Space { <init>(android.content.Context, android.util.AttributeSet); }
 
 -keep class androidx.appcompat.app.AlertController$RecycleListView { <init>(android.content.Context, android.util.AttributeSet); }

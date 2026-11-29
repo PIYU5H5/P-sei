@@ -12,14 +12,11 @@
     <!-- Offline Google Calendar Daily Events Widget -->
     <uses-permission android:name="android.permission.READ_CALENDAR" />
 
-    <!-- App Screen-Time Limits & Soft Timeout Lock -->
+    <!-- App Screen-Time Limits -->
     <uses-permission
         android:name="android.permission.PACKAGE_USAGE_STATS"
         tools:ignore="ProtectedPermissions" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
-    <uses-permission
-        android:name="android.permission.WRITE_SETTINGS"
-        tools:ignore="ProtectedPermissions" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
@@ -36,6 +33,10 @@
         <intent>
             <action android:name="android.intent.action.MAIN" />
             <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
         </intent>
         <intent>
             <action android:name="android.intent.action.DIAL" />
@@ -117,17 +118,6 @@
             android:screenOrientation="portrait"
             tools:ignore="LockedOrientationActivity" />
 
-        <!-- Fingerprint-safe & GPay-safe Timeout Screen Lock Activity -->
-        <activity
-            android:name=".SoftLockActivity"
-            android:excludeFromRecents="true"
-            android:exported="false"
-            android:launchMode="singleInstance"
-            android:noHistory="true"
-            android:screenOrientation="portrait"
-            android:theme="@style/Theme.MinimalLauncher.Dark"
-            tools:ignore="LockedOrientationActivity" />
-
         <!--
             Duolingo Notification Listener Service (Optional auto-sync).
             Reads Duolingo streak notifications to update streak number and completion status automatically.
@@ -163,24 +153,6 @@
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
-            </intent-filter>
-        </receiver>
-
-        <!--
-            Alternative Device Admin Receiver for legacy lockNow().
-            Allows users who prefer instant Device Admin lock over Timeout Blackout Lock.
-        -->
-        <receiver
-            android:name=".service.LauncherAdminReceiver"
-            android:description="@string/admin_receiver_description"
-            android:exported="true"
-            android:label="@string/admin_receiver_label"
-            android:permission="android.permission.BIND_DEVICE_ADMIN">
-            <meta-data
-                android:name="android.app.device_admin"
-                android:resource="@xml/device_admin_sample" />
-            <intent-filter>
-                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
             </intent-filter>
         </receiver>
 

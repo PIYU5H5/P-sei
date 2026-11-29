@@ -1388,10 +1388,6 @@
         "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.9\\com.psei.launcher.app-appcompat-1.6.1-11:\\anim\\abc_fade_out.xml"
     },
     {
-        "merged": "com.psei.launcher.app-release-26:/layout_dialog_mindful_delay.xml.flat",
-        "source": "com.psei.launcher.app-main-27:/layout/dialog_mindful_delay.xml"
-    },
-    {
         "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.9\\com.psei.launcher.app-release-26:\\layout_abc_action_mode_bar.xml.flat",
         "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.9\\com.psei.launcher.app-appcompat-1.6.1-11:\\layout\\abc_action_mode_bar.xml"
     },

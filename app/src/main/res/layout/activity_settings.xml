@@ -895,35 +895,6 @@
                 android:textSize="14sp"
                 android:textStyle="bold" />
 
-            <!-- Lock Method Item -->
-            <LinearLayout
-                android:id="@+id/rowLockMethod"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="?android:attr/selectableItemBackground"
-                android:orientation="vertical"
-                android:paddingStart="24dp"
-                android:paddingTop="14dp"
-                android:paddingEnd="24dp"
-                android:paddingBottom="14dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/pref_lock_method"
-                    android:textColor="?attr/primaryTextColor"
-                    android:textSize="18sp" />
-
-                <TextView
-                    android:id="@+id/tvLockMethodSummary"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:textColor="?attr/secondaryTextColor"
-                    android:textSize="13sp"
-                    tools:text="Device Administrator (Google Pay Safe)" />
-            </LinearLayout>
-
             <!-- Bottom Left Shortcut -->
             <LinearLayout
                 android:id="@+id/rowShortcutBottomLeft"

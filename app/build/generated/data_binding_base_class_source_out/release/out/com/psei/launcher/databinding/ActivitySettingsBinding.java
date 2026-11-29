@@ -24,12 +24,6 @@ public final class ActivitySettingsBinding implements ViewBinding {
   public final TextView btnBack;
 
   @NonNull
-  public final TextView btnDisableAccessibility;
-
-  @NonNull
-  public final LinearLayout cardAccessibilityWarning;
-
-  @NonNull
   public final LinearLayout cardPSeiPro;
 
   @NonNull
@@ -66,9 +60,6 @@ public final class ActivitySettingsBinding implements ViewBinding {
   public final LinearLayout rowDuolingoWidget;
 
   @NonNull
-  public final LinearLayout rowFuntouchHelp;
-
-  @NonNull
   public final LinearLayout rowHiddenApps;
 
   @NonNull
@@ -76,9 +67,6 @@ public final class ActivitySettingsBinding implements ViewBinding {
 
   @NonNull
   public final LinearLayout rowHomeSlotsCount;
-
-  @NonNull
-  public final LinearLayout rowLockMethod;
 
   @NonNull
   public final LinearLayout rowMindfulApps;
@@ -103,6 +91,9 @@ public final class ActivitySettingsBinding implements ViewBinding {
 
   @NonNull
   public final LinearLayout rowShortcutSwipeRight;
+
+  @NonNull
+  public final LinearLayout rowStabilityHelp;
 
   @NonNull
   public final LinearLayout rowTextSize;
@@ -162,9 +153,6 @@ public final class ActivitySettingsBinding implements ViewBinding {
   public final TextView tvHomeSlotsSummary;
 
   @NonNull
-  public final TextView tvLockMethodSummary;
-
-  @NonNull
   public final TextView tvMindfulAppsSummary;
 
   @NonNull
@@ -198,30 +186,28 @@ public final class ActivitySettingsBinding implements ViewBinding {
   public final TextView tvThemeSummary;
 
   private ActivitySettingsBinding(@NonNull LinearLayout rootView, @NonNull TextView btnBack,
-      @NonNull TextView btnDisableAccessibility, @NonNull LinearLayout cardAccessibilityWarning,
       @NonNull LinearLayout cardPSeiPro, @NonNull LinearLayout rowAppAlignment,
       @NonNull LinearLayout rowAppLimits, @NonNull LinearLayout rowAutoKeyboard,
       @NonNull LinearLayout rowAutoLaunch, @NonNull LinearLayout rowBiometricLock,
       @NonNull LinearLayout rowCalendarWidget, @NonNull LinearLayout rowDailyIntent,
       @NonNull LinearLayout rowDefaultLauncher, @NonNull LinearLayout rowDuolingoAutoSync,
       @NonNull LinearLayout rowDuolingoStreak, @NonNull LinearLayout rowDuolingoWidget,
-      @NonNull LinearLayout rowFuntouchHelp, @NonNull LinearLayout rowHiddenApps,
-      @NonNull LinearLayout rowHideStatusBar, @NonNull LinearLayout rowHomeSlotsCount,
-      @NonNull LinearLayout rowLockMethod, @NonNull LinearLayout rowMindfulApps,
+      @NonNull LinearLayout rowHiddenApps, @NonNull LinearLayout rowHideStatusBar,
+      @NonNull LinearLayout rowHomeSlotsCount, @NonNull LinearLayout rowMindfulApps,
       @NonNull LinearLayout rowMindfulDelay, @NonNull LinearLayout rowMindfulDuration,
       @NonNull LinearLayout rowScreenTimeGlance, @NonNull LinearLayout rowShortcutBottomLeft,
       @NonNull LinearLayout rowShortcutBottomRight, @NonNull LinearLayout rowShortcutSwipeLeft,
-      @NonNull LinearLayout rowShortcutSwipeRight, @NonNull LinearLayout rowTextSize,
-      @NonNull LinearLayout rowTheme, @NonNull LinearLayout settingsContent,
-      @NonNull LinearLayout settingsHeader, @NonNull LinearLayout settingsRoot,
-      @NonNull SwitchCompat switchAutoKeyboard, @NonNull SwitchCompat switchAutoLaunch,
-      @NonNull SwitchCompat switchBiometricLock, @NonNull SwitchCompat switchCalendarWidget,
-      @NonNull SwitchCompat switchDailyIntent, @NonNull SwitchCompat switchDuolingoWidget,
-      @NonNull SwitchCompat switchHideStatusBar, @NonNull SwitchCompat switchMindfulDelay,
-      @NonNull SwitchCompat switchScreenTimeGlance, @NonNull TextView tvAppAlignmentSummary,
-      @NonNull TextView tvAppLimitsSummary, @NonNull TextView tvDuolingoStreakSummary,
-      @NonNull TextView tvHiddenAppsSummary, @NonNull TextView tvHomeSlotsSummary,
-      @NonNull TextView tvLockMethodSummary, @NonNull TextView tvMindfulAppsSummary,
+      @NonNull LinearLayout rowShortcutSwipeRight, @NonNull LinearLayout rowStabilityHelp,
+      @NonNull LinearLayout rowTextSize, @NonNull LinearLayout rowTheme,
+      @NonNull LinearLayout settingsContent, @NonNull LinearLayout settingsHeader,
+      @NonNull LinearLayout settingsRoot, @NonNull SwitchCompat switchAutoKeyboard,
+      @NonNull SwitchCompat switchAutoLaunch, @NonNull SwitchCompat switchBiometricLock,
+      @NonNull SwitchCompat switchCalendarWidget, @NonNull SwitchCompat switchDailyIntent,
+      @NonNull SwitchCompat switchDuolingoWidget, @NonNull SwitchCompat switchHideStatusBar,
+      @NonNull SwitchCompat switchMindfulDelay, @NonNull SwitchCompat switchScreenTimeGlance,
+      @NonNull TextView tvAppAlignmentSummary, @NonNull TextView tvAppLimitsSummary,
+      @NonNull TextView tvDuolingoStreakSummary, @NonNull TextView tvHiddenAppsSummary,
+      @NonNull TextView tvHomeSlotsSummary, @NonNull TextView tvMindfulAppsSummary,
       @NonNull TextView tvMindfulDurationSummary, @NonNull TextView tvProBadge,
       @NonNull TextView tvProSubtitle, @NonNull TextView tvSettingsTitle,
       @NonNull TextView tvShortcutBottomLeft, @NonNull TextView tvShortcutBottomRight,
@@ -229,8 +215,6 @@ public final class ActivitySettingsBinding implements ViewBinding {
       @NonNull TextView tvTextSizeSummary, @NonNull TextView tvThemeSummary) {
     this.rootView = rootView;
     this.btnBack = btnBack;
-    this.btnDisableAccessibility = btnDisableAccessibility;
-    this.cardAccessibilityWarning = cardAccessibilityWarning;
     this.cardPSeiPro = cardPSeiPro;
     this.rowAppAlignment = rowAppAlignment;
     this.rowAppLimits = rowAppLimits;
@@ -243,11 +227,9 @@ public final class ActivitySettingsBinding implements ViewBinding {
     this.rowDuolingoAutoSync = rowDuolingoAutoSync;
     this.rowDuolingoStreak = rowDuolingoStreak;
     this.rowDuolingoWidget = rowDuolingoWidget;
-    this.rowFuntouchHelp = rowFuntouchHelp;
     this.rowHiddenApps = rowHiddenApps;
     this.rowHideStatusBar = rowHideStatusBar;
     this.rowHomeSlotsCount = rowHomeSlotsCount;
-    this.rowLockMethod = rowLockMethod;
     this.rowMindfulApps = rowMindfulApps;
     this.rowMindfulDelay = rowMindfulDelay;
     this.rowMindfulDuration = rowMindfulDuration;
@@ -256,6 +238,7 @@ public final class ActivitySettingsBinding implements ViewBinding {
     this.rowShortcutBottomRight = rowShortcutBottomRight;
     this.rowShortcutSwipeLeft = rowShortcutSwipeLeft;
     this.rowShortcutSwipeRight = rowShortcutSwipeRight;
+    this.rowStabilityHelp = rowStabilityHelp;
     this.rowTextSize = rowTextSize;
     this.rowTheme = rowTheme;
     this.settingsContent = settingsContent;
@@ -275,7 +258,6 @@ public final class ActivitySettingsBinding implements ViewBinding {
     this.tvDuolingoStreakSummary = tvDuolingoStreakSummary;
     this.tvHiddenAppsSummary = tvHiddenAppsSummary;
     this.tvHomeSlotsSummary = tvHomeSlotsSummary;
-    this.tvLockMethodSummary = tvLockMethodSummary;
     this.tvMindfulAppsSummary = tvMindfulAppsSummary;
     this.tvMindfulDurationSummary = tvMindfulDurationSummary;
     this.tvProBadge = tvProBadge;
@@ -319,18 +301,6 @@ public final class ActivitySettingsBinding implements ViewBinding {
       id = R.id.btnBack;
       TextView btnBack = ViewBindings.findChildViewById(rootView, id);
       if (btnBack == null) {
-        break missingId;
-      }
-
-      id = R.id.btnDisableAccessibility;
-      TextView btnDisableAccessibility = ViewBindings.findChildViewById(rootView, id);
-      if (btnDisableAccessibility == null) {
-        break missingId;
-      }
-
-      id = R.id.cardAccessibilityWarning;
-      LinearLayout cardAccessibilityWarning = ViewBindings.findChildViewById(rootView, id);
-      if (cardAccessibilityWarning == null) {
         break missingId;
       }
 
@@ -406,12 +376,6 @@ public final class ActivitySettingsBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.rowFuntouchHelp;
-      LinearLayout rowFuntouchHelp = ViewBindings.findChildViewById(rootView, id);
-      if (rowFuntouchHelp == null) {
-        break missingId;
-      }
-
       id = R.id.rowHiddenApps;
       LinearLayout rowHiddenApps = ViewBindings.findChildViewById(rootView, id);
       if (rowHiddenApps == null) {
@@ -427,12 +391,6 @@ public final class ActivitySettingsBinding implements ViewBinding {
       id = R.id.rowHomeSlotsCount;
       LinearLayout rowHomeSlotsCount = ViewBindings.findChildViewById(rootView, id);
       if (rowHomeSlotsCount == null) {
-        break missingId;
-      }
-
-      id = R.id.rowLockMethod;
-      LinearLayout rowLockMethod = ViewBindings.findChildViewById(rootView, id);
-      if (rowLockMethod == null) {
         break missingId;
       }
 
@@ -481,6 +439,12 @@ public final class ActivitySettingsBinding implements ViewBinding {
       id = R.id.rowShortcutSwipeRight;
       LinearLayout rowShortcutSwipeRight = ViewBindings.findChildViewById(rootView, id);
       if (rowShortcutSwipeRight == null) {
+        break missingId;
+      }
+
+      id = R.id.rowStabilityHelp;
+      LinearLayout rowStabilityHelp = ViewBindings.findChildViewById(rootView, id);
+      if (rowStabilityHelp == null) {
         break missingId;
       }
 
@@ -594,12 +558,6 @@ public final class ActivitySettingsBinding implements ViewBinding {
         break missingId;
       }
 
-      id = R.id.tvLockMethodSummary;
-      TextView tvLockMethodSummary = ViewBindings.findChildViewById(rootView, id);
-      if (tvLockMethodSummary == null) {
-        break missingId;
-      }
-
       id = R.id.tvMindfulAppsSummary;
       TextView tvMindfulAppsSummary = ViewBindings.findChildViewById(rootView, id);
       if (tvMindfulAppsSummary == null) {
@@ -666,20 +624,20 @@ public final class ActivitySettingsBinding implements ViewBinding {
         break missingId;
       }
 
-      return new ActivitySettingsBinding((LinearLayout) rootView, btnBack, btnDisableAccessibility,
-          cardAccessibilityWarning, cardPSeiPro, rowAppAlignment, rowAppLimits, rowAutoKeyboard,
-          rowAutoLaunch, rowBiometricLock, rowCalendarWidget, rowDailyIntent, rowDefaultLauncher,
-          rowDuolingoAutoSync, rowDuolingoStreak, rowDuolingoWidget, rowFuntouchHelp, rowHiddenApps,
-          rowHideStatusBar, rowHomeSlotsCount, rowLockMethod, rowMindfulApps, rowMindfulDelay,
-          rowMindfulDuration, rowScreenTimeGlance, rowShortcutBottomLeft, rowShortcutBottomRight,
-          rowShortcutSwipeLeft, rowShortcutSwipeRight, rowTextSize, rowTheme, settingsContent,
+      return new ActivitySettingsBinding((LinearLayout) rootView, btnBack, cardPSeiPro,
+          rowAppAlignment, rowAppLimits, rowAutoKeyboard, rowAutoLaunch, rowBiometricLock,
+          rowCalendarWidget, rowDailyIntent, rowDefaultLauncher, rowDuolingoAutoSync,
+          rowDuolingoStreak, rowDuolingoWidget, rowHiddenApps, rowHideStatusBar, rowHomeSlotsCount,
+          rowMindfulApps, rowMindfulDelay, rowMindfulDuration, rowScreenTimeGlance,
+          rowShortcutBottomLeft, rowShortcutBottomRight, rowShortcutSwipeLeft,
+          rowShortcutSwipeRight, rowStabilityHelp, rowTextSize, rowTheme, settingsContent,
           settingsHeader, settingsRoot, switchAutoKeyboard, switchAutoLaunch, switchBiometricLock,
           switchCalendarWidget, switchDailyIntent, switchDuolingoWidget, switchHideStatusBar,
           switchMindfulDelay, switchScreenTimeGlance, tvAppAlignmentSummary, tvAppLimitsSummary,
-          tvDuolingoStreakSummary, tvHiddenAppsSummary, tvHomeSlotsSummary, tvLockMethodSummary,
-          tvMindfulAppsSummary, tvMindfulDurationSummary, tvProBadge, tvProSubtitle,
-          tvSettingsTitle, tvShortcutBottomLeft, tvShortcutBottomRight, tvShortcutSwipeLeft,
-          tvShortcutSwipeRight, tvTextSizeSummary, tvThemeSummary);
+          tvDuolingoStreakSummary, tvHiddenAppsSummary, tvHomeSlotsSummary, tvMindfulAppsSummary,
+          tvMindfulDurationSummary, tvProBadge, tvProSubtitle, tvSettingsTitle,
+          tvShortcutBottomLeft, tvShortcutBottomRight, tvShortcutSwipeLeft, tvShortcutSwipeRight,
+          tvTextSizeSummary, tvThemeSummary);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

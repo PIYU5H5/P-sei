@@ -823,7 +823,6 @@ id btnClearSearch
 id btnCloseProDialog
 id btnConnectCalendar
 id btnContinueMindful
-id btnDisableAccessibility
 id btnFocusDone
 id btnOpenDuolingoApp
 id btnPlanLifetime
@@ -843,7 +842,6 @@ id btnStepAway
 id btnUnhide
 id btnUnlockSecret
 id buttonPanel
-id cardAccessibilityWarning
 id cardPSeiPro
 id centerLockoutContainer
 id centerPromptContainer
@@ -950,11 +948,9 @@ id rowDefaultLauncher
 id rowDuolingoAutoSync
 id rowDuolingoStreak
 id rowDuolingoWidget
-id rowFuntouchHelp
 id rowHiddenApps
 id rowHideStatusBar
 id rowHomeSlotsCount
-id rowLockMethod
 id rowMindfulApps
 id rowMindfulDelay
 id rowMindfulDuration
@@ -964,6 +960,7 @@ id rowShortcutBottomLeft
 id rowShortcutBottomRight
 id rowShortcutSwipeLeft
 id rowShortcutSwipeRight
+id rowStabilityHelp
 id rowTextSize
 id rowTheme
 id rvAppDrawer
@@ -1059,7 +1056,6 @@ id tvFocusText
 id tvHiddenAppName
 id tvHiddenAppsSummary
 id tvHomeSlotsSummary
-id tvLockMethodSummary
 id tvLockoutMessage
 id tvLockoutTitle
 id tvMindfulAppsSummary
@@ -1199,14 +1195,10 @@ string abc_searchview_description_voice
 string abc_shareactionprovider_share_with
 string abc_shareactionprovider_share_with_application
 string abc_toolbar_collapse_description
-string accessibility_prompt
-string accessibility_service_desc
 string action_hide
 string action_info
 string action_rename
 string action_uninstall
-string admin_receiver_description
-string admin_receiver_label
 string all_day
 string androidx_startup
 string app_hidden_toast
@@ -1257,7 +1249,6 @@ string daily_intent_placeholder
 string daily_intent_reset
 string default_camera_name
 string default_phone_name
-string device_admin_prompt
 string duolingo_dialog_subtitle
 string duolingo_dialog_title
 string duolingo_not_installed
@@ -1283,12 +1274,8 @@ string pref_default_launcher
 string pref_default_launcher_summary
 string pref_duolingo_auto_sync
 string pref_duolingo_auto_sync_summary
-string pref_funtouch_help
-string pref_funtouch_help_summary
 string pref_home_slots_count
 string pref_home_slots_count_summary
-string pref_lock_method
-string pref_lock_method_summary
 string pref_manage_hidden
 string pref_manage_hidden_summary
 string pref_shortcut_bottom_left
@@ -1303,6 +1290,8 @@ string pref_show_duolingo
 string pref_show_duolingo_summary
 string pref_show_screen_time_glance
 string pref_show_screen_time_glance_summary
+string pref_stability_help
+string pref_stability_help_summary
 string pref_text_size
 string pref_text_size_large
 string pref_text_size_medium
@@ -1732,6 +1721,4 @@ styleable Toolbar android_gravity android_minHeight buttonGravity collapseConten
 styleable View android_theme android_focusable paddingEnd paddingStart theme
 styleable ViewBackgroundHelper android_background backgroundTint backgroundTintMode
 styleable ViewStubCompat android_id android_layout android_inflatedId
-xml accessibility_service_config
 xml com_android_billingclient_phenotype
-xml device_admin_sample

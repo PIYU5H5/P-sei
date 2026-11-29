@@ -8,9 +8,8 @@ import kotlin.math.abs
 
 /**
  * Handles gestures on empty spaces of the launcher home screen:
- * - Double-tap: lock screen
  * - Swipe up: open app drawer
- * - Swipe down: expand notification shade
+ * - Swipe down: reveal status / expand notification shade
  * - Swipe left: launch assigned shortcut
  * - Swipe right: launch assigned shortcut
  */
@@ -20,7 +19,6 @@ class GestureHandler(
 ) : View.OnTouchListener {
 
     interface Callbacks {
-        fun onDoubleTap()
         fun onSwipeUp()
         fun onSwipeDown()
         fun onSwipeLeft()
@@ -42,11 +40,6 @@ class GestureHandler(
                 downX = e.x
                 downY = e.y
                 flingHandled = false
-                return true
-            }
-
-            override fun onDoubleTap(e: MotionEvent): Boolean {
-                callbacks.onDoubleTap()
                 return true
             }
 
@@ -90,7 +83,9 @@ class GestureHandler(
             }
         }
 
-        gestureDetector = GestureDetector(context, listener)
+        gestureDetector = GestureDetector(context, listener).apply {
+            setOnDoubleTapListener(null)
+        }
     }
 
     override fun onTouch(v: View, event: MotionEvent): Boolean {

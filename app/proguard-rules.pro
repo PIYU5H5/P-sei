@@ -1,4 +1,4 @@
-# Minimal Launcher R8 / ProGuard Optimization Rules
+# Shoki R8 / ProGuard Optimization Rules
 
 # Keep ViewBinding generated classes
 -keepclassmembers class * implements androidx.viewbinding.ViewBinding {
@@ -7,13 +7,13 @@
 }
 
 # Keep our Activities, Services, Application, and Receivers
--keep public class com.psei.launcher.** extends android.app.Activity
--keep public class com.psei.launcher.** extends android.app.Application
--keep public class com.psei.launcher.** extends android.app.Service
--keep public class com.psei.launcher.** extends android.content.BroadcastReceiver
+-keep public class com.shoki.launcher.** extends android.app.Activity
+-keep public class com.shoki.launcher.** extends android.app.Application
+-keep public class com.shoki.launcher.** extends android.app.Service
+-keep public class com.shoki.launcher.** extends android.content.BroadcastReceiver
 
 # Keep data models used in serialization or state
--keepclassmembers class com.psei.launcher.data.** {
+-keepclassmembers class com.shoki.launcher.data.** {
     <fields>;
     <methods>;
 }

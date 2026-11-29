@@ -91,7 +91,7 @@
 
 # End of content from E:\Coding\Launcher\app\build\intermediates\default_proguard_files\global\proguard-android-optimize.txt-8.4.2
 # The proguard configuration file for the following section is E:\Coding\Launcher\app\proguard-rules.pro
-# Minimal Launcher R8 / ProGuard Optimization Rules
+# Shoki R8 / ProGuard Optimization Rules
 
 # Keep ViewBinding generated classes
 -keepclassmembers class * implements androidx.viewbinding.ViewBinding {
@@ -100,13 +100,13 @@
 }
 
 # Keep our Activities, Services, Application, and Receivers
--keep public class com.psei.launcher.** extends android.app.Activity
--keep public class com.psei.launcher.** extends android.app.Application
--keep public class com.psei.launcher.** extends android.app.Service
--keep public class com.psei.launcher.** extends android.content.BroadcastReceiver
+-keep public class com.shoki.launcher.** extends android.app.Activity
+-keep public class com.shoki.launcher.** extends android.app.Application
+-keep public class com.shoki.launcher.** extends android.app.Service
+-keep public class com.shoki.launcher.** extends android.content.BroadcastReceiver
 
 # Keep data models used in serialization or state
--keepclassmembers class com.psei.launcher.data.** {
+-keepclassmembers class com.shoki.launcher.data.** {
     <fields>;
     <methods>;
 }
@@ -568,14 +568,14 @@
 -keep class com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver { <init>(); }
 -keep class com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService { <init>(); }
 -keep class com.google.android.gms.common.api.GoogleApiActivity { <init>(); }
--keep class com.psei.launcher.HiddenAppsActivity { <init>(); }
--keep class com.psei.launcher.LauncherActivity { <init>(); }
--keep class com.psei.launcher.MainActivity { <init>(); }
--keep class com.psei.launcher.MinimalLauncherApp { <init>(); }
--keep class com.psei.launcher.SettingsActivity { <init>(); }
--keep class com.psei.launcher.service.AppLimitMonitorService { <init>(); }
--keep class com.psei.launcher.service.BootReceiver { <init>(); }
--keep class com.psei.launcher.service.DuolingoNotificationListener { <init>(); }
+-keep class com.shoki.launcher.HiddenAppsActivity { <init>(); }
+-keep class com.shoki.launcher.LauncherActivity { <init>(); }
+-keep class com.shoki.launcher.MainActivity { <init>(); }
+-keep class com.shoki.launcher.SettingsActivity { <init>(); }
+-keep class com.shoki.launcher.ShokiApp { <init>(); }
+-keep class com.shoki.launcher.service.AppLimitMonitorService { <init>(); }
+-keep class com.shoki.launcher.service.BootReceiver { <init>(); }
+-keep class com.shoki.launcher.service.DuolingoNotificationListener { <init>(); }
 -keep class android.widget.Space { <init>(android.content.Context, android.util.AttributeSet); }
 
 -keep class androidx.appcompat.app.AlertController$RecycleListView { <init>(android.content.Context, android.util.AttributeSet); }
@@ -620,7 +620,7 @@
 
 -keep class androidx.recyclerview.widget.RecyclerView { <init>(android.content.Context, android.util.AttributeSet); }
 
--keep class com.psei.launcher.ui.BreathingBackdropView { <init>(android.content.Context, android.util.AttributeSet); }
+-keep class com.shoki.launcher.ui.BreathingBackdropView { <init>(android.content.Context, android.util.AttributeSet); }
 
 
 # End of content from E:\Coding\Launcher\app\build\intermediates\aapt_proguard_file\release\processReleaseResources\aapt_rules.txt

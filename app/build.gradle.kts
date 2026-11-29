@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.psei.launcher"
+    namespace = "com.shoki.launcher"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.psei.launcher"
+        applicationId = "com.shoki.launcher"
         minSdk = 26
         targetSdk = 34
         versionCode = 1

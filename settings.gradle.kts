@@ -19,6 +19,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "MinimalLauncher"
+rootProject.name = "Shoki"
 include(":app")
 

@@ -51,14 +51,14 @@
     </queries>
 
     <application
-        android:name=".MinimalLauncherApp"
+        android:name=".ShokiApp"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:hardwareAccelerated="true"
-        android:theme="@style/Theme.MinimalLauncher">
+        android:theme="@style/Theme.Shoki">
 
         <!-- Main Home Launcher Activity (Registered with HOME + DEFAULT) -->
         <activity
@@ -82,7 +82,7 @@
         <!--
             Normal App Entry Activity (Registered ONLY with LAUNCHER).
             This guarantees that stock OEM launchers will display
-            P-Sei with its icon in the device's app drawer and home screen.
+            Shoki with its icon in the device's app drawer and home screen.
         -->
         <activity
             android:name=".LauncherActivity"
@@ -125,7 +125,7 @@
         <service
             android:name=".service.DuolingoNotificationListener"
             android:exported="true"
-            android:label="P-Sei Duolingo Sync"
+            android:label="Shoki Duolingo Sync"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
             <intent-filter>
                 <action android:name="android.service.notification.NotificationListenerService" />

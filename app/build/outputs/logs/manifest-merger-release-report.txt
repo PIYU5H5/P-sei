@@ -178,10 +178,10 @@ MERGED from [com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\
 	android:allowBackup
 		ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:55:9-35
 	android:theme
-		ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:61:9-53
+		ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:61:9-43
 	android:name
-		ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:54:9-43
-activity#com.psei.launcher.MainActivity
+		ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:54:9-33
+activity#com.shoki.launcher.MainActivity
 ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:64:9-80:20
 	android:screenOrientation
 		ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:71:13-49
@@ -209,7 +209,7 @@ category#android.intent.category.DEFAULT
 ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:78:17-76
 	android:name
 		ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:78:27-73
-activity#com.psei.launcher.LauncherActivity
+activity#com.shoki.launcher.LauncherActivity
 ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:87:9-101:20
 	android:label
 		ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:92:13-45
@@ -231,7 +231,7 @@ ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:87:9-101:20
 		ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:88:13-45
 intent-filter#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
 ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:97:13-100:29
-activity#com.psei.launcher.SettingsActivity
+activity#com.shoki.launcher.SettingsActivity
 ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:104:9-110:56
 	android:screenOrientation
 		ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:109:13-49
@@ -245,7 +245,7 @@ ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:104:9-110:56
 		ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:110:13-53
 	android:name
 		ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:105:13-45
-activity#com.psei.launcher.HiddenAppsActivity
+activity#com.shoki.launcher.HiddenAppsActivity
 ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:113:9-119:56
 	android:screenOrientation
 		ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:118:13-49
@@ -259,7 +259,7 @@ ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:113:9-119:56
 		ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:119:13-53
 	android:name
 		ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:114:13-47
-service#com.psei.launcher.service.DuolingoNotificationListener
+service#com.shoki.launcher.service.DuolingoNotificationListener
 ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:125:9-133:19
 	android:label
 		ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:128:13-48
@@ -275,7 +275,7 @@ action#android.service.notification.NotificationListenerService
 ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:131:17-99
 	android:name
 		ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:131:25-96
-service#com.psei.launcher.service.AppLimitMonitorService
+service#com.shoki.launcher.service.AppLimitMonitorService
 ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:140:9-147:19
 	android:exported
 		ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:142:13-37
@@ -289,7 +289,7 @@ ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:144:13-146:91
 		ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:146:17-88
 	android:name
 		ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:145:17-76
-receiver#com.psei.launcher.service.BootReceiver
+receiver#com.shoki.launcher.service.BootReceiver
 ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:150:9-157:20
 	android:exported
 		ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:152:13-36
@@ -481,7 +481,7 @@ ADDED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transf
 		ADDED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:24:9-44
 	android:name
 		ADDED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:23:9-81
-permission#com.psei.launcher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+permission#com.shoki.launcher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
 ADDED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:22:5-24:47
 	android:protectionLevel
 		ADDED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:24:9-44
@@ -491,7 +491,7 @@ uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
 ADDED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:26:5-97
 	android:name
 		ADDED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:26:22-94
-uses-permission#com.psei.launcher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission#com.shoki.launcher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
 ADDED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:26:5-97
 	android:name
 		ADDED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:26:22-94

@@ -9606,22 +9606,22 @@ com.google.firebase.encoders.proto.ProtobufValueEncoderContext:
     public com.google.firebase.encoders.ValueEncoderContext add(int)
     public com.google.firebase.encoders.ValueEncoderContext add(long)
     public com.google.firebase.encoders.ValueEncoderContext add(byte[])
-com.psei.launcher.MainActivity:
+com.shoki.launcher.MainActivity:
     public static final java.lang.String EXTRA_LOCKOUT_LIMIT_MINUTES
     public static final java.lang.String EXTRA_LOCKOUT_PACKAGE
     public static final java.lang.String EXTRA_LOCKOUT_USED_MINUTES
     private java.lang.Boolean lastAppliedDailyIntentCompleted
     private java.lang.String lastAppliedDailyIntentText
-    static synthetic void loadTodayCalendarEvents$default(com.psei.launcher.MainActivity,boolean,int,java.lang.Object)
-    static synthetic void renderScreenTimeGlance$default(com.psei.launcher.MainActivity,boolean,int,java.lang.Object)
-    public static synthetic void showProShowcaseDialog$default(com.psei.launcher.MainActivity,java.lang.String,int,java.lang.Object)
-com.psei.launcher.R$attr:
+    static synthetic void loadTodayCalendarEvents$default(com.shoki.launcher.MainActivity,boolean,int,java.lang.Object)
+    static synthetic void renderScreenTimeGlance$default(com.shoki.launcher.MainActivity,boolean,int,java.lang.Object)
+    public static synthetic void showProShowcaseDialog$default(com.shoki.launcher.MainActivity,java.lang.String,int,java.lang.Object)
+com.shoki.launcher.R$attr:
     public static int dividerColor
     public static int itemHighlight
     public static int searchBackground
     private void <init>()
-com.psei.launcher.R$color
-com.psei.launcher.R$drawable:
+com.shoki.launcher.R$color
+com.shoki.launcher.R$drawable:
     public static int bg_lockout_button
     public static int bg_plan_option
     public static int bg_plan_option_highlight
@@ -9636,7 +9636,7 @@ com.psei.launcher.R$drawable:
     public static int ic_launcher_background
     public static int ic_launcher_foreground
     private void <init>()
-com.psei.launcher.R$id:
+com.shoki.launcher.R$id:
     public static int hiddenAppsRoot
     public static int lockoutRoot
     public static int mindfulRoot
@@ -9647,10 +9647,10 @@ com.psei.launcher.R$id:
     public static int settingsRoot
     public static int tvAppName
     private void <init>()
-com.psei.launcher.R$layout:
+com.shoki.launcher.R$layout:
     private void <init>()
-com.psei.launcher.R$mipmap
-com.psei.launcher.R$string:
+com.shoki.launcher.R$mipmap
+com.shoki.launcher.R$string:
     public static int action_hide
     public static int action_info
     public static int action_rename
@@ -9709,54 +9709,54 @@ com.psei.launcher.R$string:
     public static int title_settings
     public static int unhide
     private void <init>()
-com.psei.launcher.R$style:
-    public static int Theme_MinimalLauncher
+com.shoki.launcher.R$style:
+    public static int Theme_Shoki
     private void <init>()
-com.psei.launcher.R
-com.psei.launcher.billing.BillingManager:
+com.shoki.launcher.R
+com.shoki.launcher.billing.BillingManager:
     public static final java.lang.String PRODUCT_LIFETIME
     public static final java.lang.String PRODUCT_MONTHLY
     public static final java.lang.String PRODUCT_YEARLY
     private static final java.lang.String TAG
-com.psei.launcher.databinding.ActivityHiddenAppsBinding:
+com.shoki.launcher.databinding.ActivityHiddenAppsBinding:
     public synthetic bridge android.view.View getRoot()
-com.psei.launcher.databinding.ActivityMainBinding:
+com.shoki.launcher.databinding.ActivityMainBinding:
     public synthetic bridge android.view.View getRoot()
-com.psei.launcher.databinding.ActivitySettingsBinding:
+com.shoki.launcher.databinding.ActivitySettingsBinding:
     public synthetic bridge android.view.View getRoot()
-com.psei.launcher.databinding.DialogAppActionsBinding:
+com.shoki.launcher.databinding.DialogAppActionsBinding:
     public synthetic bridge android.view.View getRoot()
-com.psei.launcher.databinding.DialogAppPickerBinding:
+com.shoki.launcher.databinding.DialogAppPickerBinding:
     public synthetic bridge android.view.View getRoot()
-com.psei.launcher.databinding.DialogDailyIntentBinding:
+com.shoki.launcher.databinding.DialogDailyIntentBinding:
     public synthetic bridge android.view.View getRoot()
-com.psei.launcher.databinding.DialogDuolingoEditBinding:
+com.shoki.launcher.databinding.DialogDuolingoEditBinding:
     public synthetic bridge android.view.View getRoot()
-com.psei.launcher.databinding.DialogGentleLockoutBinding:
+com.shoki.launcher.databinding.DialogGentleLockoutBinding:
     public synthetic bridge android.view.View getRoot()
-com.psei.launcher.databinding.DialogKansoProBinding:
+com.shoki.launcher.databinding.DialogMindfulDelayBinding:
     public synthetic bridge android.view.View getRoot()
-com.psei.launcher.databinding.DialogMindfulDelayBinding:
+com.shoki.launcher.databinding.DialogRenameBinding:
     public synthetic bridge android.view.View getRoot()
-com.psei.launcher.databinding.DialogRenameBinding:
+com.shoki.launcher.databinding.DialogSecretVipBinding:
     public synthetic bridge android.view.View getRoot()
-com.psei.launcher.databinding.DialogSecretVipBinding:
+com.shoki.launcher.databinding.DialogShokiProBinding:
     public synthetic bridge android.view.View getRoot()
-com.psei.launcher.databinding.ItemAppBinding:
+com.shoki.launcher.databinding.ItemAppBinding:
     public synthetic bridge android.view.View getRoot()
-com.psei.launcher.databinding.ItemCalendarEventBinding:
+com.shoki.launcher.databinding.ItemCalendarEventBinding:
     public synthetic bridge android.view.View getRoot()
-com.psei.launcher.databinding.ItemDailyFocusBinding:
+com.shoki.launcher.databinding.ItemDailyFocusBinding:
     public synthetic bridge android.view.View getRoot()
     public android.widget.LinearLayout getRoot()
-com.psei.launcher.databinding.ItemHiddenAppBinding:
+com.shoki.launcher.databinding.ItemHiddenAppBinding:
     public synthetic bridge android.view.View getRoot()
-com.psei.launcher.databinding.ItemHomeSlotBinding:
+com.shoki.launcher.databinding.ItemHomeSlotBinding:
     public synthetic bridge android.view.View getRoot()
-com.psei.launcher.service.AppLimitMonitorService$Companion:
+com.shoki.launcher.service.AppLimitMonitorService$Companion:
     public final void onAccessibilityPackageEntered(java.lang.String)
-    private static final void onAccessibilityPackageEntered$lambda$4(com.psei.launcher.service.AppLimitMonitorService,java.lang.String)
-com.psei.launcher.service.AppLimitMonitorService:
+    private static final void onAccessibilityPackageEntered$lambda$4(com.shoki.launcher.service.AppLimitMonitorService,java.lang.String)
+com.shoki.launcher.service.AppLimitMonitorService:
     private static final java.lang.String ACTION_APP_LAUNCHED
     private static final java.lang.String ACTION_LAUNCHER_RESUMED
     private static final java.lang.String ACTION_SYNC
@@ -9764,15 +9764,15 @@ com.psei.launcher.service.AppLimitMonitorService:
     private static final java.lang.String EXTRA_PACKAGE_NAME
     private static final int NOTIFICATION_ID
     private static final long POLL_INTERVAL_MS
-    public static final synthetic boolean access$isTransientOverlayPackage(com.psei.launcher.service.AppLimitMonitorService,java.lang.String)
-com.psei.launcher.service.DuolingoNotificationListener:
+    public static final synthetic boolean access$isTransientOverlayPackage(com.shoki.launcher.service.AppLimitMonitorService,java.lang.String)
+com.shoki.launcher.service.DuolingoNotificationListener:
     public static final java.lang.String ACTION_DUOLINGO_UPDATED
     private static final java.lang.String DUOLINGO_PACKAGE
-com.psei.launcher.ui.AppLimitDialogHelper$CooldownHandle:
+com.shoki.launcher.ui.AppLimitDialogHelper$CooldownHandle:
     public void <init>()
-com.psei.launcher.ui.AppLimitDialogHelper:
-    public static synthetic void showSetAppLimitDialog$default(com.psei.launcher.ui.AppLimitDialogHelper,android.content.Context,com.psei.launcher.data.AppModel,kotlin.jvm.functions.Function0,int,java.lang.Object)
-com.psei.launcher.ui.BreathingBackdropView:
+com.shoki.launcher.ui.AppLimitDialogHelper:
+    public static synthetic void showSetAppLimitDialog$default(com.shoki.launcher.ui.AppLimitDialogHelper,android.content.Context,com.shoki.launcher.data.AppModel,kotlin.jvm.functions.Function0,int,java.lang.Object)
+com.shoki.launcher.ui.BreathingBackdropView:
     public void <init>(android.content.Context)
 javax.inject.Inject
 javax.inject.Named
@@ -13475,7 +13475,6 @@ kotlin.ranges.RangesKt___RangesKt:
     public static final boolean byteRangeContains(kotlin.ranges.OpenEndRange,short)
     public static final byte coerceAtLeast(byte,byte)
     public static final double coerceAtLeast(double,double)
-    public static final float coerceAtLeast(float,float)
     public static final java.lang.Comparable coerceAtLeast(java.lang.Comparable,java.lang.Comparable)
     public static final short coerceAtLeast(short,short)
     public static final byte coerceAtMost(byte,byte)
@@ -16487,7 +16486,7 @@ androidx.appcompat.app.AlertDialog$Builder:
     public static androidx.appcompat.app.AlertDialog$Builder setItems()
     public static androidx.appcompat.app.AlertDialog$Builder setMessage()
     public static androidx.appcompat.app.AlertDialog$Builder setMultiChoiceItems()
-    public final void setNegativeButton(java.lang.String,com.psei.launcher.ui.AppLimitDialogHelper$$InternalSyntheticLambda$2$46247fa5135daaccf22054720367267ef7d2b3107044a7850c11e9de4bbba6d1$1)
+    public final void setNegativeButton(java.lang.String,com.shoki.launcher.ui.AppLimitDialogHelper$$InternalSyntheticLambda$2$e271f34c8e31c8473ce40cbcccc5d24430370c53f576534bf0bbe1a74dd6c5be$1)
     public static androidx.appcompat.app.AlertDialog$Builder setOnKeyListener()
     public static androidx.appcompat.app.AlertDialog$Builder setSingleChoiceItems()
     public static androidx.appcompat.app.AlertDialog$Builder setTitle()
@@ -22248,61 +22247,62 @@ com.google.firebase.encoders.proto.ProtobufEncoder:
 com.google.firebase.encoders.proto.ProtobufValueEncoderContext:
     public final void checkNotUsed()
     public static void resetContext()
-com.psei.launcher.HiddenAppsActivity$onCreate$1:
+com.shoki.launcher.HiddenAppsActivity$onCreate$1:
     public final java.lang.Boolean invoke()
-com.psei.launcher.HiddenAppsActivity$setupRecyclerView$1:
+com.shoki.launcher.HiddenAppsActivity$setupRecyclerView$1:
     public final void invoke()
-com.psei.launcher.HiddenAppsActivity:
+com.shoki.launcher.HiddenAppsActivity:
     public static void applyCustomTheme$1()
     public static void setupInsets$1()
     public static void setupRecyclerView$1()
-com.psei.launcher.MainActivity$Companion
-com.psei.launcher.MainActivity$handleSwipeDownNotifications$1:
+com.shoki.launcher.MainActivity$Companion
+com.shoki.launcher.MainActivity$handleSwipeDownNotifications$1:
     public final java.lang.Boolean invoke()
-com.psei.launcher.MainActivity$loadTodayCalendarEvents$1:
+com.shoki.launcher.MainActivity$loadTodayCalendarEvents$1:
     public final void invoke$1()
-com.psei.launcher.MainActivity$onCreate$1:
+com.shoki.launcher.MainActivity$onCreate$1:
     public final java.lang.Boolean invoke()
-com.psei.launcher.MainActivity$openAppPickerForShortcut$pickerAdapter$1:
+com.shoki.launcher.MainActivity$openAppPickerForShortcut$pickerAdapter$1:
     public final void invoke()
-com.psei.launcher.MainActivity$openSlotReassignPicker$pickerAdapter$1:
+com.shoki.launcher.MainActivity$openSlotReassignPicker$pickerAdapter$1:
     public final void invoke()
-com.psei.launcher.MainActivity$renderScreenTimeGlance$1:
+com.shoki.launcher.MainActivity$renderScreenTimeGlance$1:
     public final void invoke$1()
-com.psei.launcher.MainActivity$setupGestures$gestureCallbacks$1:
+com.shoki.launcher.MainActivity$setupGestures$gestureCallbacks$1:
     public final void onSwipeLeft()
     public final void onSwipeRight()
     public final void onSwipeUp()
-com.psei.launcher.MainActivity$setupRecyclerView$1:
+com.shoki.launcher.MainActivity$setupRecyclerView$1:
     public final void invoke()
-com.psei.launcher.MainActivity$setupRecyclerView$2:
+com.shoki.launcher.MainActivity$setupRecyclerView$2:
     public final void invoke()
-com.psei.launcher.MainActivity$showAppActionsDialog$5$1:
+com.shoki.launcher.MainActivity$showAppActionsDialog$5$1:
     public final void invoke$1()
-com.psei.launcher.MainActivity$showGentleLockoutDialog$cooldownHandle$1:
+com.shoki.launcher.MainActivity$showGentleLockoutDialog$cooldownHandle$1:
     public final void invoke$1()
-com.psei.launcher.MainActivity$showGentleLockoutDialog$cooldownHandle$2:
+com.shoki.launcher.MainActivity$showGentleLockoutDialog$cooldownHandle$2:
     public final void invoke$1()
-com.psei.launcher.MainActivity$showMindfulDelayDialog$1:
+com.shoki.launcher.MainActivity$showMindfulDelayDialog$1:
     public final void invoke$2()
-com.psei.launcher.MainActivity$showMindfulDelayDialog$2:
+com.shoki.launcher.MainActivity$showMindfulDelayDialog$2:
     public final void invoke$1()
-com.psei.launcher.MainActivity$showProShowcaseDialog$5$1:
+com.shoki.launcher.MainActivity$showProShowcaseDialog$5$1:
     public final void invoke$2()
-com.psei.launcher.MainActivity$showRenameDialog$saveAction$1:
+com.shoki.launcher.MainActivity$showRenameDialog$saveAction$1:
     public final void invoke$1()
-com.psei.launcher.MainActivity:
-    public static final com.psei.launcher.MainActivity$Companion Companion
+com.shoki.launcher.MainActivity:
+    public static final com.shoki.launcher.MainActivity$Companion Companion
     static void <clinit>()
     public static void applyCustomTheme()
     public static void handleCustomShortcut()
     public static void handleSwipeDownNotifications()
-    public static synthetic void openGoogleCalendarApp$default(com.psei.launcher.MainActivity)
+    public static synthetic void openGoogleCalendarApp$default(com.shoki.launcher.MainActivity)
     public static void renderCalendarEvents()
     public static void setupCalendarWidget()
     public static void setupDailyIntent()
     public static void setupDuolingoWidget()
     public static void setupGestures()
+    public static void setupHomeLayoutAutoFit()
     public static void setupInsets()
     public static void setupRecyclerView()
     public static void setupScreenTimeGlance()
@@ -22313,29 +22313,27 @@ com.psei.launcher.MainActivity:
     public static void showRenameDialog()
     public static void showSingleFocusActionMenu()
     public static void unregisterCalendarObserver()
-com.psei.launcher.MinimalLauncherApp:
-    public static void applyThemeSetting()
-com.psei.launcher.R$attr
-com.psei.launcher.R$drawable
-com.psei.launcher.R$id
-com.psei.launcher.R$layout
-com.psei.launcher.R$string
-com.psei.launcher.R$style
-com.psei.launcher.SettingsActivity$onCreate$1:
+com.shoki.launcher.R$attr
+com.shoki.launcher.R$drawable
+com.shoki.launcher.R$id
+com.shoki.launcher.R$layout
+com.shoki.launcher.R$string
+com.shoki.launcher.R$style
+com.shoki.launcher.SettingsActivity$onCreate$1:
     public final java.lang.Boolean invoke()
-com.psei.launcher.SettingsActivity$openShortcutPicker$pickerAdapter$1:
+com.shoki.launcher.SettingsActivity$openShortcutPicker$pickerAdapter$1:
     public final void invoke()
-com.psei.launcher.SettingsActivity$openSwipeShortcutPicker$pickerAdapter$1:
+com.shoki.launcher.SettingsActivity$openSwipeShortcutPicker$pickerAdapter$1:
     public final void invoke()
-com.psei.launcher.SettingsActivity$setupListeners$32$1:
+com.shoki.launcher.SettingsActivity$setupListeners$32$1:
     public final void invoke$1()
-com.psei.launcher.SettingsActivity$showAppLimitsManagerDialog$pickerAdapter$1$1:
+com.shoki.launcher.SettingsActivity$showAppLimitsManagerDialog$pickerAdapter$1$1:
     public final void invoke$1()
-com.psei.launcher.SettingsActivity$showAppLimitsManagerDialog$pickerAdapter$1:
+com.shoki.launcher.SettingsActivity$showAppLimitsManagerDialog$pickerAdapter$1:
     public final void invoke()
-com.psei.launcher.SettingsActivity$showProShowcaseDialog$5$1:
+com.shoki.launcher.SettingsActivity$showProShowcaseDialog$5$1:
     public final void invoke$2()
-com.psei.launcher.SettingsActivity:
+com.shoki.launcher.SettingsActivity:
     public java.lang.String currentAppliedTheme
     public static void applyCustomTheme$2()
     public static void handleSecretEasterEggTap()
@@ -22352,68 +22350,70 @@ com.psei.launcher.SettingsActivity:
     public static void showTextSizeDialog()
     public static void showThemeDialog()
     public static void tryOpenBatterySettings()
-com.psei.launcher.billing.BillingManager:
+com.shoki.launcher.ShokiApp:
+    public static void applyThemeSetting()
+com.shoki.launcher.billing.BillingManager:
     public final android.content.Context context
-    public final void setCallback(com.psei.launcher.billing.BillingManager$BillingCallback)
+    public final void setCallback(com.shoki.launcher.billing.BillingManager$BillingCallback)
     public final void startConnection()
-com.psei.launcher.databinding.ActivityHiddenAppsBinding:
+com.shoki.launcher.databinding.ActivityHiddenAppsBinding:
     public final android.widget.LinearLayout hiddenAppsRoot
     public static android.widget.LinearLayout getRoot()
-com.psei.launcher.databinding.ActivityMainBinding:
+com.shoki.launcher.databinding.ActivityMainBinding:
     public final android.widget.TextClock clockTime
     public final android.widget.TextView tvDailyIntentEmptyIcon
     public final android.widget.TextView tvDailyIntentEmptyText
     public static android.widget.FrameLayout getRoot()
-com.psei.launcher.databinding.ActivitySettingsBinding:
+com.shoki.launcher.databinding.ActivitySettingsBinding:
     public final android.widget.LinearLayout settingsRoot
     public static android.widget.LinearLayout getRoot()
-com.psei.launcher.databinding.DialogAppActionsBinding:
+com.shoki.launcher.databinding.DialogAppActionsBinding:
     public static android.widget.LinearLayout getRoot()
-com.psei.launcher.databinding.DialogAppPickerBinding:
+com.shoki.launcher.databinding.DialogAppPickerBinding:
     public static android.widget.LinearLayout getRoot()
-com.psei.launcher.databinding.DialogDailyIntentBinding:
+com.shoki.launcher.databinding.DialogDailyIntentBinding:
     public final android.widget.LinearLayout layoutIntentRow1
     public final android.widget.TextView tvDailyIntentDialogSubtitle
     public final android.widget.TextView tvDailyIntentDialogTitle
     public static android.widget.LinearLayout getRoot()
-com.psei.launcher.databinding.DialogDuolingoEditBinding:
+com.shoki.launcher.databinding.DialogDuolingoEditBinding:
     public final android.widget.TextView tvPracticedStatus
     public static android.widget.LinearLayout getRoot()
-com.psei.launcher.databinding.DialogGentleLockoutBinding:
+com.shoki.launcher.databinding.DialogGentleLockoutBinding:
     public final android.widget.FrameLayout lockoutRoot
     public final android.widget.TextView tvLockoutTitle
     public static android.widget.FrameLayout getRoot()
-com.psei.launcher.databinding.DialogKansoProBinding:
-    public static android.widget.LinearLayout getRoot()
-com.psei.launcher.databinding.DialogMindfulDelayBinding:
+com.shoki.launcher.databinding.DialogMindfulDelayBinding:
     public final android.widget.FrameLayout mindfulRoot
     public static android.widget.FrameLayout getRoot()
-com.psei.launcher.databinding.DialogRenameBinding:
+com.shoki.launcher.databinding.DialogRenameBinding:
     public final android.widget.TextView tvRenameDialogTitle
     public static android.widget.LinearLayout getRoot()
-com.psei.launcher.databinding.DialogSecretVipBinding:
+com.shoki.launcher.databinding.DialogSecretVipBinding:
     public static android.widget.LinearLayout getRoot()
-com.psei.launcher.databinding.ItemAppBinding:
+com.shoki.launcher.databinding.DialogShokiProBinding:
+    public static android.widget.LinearLayout getRoot()
+com.shoki.launcher.databinding.ItemAppBinding:
     public static android.widget.TextView getRoot()
-com.psei.launcher.databinding.ItemCalendarEventBinding:
+com.shoki.launcher.databinding.ItemCalendarEventBinding:
     public final android.widget.TextView tvEventBullet
     public static android.widget.LinearLayout getRoot()
-com.psei.launcher.databinding.ItemDailyFocusBinding:
+com.shoki.launcher.databinding.ItemDailyFocusBinding:
     public final android.widget.LinearLayout rootView
-com.psei.launcher.databinding.ItemHiddenAppBinding:
+com.shoki.launcher.databinding.ItemHiddenAppBinding:
     public static android.widget.LinearLayout getRoot()
-com.psei.launcher.databinding.ItemHomeSlotBinding:
+com.shoki.launcher.databinding.ItemHomeSlotBinding:
     public final android.widget.TextView tvSlotName
     public static android.widget.TextView getRoot()
-com.psei.launcher.service.AppLimitMonitorService$Companion:
+com.shoki.launcher.service.AppLimitMonitorService$Companion:
     public static void onAppLaunchedFromLauncher()
     public static void onLauncherResumed()
-com.psei.launcher.service.AppLimitMonitorService$showLockoutOverlay$1:
+com.shoki.launcher.service.AppLimitMonitorService$showLockoutOverlay$1:
     public final void invoke$1()
-com.psei.launcher.service.AppLimitMonitorService$showLockoutOverlay$2:
+com.shoki.launcher.service.AppLimitMonitorService$showLockoutOverlay$2:
     public final void invoke$1()
-com.psei.launcher.service.AppLimitMonitorService:
-    public static final com.psei.launcher.service.AppLimitMonitorService$Companion Companion
+com.shoki.launcher.service.AppLimitMonitorService:
+    public static final com.shoki.launcher.service.AppLimitMonitorService$Companion Companion
     static void <clinit>()
     public static void createNotificationChannel()
     public static void enforceLockout()
@@ -22426,41 +22426,41 @@ com.psei.launcher.service.AppLimitMonitorService:
     public final void stopPolling()
     public static void tryMoveBlockedAppToBackground()
     public static void vibrateTick()
-com.psei.launcher.service.DuolingoNotificationListener$Companion
-com.psei.launcher.service.DuolingoNotificationListener:
-    public static final com.psei.launcher.service.DuolingoNotificationListener$Companion Companion
+com.shoki.launcher.service.DuolingoNotificationListener$Companion
+com.shoki.launcher.service.DuolingoNotificationListener:
+    public static final com.shoki.launcher.service.DuolingoNotificationListener$Companion Companion
     public static void checkActiveNotifications()
-com.psei.launcher.ui.AppLimitDialogHelper$attachBreathingGuidance$1:
+com.shoki.launcher.ui.AppLimitDialogHelper$attachBreathingGuidance$1:
     public final void invoke$2()
-com.psei.launcher.ui.AppLimitDialogHelper:
-    public static final com.psei.launcher.ui.AppLimitDialogHelper INSTANCE
-    public static void attachBreathingGuidance(com.psei.launcher.ui.BreathingBackdropView,android.widget.TextView)
+com.shoki.launcher.ui.AppLimitDialogHelper:
+    public static final com.shoki.launcher.ui.AppLimitDialogHelper INSTANCE
+    public static void attachBreathingGuidance(com.shoki.launcher.ui.BreathingBackdropView,android.widget.TextView)
     public static void showUsageAccessPromptDialog()
-com.psei.launcher.ui.AppListAdapter$AppViewHolder:
+com.shoki.launcher.ui.AppListAdapter$AppViewHolder:
     public final void bind()
-com.psei.launcher.ui.AppListAdapter$filter$diffResult$1:
+com.shoki.launcher.ui.AppListAdapter$filter$diffResult$1:
     public final boolean areContentsTheSame(int,int)
     public static java.lang.Object getChangePayload()
     public static int getNewListSize()
     public static int getOldListSize()
-com.psei.launcher.ui.AppListAdapter:
+com.shoki.launcher.ui.AppListAdapter:
     public synthetic void <init>(kotlin.jvm.functions.Function1)
     public static java.util.List getDisplayedApps()
     public static void onBindViewHolder$1()
-    public static com.psei.launcher.ui.AppListAdapter$AppViewHolder onCreateViewHolder()
+    public static com.shoki.launcher.ui.AppListAdapter$AppViewHolder onCreateViewHolder()
     public static void setTextAlignmentGravity()
     public static void setTextSizeSp()
-    public static synthetic void submitList$default(com.psei.launcher.ui.AppListAdapter,java.util.ArrayList)
-com.psei.launcher.ui.BreathingBackdropView:
+    public static synthetic void submitList$default(com.shoki.launcher.ui.AppListAdapter,java.util.ArrayList)
+com.shoki.launcher.ui.BreathingBackdropView:
     public final void stopAnimation()
-com.psei.launcher.ui.GestureHandler$Callbacks
-com.psei.launcher.ui.HiddenAppsAdapter$HiddenAppViewHolder:
+com.shoki.launcher.ui.GestureHandler$Callbacks
+com.shoki.launcher.ui.HiddenAppsAdapter$HiddenAppViewHolder:
     public final void bind()
-com.psei.launcher.ui.HiddenAppsAdapter:
+com.shoki.launcher.ui.HiddenAppsAdapter:
     public static void onBindViewHolder$2()
-    public static com.psei.launcher.ui.HiddenAppsAdapter$HiddenAppViewHolder onCreateViewHolder()
+    public static com.shoki.launcher.ui.HiddenAppsAdapter$HiddenAppViewHolder onCreateViewHolder()
     public static void submitList()
-com.psei.launcher.ui.InsetsUtils$GuardState:
+com.shoki.launcher.ui.InsetsUtils$GuardState:
     public static long getAllowTemporaryUntilMs()
     public static boolean getInstalled()
     public static java.lang.Runnable getRehideRunnable()
@@ -22471,8 +22471,8 @@ com.psei.launcher.ui.InsetsUtils$GuardState:
     public static void setRehideRunnable()
     public static void setShouldHideStatusBar()
     public static void setWasImeVisible()
-com.psei.launcher.ui.InsetsUtils:
-    public static final com.psei.launcher.ui.InsetsUtils INSTANCE
+com.shoki.launcher.ui.InsetsUtils:
+    public static final com.shoki.launcher.ui.InsetsUtils INSTANCE
     public static void applySystemWindowInsets()
     public static void temporarilyRevealStatusBar()
 kotlin.ExceptionsKt__ExceptionsKt

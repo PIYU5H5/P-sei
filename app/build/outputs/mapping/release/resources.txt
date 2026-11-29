@@ -1,20 +1,15 @@
 Marking id:btnFocusDone:2131230814 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvFocusIcon:2131231042 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvFocusText:2131231043 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvFocusIcon:2131231043 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvFocusText:2131231044 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking layout:item_daily_focus:2131427373 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:view_tree_lifecycle_owner:2131231076 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:view_tree_view_model_store_owner:2131231079 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:view_tree_saved_state_registry_owner:2131231078 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:daily_intent_action_edit:2131624000 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:daily_intent_done:2131624009 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:daily_intent_delete_item:2131624006 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:daily_intent_clear_all:2131624004 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:btnCancelRename:2131230806 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:btnResetRename:2131230822 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:btnSaveRename:2131230826 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:etRename:2131230861 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvRenameDialogTitle:2131231062 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking layout:dialog_rename:2131427367 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking string:duolingo_not_installed:2131624019 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:view_tree_lifecycle_owner:2131231077 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:view_tree_view_model_store_owner:2131231080 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:view_tree_saved_state_registry_owner:2131231079 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:btnCancelSecret:2131230807 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:btnUnlockSecret:2131230831 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:etSecretCode:2131230863 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking layout:dialog_secret_vip:2131427367 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking attr:autoCompleteTextViewStyle:2130903085 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking attr:colorControlHighlight:2130903127 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking attr:colorButtonNormal:2130903125 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
@@ -43,8 +38,11 @@ Marking attr:actionBarSize:2130903043 reachable: referenced from E:\Coding\Launc
 Marking id:action_bar_activity_content:2131230767 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:action_bar_container:2131230768 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:action_bar:2131230766 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:view_tree_on_back_pressed_dispatcher_owner:2131231077 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:calendar_permission_denied:2131623971 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:view_tree_on_back_pressed_dispatcher_owner:2131231078 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking string:daily_intent_action_edit:2131624000 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking string:daily_intent_done:2131624009 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking string:daily_intent_delete_item:2131624006 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking string:daily_intent_clear_all:2131624004 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking attr:seekBarStyle:2130903270 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking attr:spinnerStyle:2130903282 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking layout:support_simple_spinner_dropdown_item:2131427385 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
@@ -52,27 +50,18 @@ Marking id:btnCancelDuolingo:2131230804 reachable: referenced from E:\Coding\Lau
 Marking id:btnOpenDuolingoApp:2131230815 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:btnSaveDuolingo:2131230825 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:etStreakCount:2131230864 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:rowAutoSyncAccess:2131230930 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:rowPracticedToday:2131230945 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:switchPracticedToday:2131230998 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvPracticedStatus:2131231056 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:rowAutoSyncAccess:2131230931 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:rowPracticedToday:2131230946 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:switchPracticedToday:2131230999 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvPracticedStatus:2131231057 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking layout:dialog_duolingo_edit:2131427363 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:duolingo_not_installed:2131624019 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking attr:nestedScrollViewStyle:2130903238 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking attr:editTextStyle:2130903168 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:pref_text_size_small:2131624063 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:pref_text_size_medium:2131624062 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:pref_text_size_large:2131624061 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:pref_text_size:2131624060 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:pref_theme_dark:2131624065 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:pref_theme:2131624064 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:pref_home_slots_count:2131624042 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:pref_stability_help:2131624058 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tag_screen_reader_focusable:2131231008 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tag_accessibility_heading:2131231003 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tag_accessibility_pane_title:2131231004 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tag_state_description:2131231009 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tag_accessibility_actions:2131231001 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tag_screen_reader_focusable:2131231009 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tag_accessibility_heading:2131231004 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tag_accessibility_pane_title:2131231005 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tag_state_description:2131231010 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tag_accessibility_actions:2131231002 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking string:common_google_play_services_unknown_issue:2131623989 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking string:common_google_play_services_updating_text:2131623994 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking string:common_google_play_services_unsupported_text:2131623990 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
@@ -88,63 +77,86 @@ Marking id:decor_content_parent:2131230849 reachable: referenced from E:\Coding\
 Marking id:action_context_bar:2131230774 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking bool:abc_action_bar_embed_tabs:2130968576 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking attr:actionBarStyle:2130903045 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking string:reassign_slot:2131624068 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking string:daily_intent_reset:2131624014 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking drawable:ic_flame:2131165310 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking attr:primaryTextColor:2130903252 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking drawable:ic_flame_grey:2131165311 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking attr:secondaryTextColor:2130903269 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvSlotName:2131231070 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking string:slot_empty:2131624077 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking string:screen_time_tap_enable:2131624074 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking string:daily_intent_add_more:2131624002 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking drawable:bg_pro_badge:2131165266 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking string:default_phone_name:2131624016 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking string:default_camera_name:2131624015 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking style:Theme_Shoki_Charcoal:2131689739 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking style:Theme_Shoki_Sepia:2131689744 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking style:Theme_Shoki_Light:2131689743 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking style:Theme_Shoki_Cyber:2131689740 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking style:Theme_Shoki_Dark:2131689741 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking style:Theme_Shoki_Forest:2131689742 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking attr:launcherBackground:2130903210 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking string:none_assigned:2131624026 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking string:pref_shortcut_bottom_left:2131624046 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking string:pref_shortcut_bottom_right:2131624047 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking string:reset_default:2131624071 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking attr:radioButtonStyle:2130903258 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking style:Theme_AppCompat_Empty:2131689729 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking attr:secondaryTextColor:2130903269 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:btnBack:2131230799 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:cardPSeiPro:2131230833 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:rowAppAlignment:2131230926 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:rowAppLimits:2131230927 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:rowAutoKeyboard:2131230928 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:rowAutoLaunch:2131230929 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:rowBiometricLock:2131230931 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:rowCalendarWidget:2131230932 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:rowDailyIntent:2131230934 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:rowDefaultLauncher:2131230935 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:rowDuolingoAutoSync:2131230936 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:rowDuolingoStreak:2131230937 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:rowDuolingoWidget:2131230938 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:rowHiddenApps:2131230939 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:rowHideStatusBar:2131230940 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:rowHomeSlotsCount:2131230941 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:rowMindfulApps:2131230942 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:rowMindfulDelay:2131230943 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:rowMindfulDuration:2131230944 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:rowScreenTimeGlance:2131230946 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:rowShortcutBottomLeft:2131230947 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:rowShortcutBottomRight:2131230948 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:rowShortcutSwipeLeft:2131230949 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:rowShortcutSwipeRight:2131230950 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:rowStabilityHelp:2131230951 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:rowTextSize:2131230952 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:rowTheme:2131230953 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:settingsContent:2131230973 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:settingsHeader:2131230974 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:switchAutoKeyboard:2131230990 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:switchAutoLaunch:2131230991 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:switchBiometricLock:2131230992 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:switchCalendarWidget:2131230993 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:switchDailyIntent:2131230994 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:switchDuolingoWidget:2131230995 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:switchHideStatusBar:2131230996 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:switchMindfulDelay:2131230997 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:switchScreenTimeGlance:2131230999 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvAppAlignmentSummary:2131231025 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvAppLimitsSummary:2131231026 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvDuolingoStreakSummary:2131231035 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvHiddenAppsSummary:2131231045 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvHomeSlotsSummary:2131231046 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvMindfulAppsSummary:2131231049 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvMindfulDurationSummary:2131231051 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvProBadge:2131231060 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvProSubtitle:2131231061 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvSettingsTitle:2131231064 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvShortcutBottomLeft:2131231065 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvShortcutBottomRight:2131231066 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvShortcutSwipeLeft:2131231067 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvShortcutSwipeRight:2131231068 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvTextSizeSummary:2131231070 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvThemeSummary:2131231071 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:cardShokiPro:2131230833 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:rowAppAlignment:2131230927 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:rowAppLimits:2131230928 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:rowAutoKeyboard:2131230929 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:rowAutoLaunch:2131230930 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:rowBiometricLock:2131230932 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:rowCalendarWidget:2131230933 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:rowDailyIntent:2131230935 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:rowDefaultLauncher:2131230936 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:rowDuolingoAutoSync:2131230937 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:rowDuolingoStreak:2131230938 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:rowDuolingoWidget:2131230939 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:rowHiddenApps:2131230940 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:rowHideStatusBar:2131230941 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:rowHomeSlotsCount:2131230942 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:rowMindfulApps:2131230943 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:rowMindfulDelay:2131230944 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:rowMindfulDuration:2131230945 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:rowScreenTimeGlance:2131230947 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:rowShortcutBottomLeft:2131230948 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:rowShortcutBottomRight:2131230949 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:rowShortcutSwipeLeft:2131230950 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:rowShortcutSwipeRight:2131230951 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:rowStabilityHelp:2131230952 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:rowTextSize:2131230953 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:rowTheme:2131230954 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:settingsContent:2131230974 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:settingsHeader:2131230975 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:switchAutoKeyboard:2131230991 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:switchAutoLaunch:2131230992 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:switchBiometricLock:2131230993 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:switchCalendarWidget:2131230994 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:switchDailyIntent:2131230995 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:switchDuolingoWidget:2131230996 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:switchHideStatusBar:2131230997 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:switchMindfulDelay:2131230998 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:switchScreenTimeGlance:2131231000 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvAppAlignmentSummary:2131231026 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvAppLimitsSummary:2131231027 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvDuolingoStreakSummary:2131231036 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvHiddenAppsSummary:2131231046 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvHomeSlotsSummary:2131231047 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvMindfulAppsSummary:2131231050 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvMindfulDurationSummary:2131231052 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvProBadge:2131231061 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvProSubtitle:2131231062 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvSettingsTitle:2131231065 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvShortcutBottomLeft:2131231066 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvShortcutBottomRight:2131231067 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvShortcutSwipeLeft:2131231068 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvShortcutSwipeRight:2131231069 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvTextSizeSummary:2131231071 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvThemeSummary:2131231072 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking layout:activity_settings:2131427358 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking style:Theme_AppCompat_Light:2131689730 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking attr:checkedTextViewStyle:2130903116 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
@@ -154,39 +166,30 @@ Marking string:common_google_play_services_install_button:2131623984 reachable: 
 Marking string:common_google_play_services_notification_ticker:2131623988 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking string:common_open_on_phone:2131623996 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking string:common_google_play_services_notification_channel_name:2131623987 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tag_unhandled_key_event_manager:2131231011 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tag_on_receive_content_mime_types:2131231007 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tag_on_receive_content_listener:2131231006 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tag_unhandled_key_event_manager:2131231012 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tag_on_receive_content_mime_types:2131231008 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tag_on_receive_content_listener:2131231007 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking string:daily_intent_completed:2131624005 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking attr:dropDownListViewStyle:2130903164 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvEventBullet:2131231038 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvEventTime:2131231039 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvEventTitle:2131231040 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvEventBullet:2131231039 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvEventTime:2131231040 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvEventTitle:2131231041 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking layout:item_calendar_event:2131427372 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking drawable:ic_timer_minimal:2131165314 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:btnBackHidden:2131230800 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:hiddenHeader:2131230871 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:rvHiddenApps:2131230955 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvEmptyHidden:2131231037 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:rvHiddenApps:2131230956 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvEmptyHidden:2131231038 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking layout:activity_hidden_apps:2131427356 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:edit_query:2131230854 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:bottomControlsContainer:2131230795 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:breathingBackdrop:2131230797 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:btnCancelMindful:2131230805 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:btnContinueMindful:2131230813 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:centerPromptContainer:2131230835 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvBreathPhase:2131231028 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvMindfulCountdown:2131231050 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvMindfulMessage:2131231052 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvMindfulTitle:2131231053 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking layout:dialog_mindful_delay:2131427366 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking attr:primaryTextColor:2130903252 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking style:Theme_MinimalLauncher_Charcoal:2131689739 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking style:Theme_MinimalLauncher_Sepia:2131689744 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking style:Theme_MinimalLauncher_Light:2131689743 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking style:Theme_MinimalLauncher_Cyber:2131689740 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking style:Theme_MinimalLauncher_Dark:2131689741 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking style:Theme_MinimalLauncher_Forest:2131689742 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:spacer:2131230981 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking string:app_hidden_toast:2131623969 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:btnCancelRename:2131230806 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:btnResetRename:2131230822 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:btnSaveRename:2131230826 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:etRename:2131230861 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvRenameDialogTitle:2131231063 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking layout:dialog_rename:2131427366 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:spacer:2131230982 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:btnAddFocusItem:2131230798 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:btnCancelDailyIntent:2131230803 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:btnClearDailyIntent:2131230808 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
@@ -197,32 +200,31 @@ Marking id:btnSaveDailyIntent:2131230824 reachable: referenced from E:\Coding\La
 Marking id:etDailyIntent1:2131230857 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:etDailyIntent2:2131230858 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:etDailyIntent3:2131230859 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:layoutIntentRow1:2131230892 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:layoutIntentRow2:2131230893 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:layoutIntentRow3:2131230894 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvDailyIntentDialogSubtitle:2131231029 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvDailyIntentDialogTitle:2131231030 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:layoutIntentRow1:2131230893 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:layoutIntentRow2:2131230894 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:layoutIntentRow3:2131230895 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvDailyIntentDialogSubtitle:2131231030 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvDailyIntentDialogTitle:2131231031 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking layout:dialog_daily_intent:2131427362 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tag_unhandled_key_listeners:2131231012 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:screen_time_permission_toast:2131624073 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tag_unhandled_key_listeners:2131231013 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking drawable:common_full_open_on_phone:2131165283 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking attr:checkboxStyle:2130903115 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking attr:dialogTheme:2130903147 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking attr:alertDialogTheme:2130903079 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:parentPanel:2131230915 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:topPanel:2131231023 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:parentPanel:2131230916 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:topPanel:2131231024 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:contentPanel:2131230845 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:buttonPanel:2131230832 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:customPanel:2131230847 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:scrollView:2131230960 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:scrollView:2131230961 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking attr:alertDialogCenterButtons:2130903077 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:title_template:2131231021 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:title_template:2131231022 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:alertTitle:2131230788 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:textSpacerNoButtons:2131231016 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:titleDividerNoCustom:2131231020 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:textSpacerNoTitle:2131231017 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:scrollIndicatorUp:2131230959 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:scrollIndicatorDown:2131230958 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:textSpacerNoButtons:2131231017 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:titleDividerNoCustom:2131231021 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:textSpacerNoTitle:2131231018 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:scrollIndicatorUp:2131230960 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:scrollIndicatorDown:2131230959 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:bottomShortcutsContainer:2131230796 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:btnBottomLeft:2131230801 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:btnBottomRight:2131230802 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
@@ -235,22 +237,23 @@ Marking id:clockTime:2131230842 reachable: referenced from E:\Coding\Launcher\ap
 Marking id:drawerContainer:2131230853 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:etSearch:2131230862 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:homeContainer:2131230875 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:ivDuolingoFlame:2131230885 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:layoutCalendarContainer:2131230886 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:layoutCalendarEvents:2131230887 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:layoutDailyIntent:2131230888 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:layoutDailyIntentEmpty:2131230889 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:layoutDailyIntentItems:2131230890 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:layoutDuolingoWidget:2131230891 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:rvAppDrawer:2131230954 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:searchHeader:2131230961 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:slotsContainer:2131230980 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvDailyIntentEmptyIcon:2131231031 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvDailyIntentEmptyText:2131231032 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvDuolingoStreak:2131231034 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvEmptyApps:2131231036 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvNoEvents:2131231054 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvScreenTimeGlance:2131231063 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:homeMiddleContainer:2131230876 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:ivDuolingoFlame:2131230886 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:layoutCalendarContainer:2131230887 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:layoutCalendarEvents:2131230888 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:layoutDailyIntent:2131230889 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:layoutDailyIntentEmpty:2131230890 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:layoutDailyIntentItems:2131230891 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:layoutDuolingoWidget:2131230892 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:rvAppDrawer:2131230955 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:searchHeader:2131230962 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:slotsContainer:2131230981 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvDailyIntentEmptyIcon:2131231032 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvDailyIntentEmptyText:2131231033 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvDuolingoStreak:2131231035 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvEmptyApps:2131231037 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvNoEvents:2131231055 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvScreenTimeGlance:2131231064 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking layout:activity_main:2131427357 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking attr:actionModeStyle:2130903068 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking attr:actionBarPopupTheme:2130903042 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
@@ -264,8 +267,8 @@ Marking attr:lStar:2130903208 reachable: referenced from E:\Coding\Launcher\app\
 Marking string:androidx_startup:2131623968 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking dimen:abc_dropdownitem_icon_width:2131099689 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking dimen:abc_dropdownitem_text_padding_left:2131099690 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:app_hidden_toast:2131623969 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:visible_removing_fragment_view_tag:2131231080 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking string:screen_time_permission_toast:2131624073 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:visible_removing_fragment_view_tag:2131231081 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking layout:item_home_slot:2131427375 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking layout:abc_action_menu_layout:2131427331 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking layout:abc_action_menu_item_layout:2131427330 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
@@ -273,8 +276,16 @@ Marking attr:actionBarTheme:2130903049 reachable: referenced from E:\Coding\Laun
 Marking attr:actionModePopupWindowStyle:2130903064 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:action_mode_bar_stub:2131230780 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking attr:textColorSearchUrl:2130903308 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:split_action_bar:2131230983 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:pooling_container_listener_holder_tag:2131230918 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking string:pref_shortcut_swipe_left:2131624048 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking string:pref_shortcut_swipe_right:2131624049 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking string:pref_home_slots_count_summary:2131624043 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking string:pref_theme_dark:2131624065 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking string:pref_text_size_small:2131624063 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking string:pref_text_size_large:2131624061 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking string:pref_text_size_medium:2131624062 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking string:pref_manage_hidden_summary:2131624045 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:split_action_bar:2131230984 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:pooling_container_listener_holder_tag:2131230919 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking layout:item_app:2131427371 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:fragment_container_view_tag:2131230868 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking attr:actionOverflowMenuStyle:2130903072 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
@@ -282,41 +293,26 @@ Marking layout:abc_list_menu_item_layout:2131427344 reachable: referenced from E
 Marking color:abc_decor_view_status_guard_light:2131034118 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking color:abc_decor_view_status_guard:2131034117 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:accessibility_action_clickable_span:2131230726 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tag_accessibility_clickable_spans:2131231002 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:app_name:2131623970 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tag_accessibility_clickable_spans:2131231003 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking string:pref_text_size:2131624060 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking string:pref_theme:2131624064 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking string:pref_home_slots_count:2131624042 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking string:pref_stability_help:2131624058 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking attr:recyclerViewStyle:2130903262 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking dimen:fastscroll_default_thickness:2131099738 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking dimen:fastscroll_minimum_range:2131099740 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking dimen:fastscroll_margin:2131099739 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:is_pooling_container_tag:2131230882 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:btnCloseProDialog:2131230811 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:btnPlanLifetime:2131230816 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:btnPlanMonthly:2131230817 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:btnPlanYearly:2131230818 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:btnRestorePurchases:2131230823 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:layoutPlans:2131230895 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:layoutProActive:2131230896 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvDialogProBadge:2131231033 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvPriceLifetime:2131231057 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvPriceMonthly:2131231058 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvPriceYearly:2131231059 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking layout:dialog_kanso_pro:2131427365 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:reassign_slot:2131624068 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:daily_intent_reset:2131624014 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking drawable:ic_flame:2131165310 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking drawable:ic_flame_grey:2131165311 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvSlotName:2131231069 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:slot_empty:2131624077 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:screen_time_tap_enable:2131624074 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:daily_intent_add_more:2131624002 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking drawable:bg_pro_badge:2131165266 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:default_phone_name:2131624016 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:default_camera_name:2131624015 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking attr:launcherBackground:2130903210 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:none_assigned:2131624026 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:pref_shortcut_bottom_left:2131624046 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:pref_shortcut_bottom_right:2131624047 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:reset_default:2131624071 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:is_pooling_container_tag:2131230883 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:bottomControlsContainer:2131230795 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:breathingBackdrop:2131230797 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:btnCancelMindful:2131230805 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:btnContinueMindful:2131230813 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:centerPromptContainer:2131230835 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvBreathPhase:2131231029 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvMindfulCountdown:2131231051 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvMindfulMessage:2131231053 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvMindfulTitle:2131231054 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking layout:dialog_mindful_delay:2131427365 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking drawable:abc_textfield_default_mtrl_alpha:2131165258 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking drawable:abc_ab_share_pack_mtrl_alpha:2131165184 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking drawable:abc_textfield_search_default_mtrl_alpha:2131165260 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
@@ -343,39 +339,37 @@ Marking drawable:abc_text_cursor_material:2131165253 reachable: referenced from 
 Marking drawable:abc_text_select_handle_left_mtrl:2131165254 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking drawable:abc_text_select_handle_middle_mtrl:2131165255 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking drawable:abc_text_select_handle_right_mtrl:2131165256 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:pref_shortcut_swipe_left:2131624048 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:pref_shortcut_swipe_right:2131624049 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:pref_home_slots_count_summary:2131624043 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking string:pref_manage_hidden_summary:2131624045 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking string:app_name:2131623970 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking attr:searchViewStyle:2130903268 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking layout:abc_search_view:2131427353 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:search_src_text:2131230970 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:search_edit_frame:2131230966 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:search_plate:2131230969 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:submit_area:2131230989 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:search_button:2131230964 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:search_go_btn:2131230967 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:search_close_btn:2131230965 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:search_voice_btn:2131230971 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:search_mag_icon:2131230968 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:search_src_text:2131230971 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:search_edit_frame:2131230967 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:search_plate:2131230970 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:submit_area:2131230990 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:search_button:2131230965 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:search_go_btn:2131230968 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:search_close_btn:2131230966 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:search_voice_btn:2131230972 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:search_mag_icon:2131230969 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking string:abc_searchview_description_search:2131623957 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking layout:abc_search_dropdown_item_icons_2line:2131427352 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking dimen:abc_search_view_preferred_height:2131099702 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking dimen:abc_search_view_preferred_width:2131099703 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking string:cancel:2131623979 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking string:calendar_permission_denied:2131623971 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:btnClearOption:2131230809 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:etPickerSearch:2131230860 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:rvPickerApps:2131230956 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvPickerTitle:2131231055 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:rvPickerApps:2131230957 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvPickerTitle:2131231056 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking layout:dialog_app_picker:2131427361 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking attr:buttonStyle:2130903108 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking attr:toolbarStyle:2130903331 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking attr:toolbarNavigationButtonStyle:2130903330 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking string:abc_action_bar_up_description:2131623937 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tag_window_insets_animation_callback:2131231013 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tag_on_apply_window_listener:2131231005 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tag_window_insets_animation_callback:2131231014 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tag_on_apply_window_listener:2131231006 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:btnUnhide:2131230830 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvHiddenAppName:2131231044 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvHiddenAppName:2131231045 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking layout:item_hidden_app:2131427374 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking attr:listMenuViewStyle:2130903220 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking string:abc_prepend_shortcut_label:2131623953 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
@@ -388,15 +382,14 @@ Marking string:abc_menu_function_shortcut_label:2131623948 reachable: referenced
 Marking string:abc_menu_space_shortcut_label:2131623951 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking string:abc_menu_enter_shortcut_label:2131623947 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking string:abc_menu_delete_shortcut_label:2131623946 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:title:2131231019 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:shortcut:2131230976 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:submenuarrow:2131230988 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:title:2131231020 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:shortcut:2131230977 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:submenuarrow:2131230989 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:group_divider:2131230869 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:content:2131230844 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking layout:abc_list_menu_item_radio:2131427345 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking layout:abc_list_menu_item_checkbox:2131427342 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking layout:abc_list_menu_item_icon:2131427343 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking drawable:ic_timer_minimal:2131165314 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking attr:actionOverflowButtonStyle:2130903071 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking dimen:abc_config_prefDialogWidth:2131099671 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking layout:abc_cascading_menu_item_layout:2131427339 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
@@ -410,10 +403,18 @@ Marking layout:abc_dialog_title_material:2131427340 reachable: referenced from E
 Marking layout:abc_screen_toolbar:2131427351 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking layout:abc_screen_simple_overlay_action_mode:2131427350 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking layout:abc_screen_simple:2131427349 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:btnCancelSecret:2131230807 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:btnUnlockSecret:2131230831 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:etSecretCode:2131230863 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking layout:dialog_secret_vip:2131427368 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:btnCloseProDialog:2131230811 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:btnPlanLifetime:2131230816 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:btnPlanMonthly:2131230817 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:btnPlanYearly:2131230818 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:btnRestorePurchases:2131230823 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:layoutPlans:2131230896 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:layoutProActive:2131230897 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvDialogProBadge:2131231034 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvPriceLifetime:2131231058 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvPriceMonthly:2131231059 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvPriceYearly:2131231060 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking layout:dialog_shoki_pro:2131427368 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking drawable:abc_cab_background_top_material:2131165200 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking drawable:abc_ratingbar_material:2131165235 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking dimen:abc_star_big:2131099707 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
@@ -430,12 +431,12 @@ Marking layout:abc_popup_menu_item_layout:2131427347 reachable: referenced from 
 Marking id:btnSnoozeEmergency:2131230828 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:btnStepAway:2131230829 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:centerLockoutContainer:2131230834 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:progressEmergencyCooldown:2131230919 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvExitHint:2131231041 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvLockoutMessage:2131231047 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvLockoutTitle:2131231048 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:progressEmergencyCooldown:2131230920 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvExitHint:2131231042 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvLockoutMessage:2131231048 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvLockoutTitle:2131231049 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking layout:dialog_gentle_lockout:2131427364 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:special_effects_controller_view_tag:2131230982 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:special_effects_controller_view_tag:2131230983 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking attr:alertDialogStyle:2130903078 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking attr:switchStyle:2130903296 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking string:abc_capital_on:2131623943 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
@@ -447,7 +448,7 @@ Marking id:actionRemoveFromHome:2131230762 reachable: referenced from E:\Coding\
 Marking id:actionRename:2131230763 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:actionSetLimit:2131230764 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking id:actionUninstall:2131230765 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
-Marking id:tvActionAppTitle:2131231024 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
+Marking id:tvActionAppTitle:2131231025 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 Marking layout:dialog_app_actions:2131427360 reachable: referenced from E:\Coding\Launcher\app\build\intermediates\dex\release\minifyReleaseWithR8\classes.dex
 android.content.res.Resources#getIdentifier present: true
 Web content present: false
@@ -461,8 +462,8 @@ ccc
 AUTO_PAY_BALANCE_THRESHOLD_LIST
 currentQuery
 suggest_intent_data
-FAST_IF_RADIO_AWAKE
 btnSnoozeEmergency
+FAST_IF_RADIO_AWAKE
 androidx.core.view.extra.INPUT_CONTEN...
 androidx.activity.result.contract.ext...
 actionIntent
@@ -519,13 +520,14 @@ DETAILS_LIST
 pref_text_size
 android.settings.action.MANAGE_OVERLA...
 INAPP_CONTINUATION_TOKEN
-oneplus
 fullPriceMicros
+oneplus
 android.intent.extra.PROCESS_TEXT_REA...
 SignInClientImpl
 MESSAGE
 com.google.common.base.Strings
 WIFI_P2P
+Ay
 addFontWeightStyle
 constructor.parameterTypes
 EmojiCompat.EmojiCompatInitializer.run
@@ -550,14 +552,14 @@ logSource
 pref_auto_launch
 effectiveDirectAddress
 kotlin.String
-originalExternalTransactionId
 m
+originalExternalTransactionId
 n
 VERSION_NAME
 DRIVE_EXTERNAL_STORAGE_REQUIRED
 r
-event_id
 s
+event_id
 java.lang.Module
 androidx.lifecycle.BundlableSavedStat...
 DEVELOPER_ERROR
@@ -571,8 +573,8 @@ x
 Loaders:
 android:theme
 appContext
-charcoal
 layoutDailyIntentEmpty
+charcoal
 requestTimeMs
 AzSCki82AwsLzKd5O8zo
 clientMetrics
@@ -607,8 +609,8 @@ ITEM_ID_LIST
 actionSetLimit
 SIGN_IN_FAILED
 ဈ ဈငဂ
-$targetText
 MAX_RETRIES_REACHED
+$targetText
 rootView
 gps
 RadioButton
@@ -638,8 +640,8 @@ locale
 FIXED32
 SDK_INT
 samsung
-com.google.android.gms.common.interna...
 extra_lockout_used_minutes
+com.google.android.gms.common.interna...
 provider
 android.graphics.drawable.VectorDrawable
 kotlinx.coroutines.main.delay
@@ -656,6 +658,7 @@ androidx.view.accessibility.Accessibi...
 MOBILE_EMERGENCY
 label
 message
+ShokiAppRepoThread
 purchaseOptionId
 minimal_launcher_prefs
 android:support:fragments
@@ -729,8 +732,8 @@ ITEM_UNAVAILABLE
 Completing
 java.lang.String
 product
-_resumed
 android.settings.APPLICATION_DETAILS_...
+_resumed
 SOURCE_APP
 com.huawei.systemmanager
 logSourceMetrics
@@ -740,8 +743,8 @@ FIXED64
 invisible_actions
 locales
 ဈ ᠌ࠬဉဇဇ
-purchaseTime
 android.intent.action.TIME_TICK
+purchaseTime
 DESTROYED
 androidx.core.app.extra.COMPAT_TEMPLATE
 CONNECTED
@@ -753,8 +756,8 @@ packageNames
 kotlin.collections.Collection
 honor
 subscriptionsUpdate
-android.intent.action.TIME_SET
 btnAddFocusItem
+android.intent.action.TIME_SET
 allDay
 DEBUG_MESSAGE
 com.google.android.gms.signin.interna...
@@ -867,8 +870,8 @@ IS_FLOW_FROM_FIRST_PARTY_CLIENT
 CompanionObject
 events
 element
-offer_id_token
 app
+offer_id_token
 sequence_num
 pending_intent
 endMs
@@ -914,8 +917,8 @@ ClientTelemetry.API
 objectFieldOffset
 outBundle
 ACTION_SELECT
-originalLabel
 apps
+originalLabel
 pref_shortcut_swipe_left
 logRequest
 $packageName
@@ -936,6 +939,7 @@ DefaultDispatcher
 chosenApp
 kotlin.Double
 DOT_MATCHES_ALL
+shoki_pro_monthly
 view
 android.settings.HOME_SETTINGS
 $dialog
@@ -956,8 +960,8 @@ search_suggest_query
 CANON_EQ
 androidx.core.view.inputmethod.Editor...
 actionRemoveFromHome
-com.iqoo.secure
 ALTERNATIVE_BILLING_ONLY_DIALOG_INTENT
+com.iqoo.secure
 SKU_OFFER_ID_LIST
 UINT64
 UINT64_LIST
@@ -1000,9 +1004,9 @@ androidx.content.action.LOAD_EMOJI_FONT
 events_dropped_count
 Tiramisu
 androidClientInfo
-androidx.appcompat.app.AppLocalesMeta...
-android:view_state
 changedView
+android:view_state
+androidx.appcompat.app.AppLocalesMeta...
 EXPIRED_OFFER_TOKEN
 SeekBar
 package_label
@@ -1019,23 +1023,23 @@ subs:
 homeContainer
 RatingBar
 lll
+launcherapps
 generic
 pair
-launcherapps
 BOOL_LIST
 BOOL
 GoogleApiManager
 com.google.android.gms.signin.interna...
 android.intent.action.VIEW
 package_name
-short
 com.transsion.XOSLauncher
-$view
+short
 time
 window
+$view
 packageDisplayName
-android.intent.action.MY_PACKAGE_REPL...
 Cancelling
+android.intent.action.MY_PACKAGE_REPL...
 COMPLETING_RETRY
 ဇ ဇ
 com.vivo.permissionmanager.activity.P...
@@ -1049,9 +1053,9 @@ ACCESSIBILITY_CLICKABLE_SPAN_ID
 CODENAME
 BillingClient
 ACTION_PAGE_LEFT
+Exhale
 MESSAGE_TOO_OLD
 modelClass.constructors
-Exhale
 androidx:appcompat
 EmptyCoroutineContext
 com.vivo.upslide
@@ -1069,8 +1073,8 @@ com.oplus.powermanager.fuelgaue.Power...
 SFIXED64
 com.google.android.datatransport.events
 com.google
-item
 canvas
+item
 tokenId
 kotlinx.coroutines.scheduler.core.poo...
 kotlinx.coroutines.scheduler.max.pool...
@@ -1106,26 +1110,25 @@ appToUnhide
 com.transsion.hilauncher
 owner.lifecycle
 unknown
-$am
 င ဈ
+$am
 android.permission.ACCESS_FINE_LOCATION
-$appLabel
 pref_hide_status_bar
+$appLabel
 priceAmountMicros
+extra_lockout_limit_minutes
 android.hardware.type.watch
 com.android.systemui
-extra_lockout_limit_minutes
 INITIALIZED
 mContentInsets
 mToken
 producerIndex
 REMOVE
 ENUM_LIST
-com.google.android.permissioncontroller
 btnClearOption
+com.google.android.permissioncontroller
 java.util.Map$Entry
 ACTION_DRAG_START
-psei_pro_monthly
 serverAuthCode
 errorMessage
 com.google.android.gms.common.interna...
@@ -1199,8 +1202,8 @@ CLOSED
 skuDetailsToken
 values
 Loader
-INT32_LIST_PACKED
 app_limits_monitor
+INT32_LIST_PACKED
 com.coloros.safecenter.startupapp.Sta...
 consumerIndex
 ᠌
@@ -1227,8 +1230,8 @@ suggest_text_2_url
 result_receiver
 com.mi.android.globallauncher
 jClass
-$newText
 IS_FIRST_PARTY_PURCHASE
+$newText
 doBeforeTextChanged
 ensureImeVisible
 addFontFromAssetManager
@@ -1255,7 +1258,6 @@ com.samsung.android.app.aodservice
 com.android.vending.billing.IInAppBil...
 HSUPA
 common_google_play_services_sign_in_f...
-com.psei.launcher.action.SYNC_LIMITS
 kotlin.Cloneable
 PURCHASES_UPDATED_ACTION
 .BlazeGenerated
@@ -1276,15 +1278,15 @@ HSPA
 proxyPackageVersion
 com.sec.android.app.launcher
 ACTION_UNKNOWN
-pref_auto_keyboard
 $durations
+pref_auto_keyboard
 android:target_req_state
 addObserver
 bbb
 SKU_DETAILS_RESPONSE_FORMAT
 profile
-FLAG_CONVERT_TO_PLAIN_TEXT
 Inhale
+FLAG_CONVERT_TO_PLAIN_TEXT
 SOURCE_PROCESS_TEXT
 SFIXED32_LIST
 ON_ANY
@@ -1311,12 +1313,14 @@ $deferred
 android.speech.extra.LANGUAGE_MODEL
 RESPONSE_CODE
 common_google_play_services_resolutio...
-com.oplus.aod
+com.shoki.launcher.ACTION_DUOLINGO_UP...
 Set
+com.oplus.aod
 android.intent.action.UNINSTALL_PACKAGE
 getResPackage
 Theme.Dialog.Alert
 icon
+com.shoki.launcher.action.SYNC_LIMITS
 serviceIntentCall
 com.samsung.android.sm
 offerType
@@ -1335,7 +1339,6 @@ right
 com.android.vending.billing.LOCAL_BRO...
 e2
 computeFitSystemWindows
-com.psei.launcher.action.LAUNCHER_RES...
 DETACH
 com.google.android.finsky.permission....
 android.intent.action.USER_PRESENT
@@ -1345,8 +1348,8 @@ LICENSE_CHECK_FAILED
 android.settings.IGNORE_BATTERY_OPTIM...
 android.support.PARENT_ACTIVITY
 $this$initializer
-font
 practiced
+font
 preorderPresaleEndTimeMillis
 ADD
 subscriptions
@@ -1356,8 +1359,8 @@ missingDelimiterValue
 executeListener
 listener
 INT64_LIST
-logMissingMethod
 tvScreenTimeGlance
+logMissingMethod
 applicationBuild
 com.google.protobuf.BlazeGeneratedExt...
 ACTION_DRAG_CANCEL
@@ -1367,8 +1370,8 @@ free_form
 androidx.view.accessibility.Accessibi...
 kotlin.Boolean
 MOBILE_HIPRI
-_queue
 android.bigText
+_queue
 List
 vivo
 inefficientWriteStringNoTag
@@ -1380,8 +1383,8 @@ FIXED
 en
 NonDisposableHandle
 JobInfoScheduler
-currentCacheSizeBytes
 ev
+currentCacheSizeBytes
 tvMindfulMessage
 java.lang.annotation.Annotation
 ACTION_ACCESSIBILITY_FOCUS
@@ -1422,7 +1425,6 @@ owner
 classSimpleName
 GSM
 com.duolingo
-com.psei.launcher.ACTION_DUOLINGO_UPD...
 com.miui.powerkeeper
 com.android.packageinstaller
 custom
@@ -1438,8 +1440,8 @@ ACTION_MOVE_WINDOW
 DEFAULT
 android.support.text.emoji.emojiCompa...
 subscriptionOfferDetails
-$billingResult
 android.support.allowGeneratedReplies
+$billingResult
 purchaseToken
 drawerContainer
 orderId
@@ -1472,8 +1474,8 @@ it
 getLayoutAlignment
 UNDECIDED
 SET_PRIMARY_NAV
-Ready
 getInt
+Ready
 sourceExtensionJsonProto3
 com.oneplus.aod
 getResId
@@ -1514,7 +1516,6 @@ priceChangeConfirmation
 tvNoEvents
 android.widget.ScrollView
 eventStatus
-com.psei.launcher.action.APP_LAUNCHED
 ACTION_HIDE_TOOLTIP
 com.android.internal.view.menu.MenuBu...
 mH
@@ -1536,6 +1537,7 @@ com.vivo.alwayson
 android.resource://
 API_UNAVAILABLE
 EDGE
+com.shoki.launcher.action.APP_LAUNCHED
 com.google.android.gms.signin.interna...
 combine
 pokeInt
@@ -1583,8 +1585,8 @@ pref_show_duolingo_widget
 android.app.ActivityThread
 event_payloads
 ᠌ ဈ
-keyguard
 ackResult
+keyguard
 com.android.vending.billing.ALTERNATI...
 pokeByteArray
 DOUBLE_LIST
@@ -1592,11 +1594,12 @@ COROUTINE_SUSPENDED
 android.settings.USAGE_ACCESS_SETTINGS
 proxyPackage
 android.widget.
+extra_pkg
 bytes
 initializers
-extra_pkg
 _LifecycleAdapter
 Completed
+com.shoki.launcher.action.LAUNCHER_RE...
 SERVICE_UNAVAILABLE
 mOnKeyListener
 thumbPos
@@ -1638,9 +1641,9 @@ defaultCreationExtras
 CONDITION_FALSE
 RESOLUTION_ACTIVITY_NOT_FOUND
 setCurrentState
-Close
 SOURCE_DRAG_AND_DROP
 transitionPlanDetails
+Close
 rm
 device
 android.intent.action.SCREEN_ON
@@ -1651,23 +1654,24 @@ $blockedPkg
 components
 RESULT_CANCELED
 activity
-psei_pro_yearly
+shoki_pro_lifetime
 StartIntentSenderForResult
 INT32
 kotlin.Function
 android:dialogShowing
 pref_is_pro_user
-com.google.android.play.billingclient...
 btnContinueMindful
+com.google.android.play.billingclient...
 slotsContainer
 FREE
-long
 extended
+long
 ENUM_LIST_PACKED
 LTE_CA
 RTT
 oldSkuPurchaseId
 ACTION_PAGE_DOWN
+shoki_pro_yearly
 eventsDroppedCount
 classes_to_restore
 android.intent.action.DATE_CHANGED
@@ -1728,8 +1732,8 @@ androidx.appcompat.app.AppCompatDeleg...
 query
 java.util.Collection
 clientInfo
-android.resource
 breathingBackdrop
+android.resource
 collection
 BOOLEAN
 failure
@@ -1856,8 +1860,8 @@ power
 event
 java.lang.Number
 SOURCE_INPUT_METHOD
-android.settings.SETTINGS
 bottomControlsContainer
+android.settings.SETTINGS
 suggest_intent_data_id
 pref_app_limit_
 commitmentPaymentsCount
@@ -1878,9 +1882,8 @@ LAUNCH_BILLING_FLOW
 ACTION_SET_TEXT
 java.lang.Comparable
 com.google.common.util.concurrent.
-psei_pro_lifetime
-autoPayDetails
 android.text
+autoPayDetails
 URI_MASKABLE
 ON_CREATE
 original_price
@@ -1905,9 +1908,9 @@ familyName
 original_price_micros
 android.permission.POST_NOTIFICATIONS
 FIXED64_LIST_PACKED
-EmojiCompat.FontRequestEmojiCompatCon...
 android.hardware.type.embedded
 IN_APP_MESSAGE_INTENT
+EmojiCompat.FontRequestEmojiCompatCon...
 android.speech.extra.PROMPT
 com.miui.securitycenter
 bottom
@@ -1924,8 +1927,8 @@ DATA
 androidx.core.view.inputmethod.Editor...
 proto
 file_id
-INVALID_PAYLOAD
 tvMindfulTitle
+INVALID_PAYLOAD
 INVALID_PAYLOD
 requestUptimeMs
 putObject
@@ -1973,7 +1976,6 @@ fragment
 boolean
 realme
 com.google.android.apps.nexuslauncher
-MinimalAppRepoThread
 androidx.activity.result.contract.act...
 com.coloros.safecenter.permission.sta...
 eventTimeMs
@@ -1987,7 +1989,7 @@ Marking string:pref_text_size_medium:2131624062 used because it matches string p
 Marking string:pref_text_size_small:2131624063 used because it matches string pool constant pref_text_size
 Marking string:pref_auto_launch:2131624031 used because it matches string pool constant pref_auto_launch
 Marking string:pref_auto_launch_summary:2131624032 used because it matches string pool constant pref_auto_launch
-Marking id:layoutDailyIntentEmpty:2131230889 used because it matches string pool constant layoutDailyIntentEmpty
+Marking id:layoutDailyIntentEmpty:2131230890 used because it matches string pool constant layoutDailyIntentEmpty
 Marking color:accent_material_dark:2131034137 used because it matches string pool constant acc
 Marking color:accent_material_light:2131034138 used because it matches string pool constant acc
 Marking id:accessibility_action_clickable_span:2131230726 used because it matches string pool constant acc
@@ -2110,20 +2112,20 @@ Marking attr:listPreferredItemPaddingEnd:2130903225 used because it matches stri
 Marking attr:listPreferredItemPaddingLeft:2130903226 used because it matches string pool constant list
 Marking attr:listPreferredItemPaddingRight:2130903227 used because it matches string pool constant list
 Marking attr:listPreferredItemPaddingStart:2130903228 used because it matches string pool constant list
-Marking id:listMode:2131230900 used because it matches string pool constant list
-Marking id:list_item:2131230901 used because it matches string pool constant list
-Marking id:tvEmptyHidden:2131231037 used because it matches string pool constant tvEmptyHidden
+Marking id:listMode:2131230901 used because it matches string pool constant list
+Marking id:list_item:2131230902 used because it matches string pool constant list
+Marking id:tvEmptyHidden:2131231038 used because it matches string pool constant tvEmptyHidden
 Marking id:end:2131230856 used because it matches string pool constant end
-Marking id:message:2131230903 used because it matches string pool constant message
+Marking id:message:2131230904 used because it matches string pool constant message
 Marking string:pref_show_daily_intent:2131624052 used because it matches string pool constant pref_show_daily_intent
 Marking string:pref_show_daily_intent_summary:2131624053 used because it matches string pool constant pref_show_daily_intent
-Marking id:top:2131231022 used because it matches string pool constant top
-Marking id:topPanel:2131231023 used because it matches string pool constant top
+Marking id:top:2131231023 used because it matches string pool constant top
+Marking id:topPanel:2131231024 used because it matches string pool constant top
 Marking id:btnAddFocusItem:2131230798 used because it matches string pool constant btnAddFocusItem
-Marking id:progressEmergencyCooldown:2131230919 used because it matches string pool constant progressEmergencyCooldown
-Marking id:layoutDailyIntent:2131230888 used because it matches string pool constant layoutDailyIntent
-Marking id:layoutDailyIntentEmpty:2131230889 used because it matches string pool constant layoutDailyIntent
-Marking id:layoutDailyIntentItems:2131230890 used because it matches string pool constant layoutDailyIntent
+Marking id:progressEmergencyCooldown:2131230920 used because it matches string pool constant progressEmergencyCooldown
+Marking id:layoutDailyIntent:2131230889 used because it matches string pool constant layoutDailyIntent
+Marking id:layoutDailyIntentEmpty:2131230890 used because it matches string pool constant layoutDailyIntent
+Marking id:layoutDailyIntentItems:2131230891 used because it matches string pool constant layoutDailyIntent
 Marking id:accessibility_action_clickable_span:2131230726 used because it matches string pool constant accessibility
 Marking id:accessibility_custom_action_0:2131230727 used because it matches string pool constant accessibility
 Marking id:accessibility_custom_action_1:2131230728 used because it matches string pool constant accessibility
@@ -2169,10 +2171,10 @@ Marking string:pref_theme_dark:2131624065 used because it matches string pool co
 Marking string:pref_theme_light:2131624066 used because it matches string pool constant pref_theme
 Marking string:pref_theme_system:2131624067 used because it matches string pool constant pref_theme
 Marking attr:viewInflaterClass:2130903339 used because it matches string pool constant view
-Marking id:view_tree_lifecycle_owner:2131231076 used because it matches string pool constant view
-Marking id:view_tree_on_back_pressed_dispatcher_owner:2131231077 used because it matches string pool constant view
-Marking id:view_tree_saved_state_registry_owner:2131231078 used because it matches string pool constant view
-Marking id:view_tree_view_model_store_owner:2131231079 used because it matches string pool constant view
+Marking id:view_tree_lifecycle_owner:2131231077 used because it matches string pool constant view
+Marking id:view_tree_on_back_pressed_dispatcher_owner:2131231078 used because it matches string pool constant view
+Marking id:view_tree_saved_state_registry_owner:2131231079 used because it matches string pool constant view
+Marking id:view_tree_view_model_store_owner:2131231080 used because it matches string pool constant view
 Marking id:actionRemoveFromHome:2131230762 used because it matches string pool constant actionRemoveFromHome
 Marking id:actionHide:2131230760 used because it matches string pool constant actionHide
 Marking color:androidx_core_ripple_material_light:2131034139 used because it matches string pool constant android
@@ -2184,8 +2186,8 @@ Marking id:centerPromptContainer:2131230835 used because it matches string pool 
 Marking id:center_vertical:2131230836 used because it matches string pool constant center
 Marking id:homeContainer:2131230875 used because it matches string pool constant homeContainer
 Marking attr:shortcutMatchRequired:2130903273 used because it matches string pool constant short
-Marking id:shortcut:2131230976 used because it matches string pool constant short
-Marking id:time:2131231018 used because it matches string pool constant time
+Marking id:shortcut:2131230977 used because it matches string pool constant short
+Marking id:time:2131231019 used because it matches string pool constant time
 Marking attr:windowActionBar:2130903341 used because it matches string pool constant window
 Marking attr:windowActionBarOverlay:2130903342 used because it matches string pool constant window
 Marking attr:windowActionModeOverlay:2130903343 used because it matches string pool constant window
@@ -2201,13 +2203,13 @@ Marking attr:itemPadding:2130903207 used because it matches string pool constant
 Marking dimen:item_touch_helper_max_drag_scroll_per_frame:2131099748 used because it matches string pool constant item
 Marking dimen:item_touch_helper_swipe_escape_max_velocity:2131099749 used because it matches string pool constant item
 Marking dimen:item_touch_helper_swipe_escape_velocity:2131099750 used because it matches string pool constant item
-Marking id:item_touch_helper_previous_elevation:2131230884 used because it matches string pool constant item
+Marking id:item_touch_helper_previous_elevation:2131230885 used because it matches string pool constant item
 Marking layout:item_app:2131427371 used because it matches string pool constant item
 Marking layout:item_calendar_event:2131427372 used because it matches string pool constant item
 Marking layout:item_daily_focus:2131427373 used because it matches string pool constant item
 Marking layout:item_hidden_app:2131427374 used because it matches string pool constant item
 Marking layout:item_home_slot:2131427375 used because it matches string pool constant item
-Marking id:light:2131230897 used because it matches string pool constant light
+Marking id:light:2131230898 used because it matches string pool constant light
 Marking id:btnClearOption:2131230809 used because it matches string pool constant btnClearOption
 Marking string:pref_show_screen_time_glance:2131624056 used because it matches string pool constant pref_show_screen_time_glance
 Marking string:pref_show_screen_time_glance_summary:2131624057 used because it matches string pool constant pref_show_screen_time_glance
@@ -2240,9 +2242,9 @@ Marking drawable:notification_oversize_large_icon_bg:2131165323 used because it 
 Marking drawable:notification_template_icon_bg:2131165324 used because it matches string pool constant notification
 Marking drawable:notification_template_icon_low_bg:2131165325 used because it matches string pool constant notification
 Marking drawable:notification_tile_bg:2131165326 used because it matches string pool constant notification
-Marking id:notification_background:2131230910 used because it matches string pool constant notification
-Marking id:notification_main_column:2131230911 used because it matches string pool constant notification
-Marking id:notification_main_column_container:2131230912 used because it matches string pool constant notification
+Marking id:notification_background:2131230911 used because it matches string pool constant notification
+Marking id:notification_main_column:2131230912 used because it matches string pool constant notification
+Marking id:notification_main_column_container:2131230913 used because it matches string pool constant notification
 Marking layout:notification_action:2131427376 used because it matches string pool constant notification
 Marking layout:notification_action_tombstone:2131427377 used because it matches string pool constant notification
 Marking layout:notification_template_custom_big:2131427378 used because it matches string pool constant notification
@@ -2250,24 +2252,24 @@ Marking layout:notification_template_icon_group:2131427379 used because it match
 Marking layout:notification_template_part_chronometer:2131427380 used because it matches string pool constant notification
 Marking layout:notification_template_part_time:2131427381 used because it matches string pool constant notification
 Marking id:group_divider:2131230869 used because it matches string pool constant group
-Marking id:parentPanel:2131230915 used because it matches string pool constant parent
+Marking id:parentPanel:2131230916 used because it matches string pool constant parent
 Marking string:pref_auto_keyboard:2131624029 used because it matches string pool constant pref_auto_keyboard
 Marking string:pref_auto_keyboard_summary:2131624030 used because it matches string pool constant pref_auto_keyboard
 Marking attr:arrowHeadLength:2130903083 used because it matches string pool constant ar
 Marking attr:arrowShaftLength:2130903084 used because it matches string pool constant ar
-Marking id:tvMindfulCountdown:2131231050 used because it matches string pool constant tvMindfulCountdown
+Marking id:tvMindfulCountdown:2131231051 used because it matches string pool constant tvMindfulCountdown
 Marking attr:icon:2130903196 used because it matches string pool constant icon
 Marking attr:iconTint:2130903197 used because it matches string pool constant icon
 Marking attr:iconTintMode:2130903198 used because it matches string pool constant icon
 Marking attr:iconifiedByDefault:2130903199 used because it matches string pool constant icon
-Marking id:icon:2131230876 used because it matches string pool constant icon
-Marking id:icon_group:2131230877 used because it matches string pool constant icon
-Marking id:icon_only:2131230878 used because it matches string pool constant icon
-Marking id:settingsContent:2131230973 used because it matches string pool constant set
-Marking id:settingsHeader:2131230974 used because it matches string pool constant set
-Marking id:settingsRoot:2131230975 used because it matches string pool constant set
-Marking id:right_icon:2131230923 used because it matches string pool constant right
-Marking id:right_side:2131230924 used because it matches string pool constant right
+Marking id:icon:2131230877 used because it matches string pool constant icon
+Marking id:icon_group:2131230878 used because it matches string pool constant icon
+Marking id:icon_only:2131230879 used because it matches string pool constant icon
+Marking id:settingsContent:2131230974 used because it matches string pool constant set
+Marking id:settingsHeader:2131230975 used because it matches string pool constant set
+Marking id:settingsRoot:2131230976 used because it matches string pool constant set
+Marking id:right_icon:2131230924 used because it matches string pool constant right
+Marking id:right_side:2131230925 used because it matches string pool constant right
 Marking attr:font:2130903178 used because it matches string pool constant font
 Marking attr:fontFamily:2130903179 used because it matches string pool constant font
 Marking attr:fontProviderAuthority:2130903180 used because it matches string pool constant font
@@ -2280,10 +2282,10 @@ Marking attr:fontProviderSystemFontFamily:2130903186 used because it matches str
 Marking attr:fontStyle:2130903187 used because it matches string pool constant font
 Marking attr:fontVariationSettings:2130903188 used because it matches string pool constant font
 Marking attr:fontWeight:2130903189 used because it matches string pool constant font
-Marking id:tvScreenTimeGlance:2131231063 used because it matches string pool constant tvScreenTimeGlance
+Marking id:tvScreenTimeGlance:2131231064 used because it matches string pool constant tvScreenTimeGlance
 Marking id:end:2131230856 used because it matches string pool constant en
-Marking id:tvMindfulMessage:2131231052 used because it matches string pool constant tvMindfulMessage
-Marking id:tvEmptyApps:2131231036 used because it matches string pool constant tvEmptyApps
+Marking id:tvMindfulMessage:2131231053 used because it matches string pool constant tvMindfulMessage
+Marking id:tvEmptyApps:2131231037 used because it matches string pool constant tvEmptyApps
 Marking id:actionChangeSlot:2131230759 used because it matches string pool constant actionChangeSlot
 Marking attr:title:2130903320 used because it matches string pool constant title
 Marking attr:titleMargin:2130903321 used because it matches string pool constant title
@@ -2295,9 +2297,9 @@ Marking attr:titleMargins:2130903326 used because it matches string pool constan
 Marking attr:titleTextAppearance:2130903327 used because it matches string pool constant title
 Marking attr:titleTextColor:2130903328 used because it matches string pool constant title
 Marking attr:titleTextStyle:2130903329 used because it matches string pool constant title
-Marking id:title:2131231019 used because it matches string pool constant title
-Marking id:titleDividerNoCustom:2131231020 used because it matches string pool constant title
-Marking id:title_template:2131231021 used because it matches string pool constant title
+Marking id:title:2131231020 used because it matches string pool constant title
+Marking id:titleDividerNoCustom:2131231021 used because it matches string pool constant title
+Marking id:title_template:2131231022 used because it matches string pool constant title
 Marking string:title_hidden_apps:2131624079 used because it matches string pool constant title
 Marking string:title_settings:2131624080 used because it matches string pool constant title
 Marking attr:contentDescription:2130903135 used because it matches string pool constant content
@@ -2334,17 +2336,17 @@ Marking color:text_primary_dark:2131034218 used because it matches string pool c
 Marking color:text_primary_light:2131034219 used because it matches string pool constant text
 Marking color:text_secondary_dark:2131034220 used because it matches string pool constant text
 Marking color:text_secondary_light:2131034221 used because it matches string pool constant text
-Marking id:text:2131231014 used because it matches string pool constant text
-Marking id:text2:2131231015 used because it matches string pool constant text
-Marking id:textSpacerNoButtons:2131231016 used because it matches string pool constant text
-Marking id:textSpacerNoTitle:2131231017 used because it matches string pool constant text
+Marking id:text:2131231015 used because it matches string pool constant text
+Marking id:text2:2131231016 used because it matches string pool constant text
+Marking id:textSpacerNoButtons:2131231017 used because it matches string pool constant text
+Marking id:textSpacerNoTitle:2131231018 used because it matches string pool constant text
 Marking attr:itemHighlight:2130903206 used because it matches string pool constant it
 Marking attr:itemPadding:2130903207 used because it matches string pool constant it
 Marking dimen:item_touch_helper_max_drag_scroll_per_frame:2131099748 used because it matches string pool constant it
 Marking dimen:item_touch_helper_swipe_escape_max_velocity:2131099749 used because it matches string pool constant it
 Marking dimen:item_touch_helper_swipe_escape_velocity:2131099750 used because it matches string pool constant it
-Marking id:italic:2131230883 used because it matches string pool constant it
-Marking id:item_touch_helper_previous_elevation:2131230884 used because it matches string pool constant it
+Marking id:italic:2131230884 used because it matches string pool constant it
+Marking id:item_touch_helper_previous_elevation:2131230885 used because it matches string pool constant it
 Marking layout:item_app:2131427371 used because it matches string pool constant it
 Marking layout:item_calendar_event:2131427372 used because it matches string pool constant it
 Marking layout:item_daily_focus:2131427373 used because it matches string pool constant it
@@ -2352,10 +2354,10 @@ Marking layout:item_hidden_app:2131427374 used because it matches string pool co
 Marking layout:item_home_slot:2131427375 used because it matches string pool constant it
 Marking id:beginning:2131230792 used because it matches string pool constant begin
 Marking attr:menu:2130903233 used because it matches string pool constant menu
-Marking id:tvNoEvents:2131231054 used because it matches string pool constant tvNoEvents
+Marking id:tvNoEvents:2131231055 used because it matches string pool constant tvNoEvents
 Marking string:pref_home_slots_count:2131624042 used because it matches string pool constant pref_home_slots_count
 Marking string:pref_home_slots_count_summary:2131624043 used because it matches string pool constant pref_home_slots_count
-Marking id:tvBreathPhase:2131231028 used because it matches string pool constant tvBreathPhase
+Marking id:tvBreathPhase:2131231029 used because it matches string pool constant tvBreathPhase
 Marking id:centerLockoutContainer:2131230834 used because it matches string pool constant centerLockoutContainer
 Marking attr:activityChooserViewStyle:2130903075 used because it matches string pool constant activity
 Marking id:activity_chooser_view_content:2131230784 used because it matches string pool constant activity
@@ -2363,28 +2365,28 @@ Marking layout:activity_hidden_apps:2131427356 used because it matches string po
 Marking layout:activity_main:2131427357 used because it matches string pool constant activity
 Marking layout:activity_settings:2131427358 used because it matches string pool constant activity
 Marking id:btnContinueMindful:2131230813 used because it matches string pool constant btnContinueMindful
-Marking id:slotsContainer:2131230980 used because it matches string pool constant slotsContainer
+Marking id:slotsContainer:2131230981 used because it matches string pool constant slotsContainer
 Marking attr:progressBarPadding:2130903253 used because it matches string pool constant progress
 Marking attr:progressBarStyle:2130903254 used because it matches string pool constant progress
-Marking id:progressEmergencyCooldown:2131230919 used because it matches string pool constant progress
-Marking id:progress_circular:2131230920 used because it matches string pool constant progress
-Marking id:progress_horizontal:2131230921 used because it matches string pool constant progress
-Marking id:layoutIntentRow3:2131230894 used because it matches string pool constant layoutIntentRow3
-Marking id:layoutIntentRow2:2131230893 used because it matches string pool constant layoutIntentRow2
-Marking id:up:2131231074 used because it matches string pool constant up
+Marking id:progressEmergencyCooldown:2131230920 used because it matches string pool constant progress
+Marking id:progress_circular:2131230921 used because it matches string pool constant progress
+Marking id:progress_horizontal:2131230922 used because it matches string pool constant progress
+Marking id:layoutIntentRow3:2131230895 used because it matches string pool constant layoutIntentRow3
+Marking id:layoutIntentRow2:2131230894 used because it matches string pool constant layoutIntentRow2
+Marking id:up:2131231075 used because it matches string pool constant up
 Marking attr:queryBackground:2130903255 used because it matches string pool constant query
 Marking attr:queryHint:2130903256 used because it matches string pool constant query
 Marking attr:queryPatterns:2130903257 used because it matches string pool constant query
 Marking id:breathingBackdrop:2131230797 used because it matches string pool constant breathingBackdrop
 Marking id:btnClearSearch:2131230810 used because it matches string pool constant btnClearSearch
-Marking id:layoutCalendarContainer:2131230886 used because it matches string pool constant layoutCalendarContainer
+Marking id:layoutCalendarContainer:2131230887 used because it matches string pool constant layoutCalendarContainer
 Marking id:dark:2131230848 used because it matches string pool constant dark
 Marking id:bottomControlsContainer:2131230795 used because it matches string pool constant bottomControlsContainer
 Marking id:bottom:2131230794 used because it matches string pool constant bottom
 Marking id:bottomControlsContainer:2131230795 used because it matches string pool constant bottom
 Marking id:bottomShortcutsContainer:2131230796 used because it matches string pool constant bottom
-Marking id:tvMindfulTitle:2131231053 used because it matches string pool constant tvMindfulTitle
-Marking id:layoutDuolingoWidget:2131230891 used because it matches string pool constant layoutDuolingoWidget
+Marking id:tvMindfulTitle:2131231054 used because it matches string pool constant tvMindfulTitle
+Marking id:layoutDuolingoWidget:2131230892 used because it matches string pool constant layoutDuolingoWidget
 Marking anim:fragment_fast_out_extra_slow_in:2130771992 used because it matches string pool constant fragment
 Marking animator:fragment_close_enter:2130837504 used because it matches string pool constant fragment
 Marking animator:fragment_close_exit:2130837505 used because it matches string pool constant fragment
@@ -3458,7 +3460,7 @@ Marking id:fragment_container_view_tag:2131230868 used because it matches string
 @id/btnUnhide : reachable=true
 @id/btnUnlockSecret : reachable=true
 @id/buttonPanel : reachable=true
-@id/cardPSeiPro : reachable=true
+@id/cardShokiPro : reachable=true
 @id/centerLockoutContainer : reachable=true
 @id/centerPromptContainer : reachable=true
 @id/center_vertical : reachable=true
@@ -3501,6 +3503,7 @@ Marking id:fragment_container_view_tag:2131230868 used because it matches string
 @id/home : reachable=false
 @id/homeAsUp : reachable=false
 @id/homeContainer : reachable=true
+@id/homeMiddleContainer : reachable=true
 @id/icon : reachable=true
 @id/icon_group : reachable=true
 @id/icon_only : reachable=true
@@ -3949,15 +3952,6 @@ Marking id:fragment_container_view_tag:2131230868 used because it matches string
     @attr/secondaryTextColor
     @attr/primaryTextColor
     @attr/searchBackground
-@layout/dialog_kanso_pro : reachable=true
-    @attr/launcherBackground
-    @drawable/bg_pro_badge
-    @attr/secondaryTextColor
-    @attr/dividerColor
-    @attr/primaryTextColor
-    @drawable/bg_plan_option_highlight
-    @drawable/bg_plan_option
-    @attr/searchBackground
 @layout/dialog_mindful_delay : reachable=true
     @attr/launcherBackground
     @attr/secondaryTextColor
@@ -3977,6 +3971,15 @@ Marking id:fragment_container_view_tag:2131230868 used because it matches string
     @attr/launcherBackground
     @attr/primaryTextColor
     @attr/secondaryTextColor
+    @attr/searchBackground
+@layout/dialog_shoki_pro : reachable=true
+    @attr/launcherBackground
+    @drawable/bg_pro_badge
+    @attr/secondaryTextColor
+    @attr/dividerColor
+    @attr/primaryTextColor
+    @drawable/bg_plan_option_highlight
+    @drawable/bg_plan_option
     @attr/searchBackground
 @layout/ime_base_split_test_activity : reachable=false
 @layout/ime_secondary_split_test_activity : reachable=false
@@ -5446,7 +5449,7 @@ Marking id:fragment_container_view_tag:2131230868 used because it matches string
     @style/Theme_AppCompat
     @attr/windowActionBar
     @attr/windowNoTitle
-@style/Theme_MinimalLauncher : reachable=true
+@style/Theme_Shoki : reachable=true
     @style/Theme_AppCompat_NoActionBar
     @color/bg_dark
     @attr/launcherBackground
@@ -5461,8 +5464,8 @@ Marking id:fragment_container_view_tag:2131230868 used because it matches string
     @color/divider_dark
     @attr/dividerColor
     @color/transparent
-@style/Theme_MinimalLauncher_Charcoal : reachable=true
-    @style/Theme_MinimalLauncher
+@style/Theme_Shoki_Charcoal : reachable=true
+    @style/Theme_Shoki
     @attr/launcherBackground
     @attr/primaryTextColor
     @attr/secondaryTextColor
@@ -5471,8 +5474,8 @@ Marking id:fragment_container_view_tag:2131230868 used because it matches string
     @attr/itemHighlight
     @attr/dividerColor
     @color/transparent
-@style/Theme_MinimalLauncher_Cyber : reachable=true
-    @style/Theme_MinimalLauncher
+@style/Theme_Shoki_Cyber : reachable=true
+    @style/Theme_Shoki
     @attr/launcherBackground
     @attr/primaryTextColor
     @attr/secondaryTextColor
@@ -5481,8 +5484,8 @@ Marking id:fragment_container_view_tag:2131230868 used because it matches string
     @attr/itemHighlight
     @attr/dividerColor
     @color/transparent
-@style/Theme_MinimalLauncher_Dark : reachable=true
-    @style/Theme_MinimalLauncher
+@style/Theme_Shoki_Dark : reachable=true
+    @style/Theme_Shoki
     @color/bg_dark
     @attr/launcherBackground
     @color/text_primary_dark
@@ -5496,8 +5499,8 @@ Marking id:fragment_container_view_tag:2131230868 used because it matches string
     @color/divider_dark
     @attr/dividerColor
     @color/transparent
-@style/Theme_MinimalLauncher_Forest : reachable=true
-    @style/Theme_MinimalLauncher
+@style/Theme_Shoki_Forest : reachable=true
+    @style/Theme_Shoki
     @attr/launcherBackground
     @attr/primaryTextColor
     @attr/secondaryTextColor
@@ -5506,8 +5509,8 @@ Marking id:fragment_container_view_tag:2131230868 used because it matches string
     @attr/itemHighlight
     @attr/dividerColor
     @color/transparent
-@style/Theme_MinimalLauncher_Light : reachable=true
-    @style/Theme_MinimalLauncher
+@style/Theme_Shoki_Light : reachable=true
+    @style/Theme_Shoki
     @color/bg_light
     @attr/launcherBackground
     @color/text_primary_light
@@ -5521,8 +5524,8 @@ Marking id:fragment_container_view_tag:2131230868 used because it matches string
     @color/divider_light
     @attr/dividerColor
     @color/transparent
-@style/Theme_MinimalLauncher_Sepia : reachable=true
-    @style/Theme_MinimalLauncher
+@style/Theme_Shoki_Sepia : reachable=true
+    @style/Theme_Shoki
     @attr/launcherBackground
     @attr/primaryTextColor
     @attr/secondaryTextColor
@@ -6059,7 +6062,7 @@ The root reachable resources are:
  id:btnUnhide:2131230830
  id:btnUnlockSecret:2131230831
  id:buttonPanel:2131230832
- id:cardPSeiPro:2131230833
+ id:cardShokiPro:2131230833
  id:centerLockoutContainer:2131230834
  id:centerPromptContainer:2131230835
  id:center_vertical:2131230836
@@ -6087,175 +6090,176 @@ The root reachable resources are:
  id:group_divider:2131230869
  id:hiddenHeader:2131230871
  id:homeContainer:2131230875
- id:icon:2131230876
- id:icon_group:2131230877
- id:icon_only:2131230878
- id:is_pooling_container_tag:2131230882
- id:italic:2131230883
- id:item_touch_helper_previous_elevation:2131230884
- id:ivDuolingoFlame:2131230885
- id:layoutCalendarContainer:2131230886
- id:layoutCalendarEvents:2131230887
- id:layoutDailyIntent:2131230888
- id:layoutDailyIntentEmpty:2131230889
- id:layoutDailyIntentItems:2131230890
- id:layoutDuolingoWidget:2131230891
- id:layoutIntentRow1:2131230892
- id:layoutIntentRow2:2131230893
- id:layoutIntentRow3:2131230894
- id:layoutPlans:2131230895
- id:layoutProActive:2131230896
- id:light:2131230897
- id:listMode:2131230900
- id:list_item:2131230901
- id:message:2131230903
- id:notification_background:2131230910
- id:notification_main_column:2131230911
- id:notification_main_column_container:2131230912
- id:parentPanel:2131230915
- id:pooling_container_listener_holder_tag:2131230918
- id:progressEmergencyCooldown:2131230919
- id:progress_circular:2131230920
- id:progress_horizontal:2131230921
- id:right_icon:2131230923
- id:right_side:2131230924
- id:rowAppAlignment:2131230926
- id:rowAppLimits:2131230927
- id:rowAutoKeyboard:2131230928
- id:rowAutoLaunch:2131230929
- id:rowAutoSyncAccess:2131230930
- id:rowBiometricLock:2131230931
- id:rowCalendarWidget:2131230932
- id:rowDailyIntent:2131230934
- id:rowDefaultLauncher:2131230935
- id:rowDuolingoAutoSync:2131230936
- id:rowDuolingoStreak:2131230937
- id:rowDuolingoWidget:2131230938
- id:rowHiddenApps:2131230939
- id:rowHideStatusBar:2131230940
- id:rowHomeSlotsCount:2131230941
- id:rowMindfulApps:2131230942
- id:rowMindfulDelay:2131230943
- id:rowMindfulDuration:2131230944
- id:rowPracticedToday:2131230945
- id:rowScreenTimeGlance:2131230946
- id:rowShortcutBottomLeft:2131230947
- id:rowShortcutBottomRight:2131230948
- id:rowShortcutSwipeLeft:2131230949
- id:rowShortcutSwipeRight:2131230950
- id:rowStabilityHelp:2131230951
- id:rowTextSize:2131230952
- id:rowTheme:2131230953
- id:rvAppDrawer:2131230954
- id:rvHiddenApps:2131230955
- id:rvPickerApps:2131230956
- id:scrollIndicatorDown:2131230958
- id:scrollIndicatorUp:2131230959
- id:scrollView:2131230960
- id:searchHeader:2131230961
- id:search_button:2131230964
- id:search_close_btn:2131230965
- id:search_edit_frame:2131230966
- id:search_go_btn:2131230967
- id:search_mag_icon:2131230968
- id:search_plate:2131230969
- id:search_src_text:2131230970
- id:search_voice_btn:2131230971
- id:settingsContent:2131230973
- id:settingsHeader:2131230974
- id:settingsRoot:2131230975
- id:shortcut:2131230976
- id:slotsContainer:2131230980
- id:spacer:2131230981
- id:special_effects_controller_view_tag:2131230982
- id:split_action_bar:2131230983
- id:submenuarrow:2131230988
- id:submit_area:2131230989
- id:switchAutoKeyboard:2131230990
- id:switchAutoLaunch:2131230991
- id:switchBiometricLock:2131230992
- id:switchCalendarWidget:2131230993
- id:switchDailyIntent:2131230994
- id:switchDuolingoWidget:2131230995
- id:switchHideStatusBar:2131230996
- id:switchMindfulDelay:2131230997
- id:switchPracticedToday:2131230998
- id:switchScreenTimeGlance:2131230999
- id:tag_accessibility_actions:2131231001
- id:tag_accessibility_clickable_spans:2131231002
- id:tag_accessibility_heading:2131231003
- id:tag_accessibility_pane_title:2131231004
- id:tag_on_apply_window_listener:2131231005
- id:tag_on_receive_content_listener:2131231006
- id:tag_on_receive_content_mime_types:2131231007
- id:tag_screen_reader_focusable:2131231008
- id:tag_state_description:2131231009
- id:tag_unhandled_key_event_manager:2131231011
- id:tag_unhandled_key_listeners:2131231012
- id:tag_window_insets_animation_callback:2131231013
- id:text:2131231014
- id:text2:2131231015
- id:textSpacerNoButtons:2131231016
- id:textSpacerNoTitle:2131231017
- id:time:2131231018
- id:title:2131231019
- id:titleDividerNoCustom:2131231020
- id:title_template:2131231021
- id:top:2131231022
- id:topPanel:2131231023
- id:tvActionAppTitle:2131231024
- id:tvAppAlignmentSummary:2131231025
- id:tvAppLimitsSummary:2131231026
- id:tvBreathPhase:2131231028
- id:tvDailyIntentDialogSubtitle:2131231029
- id:tvDailyIntentDialogTitle:2131231030
- id:tvDailyIntentEmptyIcon:2131231031
- id:tvDailyIntentEmptyText:2131231032
- id:tvDialogProBadge:2131231033
- id:tvDuolingoStreak:2131231034
- id:tvDuolingoStreakSummary:2131231035
- id:tvEmptyApps:2131231036
- id:tvEmptyHidden:2131231037
- id:tvEventBullet:2131231038
- id:tvEventTime:2131231039
- id:tvEventTitle:2131231040
- id:tvExitHint:2131231041
- id:tvFocusIcon:2131231042
- id:tvFocusText:2131231043
- id:tvHiddenAppName:2131231044
- id:tvHiddenAppsSummary:2131231045
- id:tvHomeSlotsSummary:2131231046
- id:tvLockoutMessage:2131231047
- id:tvLockoutTitle:2131231048
- id:tvMindfulAppsSummary:2131231049
- id:tvMindfulCountdown:2131231050
- id:tvMindfulDurationSummary:2131231051
- id:tvMindfulMessage:2131231052
- id:tvMindfulTitle:2131231053
- id:tvNoEvents:2131231054
- id:tvPickerTitle:2131231055
- id:tvPracticedStatus:2131231056
- id:tvPriceLifetime:2131231057
- id:tvPriceMonthly:2131231058
- id:tvPriceYearly:2131231059
- id:tvProBadge:2131231060
- id:tvProSubtitle:2131231061
- id:tvRenameDialogTitle:2131231062
- id:tvScreenTimeGlance:2131231063
- id:tvSettingsTitle:2131231064
- id:tvShortcutBottomLeft:2131231065
- id:tvShortcutBottomRight:2131231066
- id:tvShortcutSwipeLeft:2131231067
- id:tvShortcutSwipeRight:2131231068
- id:tvSlotName:2131231069
- id:tvTextSizeSummary:2131231070
- id:tvThemeSummary:2131231071
- id:up:2131231074
- id:view_tree_lifecycle_owner:2131231076
- id:view_tree_on_back_pressed_dispatcher_owner:2131231077
- id:view_tree_saved_state_registry_owner:2131231078
- id:view_tree_view_model_store_owner:2131231079
- id:visible_removing_fragment_view_tag:2131231080
+ id:homeMiddleContainer:2131230876
+ id:icon:2131230877
+ id:icon_group:2131230878
+ id:icon_only:2131230879
+ id:is_pooling_container_tag:2131230883
+ id:italic:2131230884
+ id:item_touch_helper_previous_elevation:2131230885
+ id:ivDuolingoFlame:2131230886
+ id:layoutCalendarContainer:2131230887
+ id:layoutCalendarEvents:2131230888
+ id:layoutDailyIntent:2131230889
+ id:layoutDailyIntentEmpty:2131230890
+ id:layoutDailyIntentItems:2131230891
+ id:layoutDuolingoWidget:2131230892
+ id:layoutIntentRow1:2131230893
+ id:layoutIntentRow2:2131230894
+ id:layoutIntentRow3:2131230895
+ id:layoutPlans:2131230896
+ id:layoutProActive:2131230897
+ id:light:2131230898
+ id:listMode:2131230901
+ id:list_item:2131230902
+ id:message:2131230904
+ id:notification_background:2131230911
+ id:notification_main_column:2131230912
+ id:notification_main_column_container:2131230913
+ id:parentPanel:2131230916
+ id:pooling_container_listener_holder_tag:2131230919
+ id:progressEmergencyCooldown:2131230920
+ id:progress_circular:2131230921
+ id:progress_horizontal:2131230922
+ id:right_icon:2131230924
+ id:right_side:2131230925
+ id:rowAppAlignment:2131230927
+ id:rowAppLimits:2131230928
+ id:rowAutoKeyboard:2131230929
+ id:rowAutoLaunch:2131230930
+ id:rowAutoSyncAccess:2131230931
+ id:rowBiometricLock:2131230932
+ id:rowCalendarWidget:2131230933
+ id:rowDailyIntent:2131230935
+ id:rowDefaultLauncher:2131230936
+ id:rowDuolingoAutoSync:2131230937
+ id:rowDuolingoStreak:2131230938
+ id:rowDuolingoWidget:2131230939
+ id:rowHiddenApps:2131230940
+ id:rowHideStatusBar:2131230941
+ id:rowHomeSlotsCount:2131230942
+ id:rowMindfulApps:2131230943
+ id:rowMindfulDelay:2131230944
+ id:rowMindfulDuration:2131230945
+ id:rowPracticedToday:2131230946
+ id:rowScreenTimeGlance:2131230947
+ id:rowShortcutBottomLeft:2131230948
+ id:rowShortcutBottomRight:2131230949
+ id:rowShortcutSwipeLeft:2131230950
+ id:rowShortcutSwipeRight:2131230951
+ id:rowStabilityHelp:2131230952
+ id:rowTextSize:2131230953
+ id:rowTheme:2131230954
+ id:rvAppDrawer:2131230955
+ id:rvHiddenApps:2131230956
+ id:rvPickerApps:2131230957
+ id:scrollIndicatorDown:2131230959
+ id:scrollIndicatorUp:2131230960
+ id:scrollView:2131230961
+ id:searchHeader:2131230962
+ id:search_button:2131230965
+ id:search_close_btn:2131230966
+ id:search_edit_frame:2131230967
+ id:search_go_btn:2131230968
+ id:search_mag_icon:2131230969
+ id:search_plate:2131230970
+ id:search_src_text:2131230971
+ id:search_voice_btn:2131230972
+ id:settingsContent:2131230974
+ id:settingsHeader:2131230975
+ id:settingsRoot:2131230976
+ id:shortcut:2131230977
+ id:slotsContainer:2131230981
+ id:spacer:2131230982
+ id:special_effects_controller_view_tag:2131230983
+ id:split_action_bar:2131230984
+ id:submenuarrow:2131230989
+ id:submit_area:2131230990
+ id:switchAutoKeyboard:2131230991
+ id:switchAutoLaunch:2131230992
+ id:switchBiometricLock:2131230993
+ id:switchCalendarWidget:2131230994
+ id:switchDailyIntent:2131230995
+ id:switchDuolingoWidget:2131230996
+ id:switchHideStatusBar:2131230997
+ id:switchMindfulDelay:2131230998
+ id:switchPracticedToday:2131230999
+ id:switchScreenTimeGlance:2131231000
+ id:tag_accessibility_actions:2131231002
+ id:tag_accessibility_clickable_spans:2131231003
+ id:tag_accessibility_heading:2131231004
+ id:tag_accessibility_pane_title:2131231005
+ id:tag_on_apply_window_listener:2131231006
+ id:tag_on_receive_content_listener:2131231007
+ id:tag_on_receive_content_mime_types:2131231008
+ id:tag_screen_reader_focusable:2131231009
+ id:tag_state_description:2131231010
+ id:tag_unhandled_key_event_manager:2131231012
+ id:tag_unhandled_key_listeners:2131231013
+ id:tag_window_insets_animation_callback:2131231014
+ id:text:2131231015
+ id:text2:2131231016
+ id:textSpacerNoButtons:2131231017
+ id:textSpacerNoTitle:2131231018
+ id:time:2131231019
+ id:title:2131231020
+ id:titleDividerNoCustom:2131231021
+ id:title_template:2131231022
+ id:top:2131231023
+ id:topPanel:2131231024
+ id:tvActionAppTitle:2131231025
+ id:tvAppAlignmentSummary:2131231026
+ id:tvAppLimitsSummary:2131231027
+ id:tvBreathPhase:2131231029
+ id:tvDailyIntentDialogSubtitle:2131231030
+ id:tvDailyIntentDialogTitle:2131231031
+ id:tvDailyIntentEmptyIcon:2131231032
+ id:tvDailyIntentEmptyText:2131231033
+ id:tvDialogProBadge:2131231034
+ id:tvDuolingoStreak:2131231035
+ id:tvDuolingoStreakSummary:2131231036
+ id:tvEmptyApps:2131231037
+ id:tvEmptyHidden:2131231038
+ id:tvEventBullet:2131231039
+ id:tvEventTime:2131231040
+ id:tvEventTitle:2131231041
+ id:tvExitHint:2131231042
+ id:tvFocusIcon:2131231043
+ id:tvFocusText:2131231044
+ id:tvHiddenAppName:2131231045
+ id:tvHiddenAppsSummary:2131231046
+ id:tvHomeSlotsSummary:2131231047
+ id:tvLockoutMessage:2131231048
+ id:tvLockoutTitle:2131231049
+ id:tvMindfulAppsSummary:2131231050
+ id:tvMindfulCountdown:2131231051
+ id:tvMindfulDurationSummary:2131231052
+ id:tvMindfulMessage:2131231053
+ id:tvMindfulTitle:2131231054
+ id:tvNoEvents:2131231055
+ id:tvPickerTitle:2131231056
+ id:tvPracticedStatus:2131231057
+ id:tvPriceLifetime:2131231058
+ id:tvPriceMonthly:2131231059
+ id:tvPriceYearly:2131231060
+ id:tvProBadge:2131231061
+ id:tvProSubtitle:2131231062
+ id:tvRenameDialogTitle:2131231063
+ id:tvScreenTimeGlance:2131231064
+ id:tvSettingsTitle:2131231065
+ id:tvShortcutBottomLeft:2131231066
+ id:tvShortcutBottomRight:2131231067
+ id:tvShortcutSwipeLeft:2131231068
+ id:tvShortcutSwipeRight:2131231069
+ id:tvSlotName:2131231070
+ id:tvTextSizeSummary:2131231071
+ id:tvThemeSummary:2131231072
+ id:up:2131231075
+ id:view_tree_lifecycle_owner:2131231077
+ id:view_tree_on_back_pressed_dispatcher_owner:2131231078
+ id:view_tree_saved_state_registry_owner:2131231079
+ id:view_tree_view_model_store_owner:2131231080
+ id:visible_removing_fragment_view_tag:2131231081
  integer:google_play_services_version:2131296260
  layout:abc_action_bar_title_item:2131427328
  layout:abc_action_menu_item_layout:2131427330
@@ -6284,10 +6288,10 @@ The root reachable resources are:
  layout:dialog_daily_intent:2131427362
  layout:dialog_duolingo_edit:2131427363
  layout:dialog_gentle_lockout:2131427364
- layout:dialog_kanso_pro:2131427365
- layout:dialog_mindful_delay:2131427366
- layout:dialog_rename:2131427367
- layout:dialog_secret_vip:2131427368
+ layout:dialog_mindful_delay:2131427365
+ layout:dialog_rename:2131427366
+ layout:dialog_secret_vip:2131427367
+ layout:dialog_shoki_pro:2131427368
  layout:item_app:2131427371
  layout:item_calendar_event:2131427372
  layout:item_daily_focus:2131427373
@@ -6386,13 +6390,13 @@ The root reachable resources are:
  style:Theme_AppCompat_CompactMenu:2131689717
  style:Theme_AppCompat_Empty:2131689729
  style:Theme_AppCompat_Light:2131689730
- style:Theme_MinimalLauncher:2131689738
- style:Theme_MinimalLauncher_Charcoal:2131689739
- style:Theme_MinimalLauncher_Cyber:2131689740
- style:Theme_MinimalLauncher_Dark:2131689741
- style:Theme_MinimalLauncher_Forest:2131689742
- style:Theme_MinimalLauncher_Light:2131689743
- style:Theme_MinimalLauncher_Sepia:2131689744
+ style:Theme_Shoki:2131689738
+ style:Theme_Shoki_Charcoal:2131689739
+ style:Theme_Shoki_Cyber:2131689740
+ style:Theme_Shoki_Dark:2131689741
+ style:Theme_Shoki_Forest:2131689742
+ style:Theme_Shoki_Light:2131689743
+ style:Theme_Shoki_Sepia:2131689744
 Unused resources are: 
  anim:abc_fade_in:2130771968
  anim:abc_fade_out:2130771969
@@ -6558,45 +6562,45 @@ Unused resources are:
  id:hide_ime_id:2131230872
  id:home:2131230873
  id:homeAsUp:2131230874
- id:ifRoom:2131230879
- id:image:2131230880
- id:info:2131230881
- id:line1:2131230898
- id:line3:2131230899
- id:lockoutRoot:2131230902
- id:middle:2131230904
- id:mindfulRoot:2131230905
- id:multiply:2131230906
- id:never:2131230907
- id:none:2131230908
- id:normal:2131230909
- id:off:2131230913
- id:on:2131230914
- id:pathFlameInner:2131230916
- id:pathFlameOuter:2131230917
- id:radio:2131230922
- id:rootLayout:2131230925
- id:rowDailyFocus:2131230933
- id:screen:2131230957
- id:search_badge:2131230962
- id:search_bar:2131230963
- id:select_dialog_listview:2131230972
- id:showCustom:2131230977
- id:showHome:2131230978
- id:showTitle:2131230979
- id:src_atop:2131230984
- id:src_in:2131230985
- id:src_over:2131230986
- id:standard:2131230987
- id:tabMode:2131231000
- id:tag_transition_group:2131231010
- id:tvAppName:2131231027
- id:unchecked:2131231072
- id:uniform:2131231073
- id:useLogo:2131231075
- id:wide:2131231081
- id:withText:2131231082
- id:wrap_content:2131231083
+ id:ifRoom:2131230880
+ id:image:2131230881
+ id:info:2131230882
+ id:line1:2131230899
+ id:line3:2131230900
+ id:lockoutRoot:2131230903
+ id:middle:2131230905
+ id:mindfulRoot:2131230906
+ id:multiply:2131230907
+ id:never:2131230908
+ id:none:2131230909
+ id:normal:2131230910
+ id:off:2131230914
+ id:on:2131230915
+ id:pathFlameInner:2131230917
+ id:pathFlameOuter:2131230918
+ id:radio:2131230923
+ id:rootLayout:2131230926
+ id:rowDailyFocus:2131230934
+ id:screen:2131230958
+ id:search_badge:2131230963
+ id:search_bar:2131230964
+ id:select_dialog_listview:2131230973
+ id:showCustom:2131230978
+ id:showHome:2131230979
+ id:showTitle:2131230980
+ id:src_atop:2131230985
+ id:src_in:2131230986
+ id:src_over:2131230987
+ id:standard:2131230988
+ id:tabMode:2131231001
+ id:tag_transition_group:2131231011
+ id:tvAppName:2131231028
+ id:unchecked:2131231073
+ id:uniform:2131231074
+ id:useLogo:2131231076
+ id:wide:2131231082
+ id:withText:2131231083
+ id:wrap_content:2131231084
  integer:cancel_button_image_alpha:2131296258
  integer:config_tooltipAnimTime:2131296259
  integer:status_bar_notification_info_maxnum:2131296261

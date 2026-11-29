@@ -80,7 +80,7 @@ id btnSnoozeEmergency
 id btnStepAway
 id btnUnhide
 id btnUnlockSecret
-id cardPSeiPro
+id cardShokiPro
 id centerLockoutContainer
 id centerPromptContainer
 id clockArea
@@ -98,6 +98,7 @@ id etStreakCount
 id hiddenAppsRoot
 id hiddenHeader
 id homeContainer
+id homeMiddleContainer
 id ivDuolingoFlame
 id layoutCalendarContainer
 id layoutCalendarEvents
@@ -218,10 +219,10 @@ layout dialog_app_picker
 layout dialog_daily_intent
 layout dialog_duolingo_edit
 layout dialog_gentle_lockout
-layout dialog_kanso_pro
 layout dialog_mindful_delay
 layout dialog_rename
 layout dialog_secret_vip
+layout dialog_shoki_pro
 layout item_app
 layout item_calendar_event
 layout item_daily_focus
@@ -320,10 +321,10 @@ string slot_empty
 string title_hidden_apps
 string title_settings
 string unhide
-style Theme.MinimalLauncher
-style Theme.MinimalLauncher.Charcoal
-style Theme.MinimalLauncher.Cyber
-style Theme.MinimalLauncher.Dark
-style Theme.MinimalLauncher.Forest
-style Theme.MinimalLauncher.Light
-style Theme.MinimalLauncher.Sepia
+style Theme.Shoki
+style Theme.Shoki.Charcoal
+style Theme.Shoki.Cyber
+style Theme.Shoki.Dark
+style Theme.Shoki.Forest
+style Theme.Shoki.Light
+style Theme.Shoki.Sepia

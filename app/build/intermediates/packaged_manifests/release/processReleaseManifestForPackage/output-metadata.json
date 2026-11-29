@@ -4,7 +4,7 @@
     "type": "PACKAGED_MANIFESTS",
     "kind": "Directory"
   },
-  "applicationId": "com.psei.launcher",
+  "applicationId": "com.shoki.launcher",
   "variantName": "release",
   "elements": [
     {

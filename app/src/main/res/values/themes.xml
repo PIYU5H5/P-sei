@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Base application theme -->
-    <style name="Theme.MinimalLauncher" parent="Theme.AppCompat.NoActionBar">
+    <style name="Theme.Shoki" parent="Theme.AppCompat.NoActionBar">
         <item name="android:windowBackground">@color/bg_dark</item>
         <item name="android:colorBackground">@color/bg_dark</item>
         <item name="android:statusBarColor">@color/transparent</item>
@@ -23,7 +23,7 @@
     </style>
 
     <!-- Pure AMOLED Black Theme -->
-    <style name="Theme.MinimalLauncher.Dark" parent="Theme.MinimalLauncher">
+    <style name="Theme.Shoki.Dark" parent="Theme.Shoki">
         <item name="android:windowBackground">@color/bg_dark</item>
         <item name="android:colorBackground">@color/bg_dark</item>
         <item name="android:statusBarColor">@color/transparent</item>
@@ -40,7 +40,7 @@
     </style>
 
     <!-- Clean Light Theme -->
-    <style name="Theme.MinimalLauncher.Light" parent="Theme.MinimalLauncher">
+    <style name="Theme.Shoki.Light" parent="Theme.Shoki">
         <item name="android:windowBackground">@color/bg_light</item>
         <item name="android:colorBackground">@color/bg_light</item>
         <item name="android:statusBarColor">@color/transparent</item>
@@ -57,7 +57,7 @@
     </style>
 
     <!-- PRO: Warm Paper / Sepia Theme -->
-    <style name="Theme.MinimalLauncher.Sepia" parent="Theme.MinimalLauncher">
+    <style name="Theme.Shoki.Sepia" parent="Theme.Shoki">
         <item name="android:windowBackground">#F4EFEA</item>
         <item name="android:colorBackground">#F4EFEA</item>
         <item name="android:statusBarColor">@color/transparent</item>
@@ -74,7 +74,7 @@
     </style>
 
     <!-- PRO: Forest Night Theme -->
-    <style name="Theme.MinimalLauncher.Forest" parent="Theme.MinimalLauncher">
+    <style name="Theme.Shoki.Forest" parent="Theme.Shoki">
         <item name="android:windowBackground">#0B140E</item>
         <item name="android:colorBackground">#0B140E</item>
         <item name="android:statusBarColor">@color/transparent</item>
@@ -91,7 +91,7 @@
     </style>
 
     <!-- PRO: Charcoal Slate Theme -->
-    <style name="Theme.MinimalLauncher.Charcoal" parent="Theme.MinimalLauncher">
+    <style name="Theme.Shoki.Charcoal" parent="Theme.Shoki">
         <item name="android:windowBackground">#18191C</item>
         <item name="android:colorBackground">#18191C</item>
         <item name="android:statusBarColor">@color/transparent</item>
@@ -108,7 +108,7 @@
     </style>
 
     <!-- PRO: Cyberpunk Midnight Theme -->
-    <style name="Theme.MinimalLauncher.Cyber" parent="Theme.MinimalLauncher">
+    <style name="Theme.Shoki.Cyber" parent="Theme.Shoki">
         <item name="android:windowBackground">#050508</item>
         <item name="android:colorBackground">#050508</item>
         <item name="android:statusBarColor">@color/transparent</item>

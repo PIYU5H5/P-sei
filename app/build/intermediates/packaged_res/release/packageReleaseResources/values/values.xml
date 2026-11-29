@@ -25,7 +25,7 @@
     <string name="action_uninstall">Uninstall</string>
     <string name="all_day">All day</string>
     <string name="app_hidden_toast">App hidden. Manage in Settings.</string>
-    <string name="app_name">P-Sei</string>
+    <string name="app_name">Shoki</string>
     <string name="calendar_permission_denied">Calendar permission is required to display your events</string>
     <string name="cancel">Cancel</string>
     <string name="clear_slot">Clear Slot</string>
@@ -69,7 +69,7 @@
     <string name="pref_category_system">Device &amp; Battery Stability</string>
     <string name="pref_category_widgets">Widgets</string>
     <string name="pref_default_launcher">Set as Default Launcher</string>
-    <string name="pref_default_launcher_summary">Open system settings to select P-Sei</string>
+    <string name="pref_default_launcher_summary">Open system settings to select Shoki</string>
     <string name="pref_duolingo_auto_sync">Auto-sync with Notifications</string>
     <string name="pref_duolingo_auto_sync_summary">Automatically update streak count from Duolingo notifications</string>
     <string name="pref_home_slots_count">Home screen apps count</string>
@@ -88,7 +88,7 @@
     <string name="pref_show_duolingo_summary">Displays your streak count and status flame next to the date</string>
     <string name="pref_show_screen_time_glance">Daily Screen-Time Glance</string>
     <string name="pref_show_screen_time_glance_summary">Displays total active screen time below the clock</string>
-    <string name="pref_stability_help">Keep P-Sei Running Smoothly</string>
+    <string name="pref_stability_help">Keep Shoki Running Smoothly</string>
     <string name="pref_stability_help_summary">Battery &amp; default launcher tips for Samsung, Xiaomi, Oppo, OnePlus, Vivo &amp; more</string>
     <string name="pref_text_size">Text Size</string>
     <string name="pref_text_size_large">Large</string>
@@ -110,7 +110,7 @@
     <string name="title_hidden_apps">Hidden Apps</string>
     <string name="title_settings">Settings</string>
     <string name="unhide">Unhide</string>
-    <style name="Theme.MinimalLauncher" parent="Theme.AppCompat.NoActionBar">
+    <style name="Theme.Shoki" parent="Theme.AppCompat.NoActionBar">
         <item name="android:windowBackground">@color/bg_dark</item>
         <item name="android:colorBackground">@color/bg_dark</item>
         <item name="android:statusBarColor">@color/transparent</item>
@@ -130,7 +130,7 @@
         <item name="itemHighlight">@color/highlight_dark</item>
         <item name="dividerColor">@color/divider_dark</item>
     </style>
-    <style name="Theme.MinimalLauncher.Charcoal" parent="Theme.MinimalLauncher">
+    <style name="Theme.Shoki.Charcoal" parent="Theme.Shoki">
         <item name="android:windowBackground">#18191C</item>
         <item name="android:colorBackground">#18191C</item>
         <item name="android:statusBarColor">@color/transparent</item>
@@ -145,7 +145,7 @@
         <item name="itemHighlight">#26282D</item>
         <item name="dividerColor">#282A2E</item>
     </style>
-    <style name="Theme.MinimalLauncher.Cyber" parent="Theme.MinimalLauncher">
+    <style name="Theme.Shoki.Cyber" parent="Theme.Shoki">
         <item name="android:windowBackground">#050508</item>
         <item name="android:colorBackground">#050508</item>
         <item name="android:statusBarColor">@color/transparent</item>
@@ -160,7 +160,7 @@
         <item name="itemHighlight">#0D1B2A</item>
         <item name="dividerColor">#003344</item>
     </style>
-    <style name="Theme.MinimalLauncher.Dark" parent="Theme.MinimalLauncher">
+    <style name="Theme.Shoki.Dark" parent="Theme.Shoki">
         <item name="android:windowBackground">@color/bg_dark</item>
         <item name="android:colorBackground">@color/bg_dark</item>
         <item name="android:statusBarColor">@color/transparent</item>
@@ -175,7 +175,7 @@
         <item name="itemHighlight">@color/highlight_dark</item>
         <item name="dividerColor">@color/divider_dark</item>
     </style>
-    <style name="Theme.MinimalLauncher.Forest" parent="Theme.MinimalLauncher">
+    <style name="Theme.Shoki.Forest" parent="Theme.Shoki">
         <item name="android:windowBackground">#0B140E</item>
         <item name="android:colorBackground">#0B140E</item>
         <item name="android:statusBarColor">@color/transparent</item>
@@ -190,7 +190,7 @@
         <item name="itemHighlight">#15241A</item>
         <item name="dividerColor">#1A2C20</item>
     </style>
-    <style name="Theme.MinimalLauncher.Light" parent="Theme.MinimalLauncher">
+    <style name="Theme.Shoki.Light" parent="Theme.Shoki">
         <item name="android:windowBackground">@color/bg_light</item>
         <item name="android:colorBackground">@color/bg_light</item>
         <item name="android:statusBarColor">@color/transparent</item>
@@ -205,7 +205,7 @@
         <item name="itemHighlight">@color/highlight_light</item>
         <item name="dividerColor">@color/divider_light</item>
     </style>
-    <style name="Theme.MinimalLauncher.Sepia" parent="Theme.MinimalLauncher">
+    <style name="Theme.Shoki.Sepia" parent="Theme.Shoki">
         <item name="android:windowBackground">#F4EFEA</item>
         <item name="android:colorBackground">#F4EFEA</item>
         <item name="android:statusBarColor">@color/transparent</item>

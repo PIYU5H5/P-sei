@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.psei.launcher.app-mergeReleaseResources-23:/values-kn/values-kn.xml",
+            "outputFile": "com.shoki.launcher.app-mergeReleaseResources-23:/values-kn/values-kn.xml",
             "map": [
                 {
                     "source": "C:\\Users\\PIYUSH\\.gradle\\caches\\8.9\\transforms\\8236351a01a5e94257d084ecc4285139\\transformed\\play-services-basement-18.4.0\\res\\values-kn\\values.xml",

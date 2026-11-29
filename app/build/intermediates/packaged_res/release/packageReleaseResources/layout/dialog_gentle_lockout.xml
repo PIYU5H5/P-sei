@@ -9,7 +9,7 @@
     android:focusableInTouchMode="true">
 
     <!-- Smooth concentric breathing animation in background -->
-    <com.psei.launcher.ui.BreathingBackdropView
+    <com.shoki.launcher.ui.BreathingBackdropView
         android:id="@+id/breathingBackdrop"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />

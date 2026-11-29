@@ -9,17 +9,17 @@
     <!-- ================================================================= -->
     <!-- HOME SCREEN VIEW                                                  -->
     <!-- ================================================================= -->
-    <RelativeLayout
+    <LinearLayout
         android:id="@+id/homeContainer"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
-        <!-- Top Clock, Date, Duolingo Streak, and Calendar Events Header -->
+        <!-- Top Clock, Date, Duolingo Streak, Calendar Events, and Daily Focus -->
         <LinearLayout
             android:id="@+id/clockArea"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_alignParentTop="true"
             android:orientation="vertical"
             android:paddingStart="24dp"
             android:paddingTop="32dp"
@@ -196,22 +196,29 @@
 
         </LinearLayout>
 
-        <!-- Vertically Centered Home Slots (0 to 8 user-configurable apps) -->
-        <LinearLayout
-            android:id="@+id/slotsContainer"
+        <!-- Middle band constrained strictly between top header/tasks and bottom shortcuts -->
+        <FrameLayout
+            android:id="@+id/homeMiddleContainer"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_centerInParent="true"
-            android:orientation="vertical"
-            android:paddingStart="8dp"
-            android:paddingEnd="8dp" />
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <!-- Vertically Centered Home Slots (0 to 10 user-configurable apps) -->
+            <LinearLayout
+                android:id="@+id/slotsContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:orientation="vertical"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp" />
+        </FrameLayout>
 
         <!-- Bottom Row: Bottom-Left Shortcut, Quick Settings Dot, Bottom-Right Shortcut -->
         <LinearLayout
             android:id="@+id/bottomShortcutsContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_alignParentBottom="true"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingStart="24dp"
@@ -264,7 +271,7 @@
                 android:textSize="18sp" />
         </LinearLayout>
 
-    </RelativeLayout>
+    </LinearLayout>
 
     <!-- ================================================================= -->
     <!-- APP DRAWER OVERLAY                                                -->

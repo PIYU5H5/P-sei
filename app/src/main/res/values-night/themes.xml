@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Default theme in night mode is Pure AMOLED Black -->
-    <style name="Theme.MinimalLauncher" parent="Theme.AppCompat.NoActionBar">
+    <style name="Theme.Shoki" parent="Theme.AppCompat.NoActionBar">
         <item name="android:windowBackground">@color/bg_dark</item>
         <item name="android:colorBackground">@color/bg_dark</item>
         <item name="android:statusBarColor">@color/transparent</item>

@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.psei.launcher.app-mergeReleaseResources-23:/values-night-v8/values-night-v8.xml",
+            "outputFile": "com.shoki.launcher.app-mergeReleaseResources-23:/values-night-v8/values-night-v8.xml",
             "map": [
                 {
                     "source": "E:\\Coding\\Launcher\\app\\src\\main\\res\\values-night\\themes.xml",
@@ -11,7 +11,7 @@
                         "startOffsets": "117",
                         "endLines": "17",
                         "endColumns": "12",
-                        "endOffsets": "1014"
+                        "endOffsets": "1004"
                     },
                     "to": {
                         "startLines": "9",
@@ -19,7 +19,7 @@
                         "startOffsets": "687",
                         "endLines": "23",
                         "endColumns": "12",
-                        "endOffsets": "1584"
+                        "endOffsets": "1574"
                     }
                 },
                 {
@@ -34,9 +34,9 @@
                     "to": {
                         "startLines": "2,3,4,5,6,7,8,24",
                         "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "55,125,209,293,389,491,593,1589",
+                        "startOffsets": "55,125,209,293,389,491,593,1579",
                         "endColumns": "69,83,83,95,101,101,93,88",
-                        "endOffsets": "120,204,288,384,486,588,682,1673"
+                        "endOffsets": "120,204,288,384,486,588,682,1663"
                     }
                 }
             ]

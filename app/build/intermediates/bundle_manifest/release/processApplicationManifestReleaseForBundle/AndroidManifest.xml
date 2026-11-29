@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.psei.launcher"
+    package="com.shoki.launcher"
     android:versionCode="1"
     android:versionName="1.0.0" >
 
@@ -66,16 +66,16 @@
     <uses-permission android:name="com.android.vending.BILLING" />
 
     <permission
-        android:name="com.psei.launcher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        android:name="com.shoki.launcher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
         android:protectionLevel="signature" />
 
-    <uses-permission android:name="com.psei.launcher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" /> <!-- Although the *SdkVersion is captured in gradle build files, this is required for non gradle builds -->
+    <uses-permission android:name="com.shoki.launcher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" /> <!-- Although the *SdkVersion is captured in gradle build files, this is required for non gradle builds -->
     <!-- <uses-sdk android:minSdkVersion="14"/> -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
-        android:name="com.psei.launcher.MinimalLauncherApp"
+        android:name="com.shoki.launcher.ShokiApp"
         android:allowBackup="true"
         android:appComponentFactory="androidx.core.app.CoreComponentFactory"
         android:extractNativeLibs="false"
@@ -84,11 +84,11 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.MinimalLauncher" >
+        android:theme="@style/Theme.Shoki" >
 
         <!-- Main Home Launcher Activity (Registered with HOME + DEFAULT) -->
         <activity
-            android:name="com.psei.launcher.MainActivity"
+            android:name="com.shoki.launcher.MainActivity"
             android:clearTaskOnLaunch="true"
             android:configChanges="keyboard|keyboardHidden|mcc|mnc|navigation|orientation|screenSize|screenLayout|smallestScreenSize|uiMode"
             android:exported="true"
@@ -108,10 +108,10 @@
         <!--
             Normal App Entry Activity (Registered ONLY with LAUNCHER).
             This guarantees that stock OEM launchers will display
-            P-Sei with its icon in the device's app drawer and home screen.
+            Shoki with its icon in the device's app drawer and home screen.
         -->
         <activity
-            android:name="com.psei.launcher.LauncherActivity"
+            android:name="com.shoki.launcher.LauncherActivity"
             android:excludeFromRecents="true"
             android:exported="true"
             android:icon="@mipmap/ic_launcher"
@@ -129,7 +129,7 @@
 
         <!-- Settings Screen (Text-only, lightweight) -->
         <activity
-            android:name="com.psei.launcher.SettingsActivity"
+            android:name="com.shoki.launcher.SettingsActivity"
             android:excludeFromRecents="true"
             android:exported="false"
             android:label="@string/title_settings"
@@ -137,7 +137,7 @@
 
         <!-- Hidden Apps Management Screen -->
         <activity
-            android:name="com.psei.launcher.HiddenAppsActivity"
+            android:name="com.shoki.launcher.HiddenAppsActivity"
             android:excludeFromRecents="true"
             android:exported="false"
             android:label="@string/title_hidden_apps"
@@ -148,9 +148,9 @@
             Reads Duolingo streak notifications to update streak number and completion status automatically.
         -->
         <service
-            android:name="com.psei.launcher.service.DuolingoNotificationListener"
+            android:name="com.shoki.launcher.service.DuolingoNotificationListener"
             android:exported="true"
-            android:label="P-Sei Duolingo Sync"
+            android:label="Shoki Duolingo Sync"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" >
             <intent-filter>
                 <action android:name="android.service.notification.NotificationListenerService" />
@@ -163,7 +163,7 @@
             Recents menu, and redirection links.
         -->
         <service
-            android:name="com.psei.launcher.service.AppLimitMonitorService"
+            android:name="com.shoki.launcher.service.AppLimitMonitorService"
             android:exported="false"
             android:foregroundServiceType="specialUse" >
             <property
@@ -173,7 +173,7 @@
 
         <!-- Resumes active app limit monitoring after device reboot or app update -->
         <receiver
-            android:name="com.psei.launcher.service.BootReceiver"
+            android:name="com.shoki.launcher.service.BootReceiver"
             android:exported="true" >
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
@@ -206,7 +206,7 @@
 
         <provider
             android:name="androidx.startup.InitializationProvider"
-            android:authorities="com.psei.launcher.androidx-startup"
+            android:authorities="com.shoki.launcher.androidx-startup"
             android:exported="false" >
             <meta-data
                 android:name="androidx.emoji2.text.EmojiCompatInitializer"

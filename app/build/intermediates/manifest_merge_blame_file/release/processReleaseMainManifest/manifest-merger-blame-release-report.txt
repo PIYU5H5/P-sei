@@ -1,6 +1,6 @@
 1<?xml version="1.0" encoding="utf-8"?>
 2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-3    package="com.psei.launcher"
+3    package="com.shoki.launcher"
 4    android:versionCode="1"
 5    android:versionName="1.0.0" >
 6
@@ -115,12 +115,12 @@
 67
 68    <permission
 68-->[androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:22:5-24:47
-69        android:name="com.psei.launcher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+69        android:name="com.shoki.launcher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
 69-->[androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:23:9-81
 70        android:protectionLevel="signature" />
 70-->[androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:24:9-44
 71
-72    <uses-permission android:name="com.psei.launcher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" /> <!-- Although the *SdkVersion is captured in gradle build files, this is required for non gradle builds -->
+72    <uses-permission android:name="com.shoki.launcher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" /> <!-- Although the *SdkVersion is captured in gradle build files, this is required for non gradle builds -->
 72-->[androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:26:5-97
 72-->[androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:26:22-94
 73    <!-- <uses-sdk android:minSdkVersion="14"/> -->
@@ -133,8 +133,8 @@
 76
 77    <application
 77-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:53:5-159:19
-78        android:name="com.psei.launcher.MinimalLauncherApp"
-78-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:54:9-43
+78        android:name="com.shoki.launcher.ShokiApp"
+78-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:54:9-33
 79        android:allowBackup="true"
 79-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:55:9-35
 80        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
@@ -150,13 +150,13 @@
 85-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:57:9-54
 86        android:supportsRtl="true"
 86-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:59:9-35
-87        android:theme="@style/Theme.MinimalLauncher" >
-87-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:61:9-53
+87        android:theme="@style/Theme.Shoki" >
+87-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:61:9-43
 88
 89        <!-- Main Home Launcher Activity (Registered with HOME + DEFAULT) -->
 90        <activity
 90-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:64:9-80:20
-91            android:name="com.psei.launcher.MainActivity"
+91            android:name="com.shoki.launcher.MainActivity"
 91-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:65:13-41
 92            android:clearTaskOnLaunch="true"
 92-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:66:13-45
@@ -192,11 +192,11 @@
 108        <!--
 109            Normal App Entry Activity (Registered ONLY with LAUNCHER).
 110            This guarantees that stock OEM launchers will display
-111            P-Sei with its icon in the device's app drawer and home screen.
+111            Shoki with its icon in the device's app drawer and home screen.
 112        -->
 113        <activity
 113-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:87:9-101:20
-114            android:name="com.psei.launcher.LauncherActivity"
+114            android:name="com.shoki.launcher.LauncherActivity"
 114-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:88:13-45
 115            android:excludeFromRecents="true"
 115-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:89:13-46
@@ -229,7 +229,7 @@
 130        <!-- Settings Screen (Text-only, lightweight) -->
 131        <activity
 131-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:104:9-110:56
-132            android:name="com.psei.launcher.SettingsActivity"
+132            android:name="com.shoki.launcher.SettingsActivity"
 132-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:105:13-45
 133            android:excludeFromRecents="true"
 133-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:106:13-46
@@ -243,7 +243,7 @@
 138        <!-- Hidden Apps Management Screen -->
 139        <activity
 139-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:113:9-119:56
-140            android:name="com.psei.launcher.HiddenAppsActivity"
+140            android:name="com.shoki.launcher.HiddenAppsActivity"
 140-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:114:13-47
 141            android:excludeFromRecents="true"
 141-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:115:13-46
@@ -260,11 +260,11 @@
 149        -->
 150        <service
 150-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:125:9-133:19
-151            android:name="com.psei.launcher.service.DuolingoNotificationListener"
+151            android:name="com.shoki.launcher.service.DuolingoNotificationListener"
 151-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:126:13-65
 152            android:exported="true"
 152-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:127:13-36
-153            android:label="P-Sei Duolingo Sync"
+153            android:label="Shoki Duolingo Sync"
 153-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:128:13-48
 154            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" >
 154-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:129:13-87
@@ -283,7 +283,7 @@
 164        -->
 165        <service
 165-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:140:9-147:19
-166            android:name="com.psei.launcher.service.AppLimitMonitorService"
+166            android:name="com.shoki.launcher.service.AppLimitMonitorService"
 166-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:141:13-59
 167            android:exported="false"
 167-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:142:13-37
@@ -300,7 +300,7 @@
 174        <!-- Resumes active app limit monitoring after device reboot or app update -->
 175        <receiver
 175-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:150:9-157:20
-176            android:name="com.psei.launcher.service.BootReceiver"
+176            android:name="com.shoki.launcher.service.BootReceiver"
 176-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:151:13-49
 177            android:exported="true" >
 177-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:152:13-36
@@ -362,7 +362,7 @@
 207-->[androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9e9c674b632de5e139bc5906d051fe70\transformed\emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
 208            android:name="androidx.startup.InitializationProvider"
 208-->[androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9e9c674b632de5e139bc5906d051fe70\transformed\emoji2-1.2.0\AndroidManifest.xml:25:13-67
-209            android:authorities="com.psei.launcher.androidx-startup"
+209            android:authorities="com.shoki.launcher.androidx-startup"
 209-->[androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9e9c674b632de5e139bc5906d051fe70\transformed\emoji2-1.2.0\AndroidManifest.xml:26:13-68
 210            android:exported="false" >
 210-->[androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9e9c674b632de5e139bc5906d051fe70\transformed\emoji2-1.2.0\AndroidManifest.xml:27:13-37

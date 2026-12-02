@@ -1867,10 +1867,6 @@
         <item name="android:windowLightNavigationBar">false</item>
 
         
-        <item name="android:windowAnimationStyle">@null</item>
-        <item name="android:windowDisablePreview">true</item>
-
-        
         <item name="launcherBackground">@color/bg_dark</item>
         <item name="primaryTextColor">@color/text_primary_dark</item>
         <item name="secondaryTextColor">@color/text_secondary_dark</item>

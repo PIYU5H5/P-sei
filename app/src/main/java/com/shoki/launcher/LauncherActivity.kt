@@ -3,21 +3,26 @@ package com.shoki.launcher
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
+import com.shoki.launcher.ui.HomeRoleHelper
 
 /**
  * Normal application entry point registered with android.intent.category.LAUNCHER.
- * Launches MainActivity directly so tapping the app icon in any launcher immediately
- * opens Shoki.
+ * Routes through the true CATEGORY_HOME task once Shoki holds Default Home, preventing
+ * a duplicate non-Home launcher card from sitting in Recents.
  */
 class LauncherActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         try {
-            val directIntent = Intent(this, MainActivity::class.java).apply {
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            if (HomeRoleHelper.isDefaultHome(this)) {
+                HomeRoleHelper.launchHomeTask(this)
+            } else {
+                val directIntent = Intent(this, MainActivity::class.java).apply {
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP)
+                }
+                startActivity(directIntent)
             }
-            startActivity(directIntent)
         } catch (e: Exception) {
             // Defensive
         }

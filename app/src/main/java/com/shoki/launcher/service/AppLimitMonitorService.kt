@@ -19,9 +19,11 @@ import android.media.AudioFocusRequest
 import android.media.AudioManager
 import android.os.Build
 import android.os.Handler
+import android.os.HandlerThread
 import android.os.IBinder
 import android.os.Looper
 import android.os.PowerManager
+import android.os.Process
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.view.ContextThemeWrapper
@@ -58,27 +60,35 @@ import java.lang.ref.WeakReference
  */
 class AppLimitMonitorService : Service() {
 
-    private val handler = Handler(Looper.getMainLooper())
+    private val mainHandler = Handler(Looper.getMainLooper())
+    private lateinit var monitorThread: HandlerThread
+    private lateinit var monitorHandler: Handler
     private lateinit var prefs: Prefs
     private var windowManager: WindowManager? = null
     private var usageStatsManager: UsageStatsManager? = null
     private var powerManager: PowerManager? = null
     private var keyguardManager: KeyguardManager? = null
 
+    @Volatile
+    private var isServiceDestroyed = false
+    @Volatile
     private var isScreenInteractive = true
     private var lastMonitorDate: String = ""
     private var lastEventTimestamp: Long = 0L
     private val lastEventHashes = HashSet<Int>()
+    @Volatile
     private var trackedForegroundPkg: String? = null
 
-    // Per-session usage cache so active countdown doesn't rescan full day every 600ms
+    // Per-session usage cache so active countdown doesn't rescan full day repeatedly
     private var cachedUsagePkg: String? = null
     private var cachedUsageMillis: Long = 0L
     private var cachedUsageCheckedAt: Long = 0L
 
-    // Active full-screen lockout overlay state
+    // Active full-screen lockout overlay state (UI-thread owned, read safely across threads via @Volatile)
     private var overlayRoot: View? = null
+    @Volatile
     private var activeOverlayPkg: String? = null
+    @Volatile
     private var dismissOverlayOnHomeResume = false
     private var tvExitHintRef: TextView? = null
     private var cooldownHandle: AppLimitDialogHelper.CooldownHandle? = null
@@ -95,8 +105,10 @@ class AppLimitMonitorService : Service() {
                 }
                 Intent.ACTION_SCREEN_ON, Intent.ACTION_USER_PRESENT -> {
                     isScreenInteractive = true
-                    resyncForegroundFromRecentEvents()
-                    scheduleNextPoll(150L)
+                    monitorHandler.post {
+                        resyncForegroundFromRecentEvents()
+                        scheduleNextPoll(200L)
+                    }
                 }
             }
         }
@@ -104,22 +116,28 @@ class AppLimitMonitorService : Service() {
 
     private val pollRunnable = object : Runnable {
         override fun run() {
-            if (!isScreenInteractive) return
-            evaluateCurrentForeground()
-            if (isScreenInteractive) {
-                handler.postDelayed(this, POLL_INTERVAL_MS)
+            if (!isScreenInteractive || isServiceDestroyed) return
+            val nextDelay = evaluateCurrentForeground()
+            if (isScreenInteractive && !isServiceDestroyed && nextDelay > 0L) {
+                monitorHandler.postDelayed(this, nextDelay)
             }
         }
     }
 
     override fun onCreate() {
         super.onCreate()
+        isServiceDestroyed = false
         instance = WeakReference(this)
         prefs = Prefs.getInstance(applicationContext)
         windowManager = getSystemService(Context.WINDOW_SERVICE) as? WindowManager
         usageStatsManager = getSystemService(Context.USAGE_STATS_SERVICE) as? UsageStatsManager
         powerManager = getSystemService(Context.POWER_SERVICE) as? PowerManager
         keyguardManager = getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
+
+        monitorThread = HandlerThread("ShokiLimitMonitorThread", Process.THREAD_PRIORITY_BACKGROUND).apply {
+            start()
+        }
+        monitorHandler = Handler(monitorThread.looper)
 
         isScreenInteractive = powerManager?.isInteractive ?: true
         lastMonitorDate = prefs.getTodayDateString()
@@ -137,26 +155,30 @@ class AppLimitMonitorService : Service() {
         }
 
         startForegroundMinimal()
-        resyncForegroundFromRecentEvents()
-        if (isScreenInteractive) {
-            scheduleNextPoll(200L)
+        monitorHandler.post {
+            resyncForegroundFromRecentEvents()
+            if (isScreenInteractive && !isServiceDestroyed) {
+                scheduleNextPoll(250L)
+            }
         }
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         startForegroundMinimal()
 
-        if (prefs.getAllConfiguredLimits().isEmpty() || !UsageHelper.hasUsagePermission(this)) {
+        if (!prefs.hasConfiguredLimits() || !UsageHelper.hasUsagePermission(this)) {
             stopSelf()
             return START_NOT_STICKY
         }
 
         when (intent?.action) {
             ACTION_SYNC -> {
-                cachedUsagePkg = null
-                resyncForegroundFromRecentEvents()
-                if (isScreenInteractive) {
-                    scheduleNextPoll(100L)
+                monitorHandler.post {
+                    cachedUsagePkg = null
+                    resyncForegroundFromRecentEvents()
+                    if (isScreenInteractive && !isServiceDestroyed) {
+                        scheduleNextPoll(150L)
+                    }
                 }
             }
             ACTION_LAUNCHER_RESUMED -> {
@@ -168,8 +190,14 @@ class AppLimitMonitorService : Service() {
             ACTION_APP_LAUNCHED -> {
                 val pkg = intent.getStringExtra(EXTRA_PACKAGE_NAME)
                 if (!pkg.isNullOrBlank()) {
-                    trackedForegroundPkg = pkg
-                    cachedUsagePkg = null
+                    monitorHandler.post {
+                        trackedForegroundPkg = pkg
+                        cachedUsagePkg = null
+                        if (isScreenInteractive && !isServiceDestroyed) {
+                            evaluateCurrentForeground()
+                            scheduleNextPoll(computePollDelayMs())
+                        }
+                    }
                 }
             }
         }
@@ -178,9 +206,13 @@ class AppLimitMonitorService : Service() {
     }
 
     override fun onDestroy() {
-        super.onDestroy()
+        isServiceDestroyed = true
         stopPolling()
         removeOverlay()
+        if (::monitorThread.isInitialized) {
+            monitorThread.quitSafely()
+        }
+        super.onDestroy()
         try {
             unregisterReceiver(screenReceiver)
         } catch (e: Exception) {
@@ -241,12 +273,26 @@ class AppLimitMonitorService : Service() {
     }
 
     private fun stopPolling() {
-        handler.removeCallbacks(pollRunnable)
+        if (::monitorHandler.isInitialized) {
+            monitorHandler.removeCallbacks(pollRunnable)
+        }
     }
 
     private fun scheduleNextPoll(delayMs: Long) {
-        handler.removeCallbacks(pollRunnable)
-        handler.postDelayed(pollRunnable, delayMs)
+        if (!::monitorHandler.isInitialized || isServiceDestroyed) return
+        monitorHandler.removeCallbacks(pollRunnable)
+        monitorHandler.postDelayed(pollRunnable, delayMs)
+    }
+
+    private fun computePollDelayMs(): Long {
+        if (MainActivity.isForeground || trackedForegroundPkg == packageName) {
+            return POLL_HOME_FOREGROUND_MS
+        }
+        val pkg = trackedForegroundPkg
+        if (pkg != null && prefs.getAppScreenTimeLimit(pkg) > 0 && !prefs.isAppSnoozed(pkg)) {
+            return POLL_ACTIVE_LIMITED_MS
+        }
+        return POLL_IDLE_OTHER_MS
     }
 
     /**
@@ -373,7 +419,7 @@ class AppLimitMonitorService : Service() {
         if (pkg != currentBlocked) {
             // Dismiss immediately if user tapped Step Away into Home, or switched to any other allowed app (e.g., via Recents/Notification)
             if (pkg != packageName || dismissOverlayOnHomeResume) {
-                removeOverlay()
+                mainHandler.post { removeOverlay() }
             }
         }
     }
@@ -387,7 +433,7 @@ class AppLimitMonitorService : Service() {
             pkg == "com.android.packageinstaller"
     }
 
-    private fun evaluateCurrentForeground() {
+    private fun evaluateCurrentForeground(): Long {
         val today = prefs.getTodayDateString()
         if (today != lastMonitorDate) {
             // Midnight crossed: reset cached counters cleanly
@@ -396,44 +442,46 @@ class AppLimitMonitorService : Service() {
             lastEventTimestamp = UsageHelper.getStartOfDayMillis()
             lastEventHashes.clear()
             trackedForegroundPkg = null
-            removeOverlay()
+            mainHandler.post { removeOverlay() }
             resyncForegroundFromRecentEvents()
         }
 
         val configuredLimits = prefs.getAllConfiguredLimits()
         if (configuredLimits.isEmpty() || !UsageHelper.hasUsagePermission(this)) {
-            removeOverlay()
-            stopSelf()
-            return
+            mainHandler.post {
+                removeOverlay()
+                stopSelf()
+            }
+            return 0L
         }
 
         if (powerManager?.isInteractive == false || keyguardManager?.isKeyguardLocked == true) {
-            return
+            return POLL_IDLE_OTHER_MS
         }
 
         pollDeltaEvents()
 
-        val activePkg = trackedForegroundPkg ?: return
+        val activePkg = trackedForegroundPkg ?: return computePollDelayMs()
         if (activePkg == packageName || isTransientOverlayPackage(activePkg)) {
             if (activeOverlayPkg != null && dismissOverlayOnHomeResume) {
-                removeOverlay()
+                mainHandler.post { removeOverlay() }
             }
-            return
+            return POLL_HOME_FOREGROUND_MS
         }
 
-        val limitMinutes = configuredLimits[activePkg] ?: return
-        if (limitMinutes <= 0) return
+        val limitMinutes = configuredLimits[activePkg] ?: return POLL_IDLE_OTHER_MS
+        if (limitMinutes <= 0) return POLL_IDLE_OTHER_MS
 
         if (prefs.isAppSnoozed(activePkg)) {
             if (activeOverlayPkg == activePkg) {
-                removeOverlay()
+                mainHandler.post { removeOverlay() }
             }
-            return
+            return POLL_IDLE_OTHER_MS
         }
 
         // If our overlay is already blocking this package on screen, keep waiting cleanly
         if (activeOverlayPkg == activePkg && overlayRoot != null) {
-            return
+            return POLL_ACTIVE_LIMITED_MS
         }
 
         val now = System.currentTimeMillis()
@@ -455,8 +503,13 @@ class AppLimitMonitorService : Service() {
         }
 
         if (usedMillis >= limitMillis) {
-            enforceLockout(activePkg, usedMillis, limitMinutes)
+            mainHandler.post {
+                if (!isServiceDestroyed && isScreenInteractive && activeOverlayPkg != activePkg) {
+                    enforceLockout(activePkg, usedMillis, limitMinutes)
+                }
+            }
         }
+        return POLL_ACTIVE_LIMITED_MS
     }
 
     private fun enforceLockout(pkg: String, usedMillis: Long, limitMinutes: Int) {
@@ -629,25 +682,37 @@ class AppLimitMonitorService : Service() {
 
         // Verify launcher resumed within 400ms; if aggressive OEM blocked background startActivity,
         // keep overlay covering the blocked app and reveal exit hint instead of exposing the blocked app.
-        stepAwayCheckRunnable?.let { handler.removeCallbacks(it) }
+        stepAwayCheckRunnable?.let { mainHandler.removeCallbacks(it) }
         val checkRunnable = Runnable {
             if (overlayRoot != null && activeOverlayPkg == blockedPkg) {
-                pollDeltaEvents()
-                if (MainActivity.isForeground || (trackedForegroundPkg != null && trackedForegroundPkg != blockedPkg)) {
-                    removeOverlay()
-                } else {
-                    tvExitHintRef?.isVisible = true
+                monitorHandler.post {
+                    pollDeltaEvents()
+                    val shouldDismiss = MainActivity.isForeground ||
+                        (trackedForegroundPkg != null && trackedForegroundPkg != blockedPkg)
+                    mainHandler.post {
+                        if (overlayRoot != null && activeOverlayPkg == blockedPkg) {
+                            if (shouldDismiss) {
+                                removeOverlay()
+                            } else {
+                                tvExitHintRef?.isVisible = true
+                            }
+                        }
+                    }
                 }
             }
         }
         stepAwayCheckRunnable = checkRunnable
-        handler.postDelayed(checkRunnable, 400L)
+        mainHandler.postDelayed(checkRunnable, 400L)
     }
 
     private fun removeOverlay() {
+        if (Looper.myLooper() != Looper.getMainLooper()) {
+            mainHandler.post { removeOverlay() }
+            return
+        }
         cooldownHandle?.cancel()
         cooldownHandle = null
-        stepAwayCheckRunnable?.let { handler.removeCallbacks(it) }
+        stepAwayCheckRunnable?.let { mainHandler.removeCallbacks(it) }
         stepAwayCheckRunnable = null
         tvExitHintRef = null
 
@@ -700,7 +765,7 @@ class AppLimitMonitorService : Service() {
                 )
                 .build()
             am.requestAudioFocus(focusRequest)
-            handler.postDelayed({
+            mainHandler.postDelayed({
                 try {
                     am.abandonAudioFocusRequest(focusRequest)
                 } catch (e: Exception) {
@@ -730,7 +795,9 @@ class AppLimitMonitorService : Service() {
     companion object {
         private const val CHANNEL_ID = "app_limits_monitor"
         private const val NOTIFICATION_ID = 1042
-        private const val POLL_INTERVAL_MS = 600L
+        private const val POLL_ACTIVE_LIMITED_MS = 750L
+        private const val POLL_IDLE_OTHER_MS = 1600L
+        private const val POLL_HOME_FOREGROUND_MS = 2500L
 
         private const val ACTION_SYNC = "com.shoki.launcher.action.SYNC_LIMITS"
         private const val ACTION_LAUNCHER_RESUMED = "com.shoki.launcher.action.LAUNCHER_RESUMED"
@@ -742,46 +809,70 @@ class AppLimitMonitorService : Service() {
         fun syncMonitoringState(context: Context) {
             val appCtx = context.applicationContext
             val prefs = Prefs.getInstance(appCtx)
-            val hasLimits = prefs.getAllConfiguredLimits().isNotEmpty()
-            val hasUsage = UsageHelper.hasUsagePermission(appCtx)
+            val running = instance?.get()
+            if (!prefs.hasConfiguredLimits()) {
+                if (running != null) {
+                    try {
+                        appCtx.stopService(Intent(appCtx, AppLimitMonitorService::class.java))
+                    } catch (e: Exception) {
+                        // Ignored
+                    }
+                }
+                return
+            }
+
+            if (!UsageHelper.hasUsagePermission(appCtx)) {
+                if (running != null) {
+                    try {
+                        appCtx.stopService(Intent(appCtx, AppLimitMonitorService::class.java))
+                    } catch (e: Exception) {
+                        // Ignored
+                    }
+                }
+                return
+            }
+
+            if (running != null && !running.isServiceDestroyed && running::monitorHandler.isInitialized) {
+                running.monitorHandler.post {
+                    running.cachedUsagePkg = null
+                    if (running.isScreenInteractive && !running.isServiceDestroyed) {
+                        running.scheduleNextPoll(200L)
+                    }
+                }
+                return
+            }
 
             val serviceIntent = Intent(appCtx, AppLimitMonitorService::class.java).apply {
                 action = ACTION_SYNC
             }
-
-            if (hasLimits && hasUsage) {
-                try {
-                    ContextCompat.startForegroundService(appCtx, serviceIntent)
-                } catch (e: Exception) {
-                    // ForegroundServiceStartNotAllowedException on background OEM edge case
-                }
-            } else {
-                try {
-                    appCtx.stopService(serviceIntent)
-                } catch (e: Exception) {
-                    // Ignored
-                }
+            try {
+                ContextCompat.startForegroundService(appCtx, serviceIntent)
+            } catch (e: Exception) {
+                // ForegroundServiceStartNotAllowedException on background OEM edge case
             }
         }
 
         fun onLauncherResumed(context: Context) {
-            val running = instance?.get()
-            if (running != null) {
-                running.handler.post {
-                    running.onPackageEnteredForeground(context.packageName)
-                }
+            val running = instance?.get() ?: return
+            if (running.isServiceDestroyed || !running::monitorHandler.isInitialized) return
+            running.monitorHandler.post {
+                running.onPackageEnteredForeground(context.packageName)
             }
         }
 
         fun onAppLaunchedFromLauncher(context: Context, packageName: String) {
             val running = instance?.get()
-            if (running != null) {
-                running.handler.post {
+            if (running != null && !running.isServiceDestroyed && running::monitorHandler.isInitialized) {
+                running.monitorHandler.post {
                     running.onPackageEnteredForeground(packageName)
+                    if (running.isScreenInteractive && !running.isServiceDestroyed) {
+                        running.evaluateCurrentForeground()
+                        running.scheduleNextPoll(running.computePollDelayMs())
+                    }
                 }
             } else {
                 val prefs = Prefs.getInstance(context.applicationContext)
-                if (prefs.getAllConfiguredLimits().isNotEmpty() && UsageHelper.hasUsagePermission(context)) {
+                if (prefs.hasConfiguredLimits() && UsageHelper.hasUsagePermission(context)) {
                     try {
                         val intent = Intent(context.applicationContext, AppLimitMonitorService::class.java).apply {
                             action = ACTION_APP_LAUNCHED
@@ -797,7 +888,8 @@ class AppLimitMonitorService : Service() {
 
         fun onAccessibilityPackageEntered(packageName: String) {
             val running = instance?.get() ?: return
-            running.handler.post {
+            if (running.isServiceDestroyed || !running::monitorHandler.isInitialized) return
+            running.monitorHandler.post {
                 if (!running.isTransientOverlayPackage(packageName)) {
                     running.onPackageEnteredForeground(packageName)
                     running.evaluateCurrentForeground()

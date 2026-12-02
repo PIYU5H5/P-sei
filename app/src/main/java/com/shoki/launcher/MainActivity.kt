@@ -15,6 +15,7 @@ import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.SystemClock
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.provider.CalendarContract
@@ -75,6 +76,7 @@ import com.shoki.launcher.service.DuolingoNotificationListener
 import com.shoki.launcher.ui.AppLimitDialogHelper
 import com.shoki.launcher.ui.AppListAdapter
 import com.shoki.launcher.ui.GestureHandler
+import com.shoki.launcher.ui.HomeRoleHelper
 import com.shoki.launcher.ui.InsetsUtils
 import java.lang.reflect.Method
 
@@ -133,11 +135,42 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
     private var lastAppliedShowScreenTime: Boolean? = null
     private var lastScreenTimeQueryTime: Long = 0L
 
+    private var needsAppsRefreshOnResume = false
+    private var needsDailyRefreshOnResume = false
+    private var isLaunchingApp = false
+    private var deferredResumeRunnable: Runnable? = null
+    private var lastFittedAvailableHeight = -1
+    private var lastFittedSlotCount = -1
+    private var lastFittedTextSize: String? = null
+    private var slotsNeedResize = true
+    private var defaultHomeRequestSentAt = 0L
+
+    private val defaultHomeRoleLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) {
+        if (HomeRoleHelper.isDefaultHome(this)) {
+            HomeRoleHelper.launchHomeTask(this)
+            Toast.makeText(this, "Shoki set as default launcher", Toast.LENGTH_SHORT).show()
+        } else {
+            val elapsed = SystemClock.elapsedRealtime() - defaultHomeRequestSentAt
+            if (defaultHomeRequestSentAt > 0L && elapsed < 250L) {
+                HomeRoleHelper.openSystemHomeSettings(this)
+            }
+        }
+        defaultHomeRequestSentAt = 0L
+    }
+
     private val timeDateReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context?, intent: Intent?) {
+            val action = intent?.action
+            val dateChanged = action == Intent.ACTION_DATE_CHANGED || action == Intent.ACTION_TIMEZONE_CHANGED
+            if (!isForeground) {
+                needsDailyRefreshOnResume = true
+                return
+            }
             loadTodayCalendarEvents(force = true)
             renderScreenTimeGlance(force = true)
-            if (intent?.action == Intent.ACTION_DATE_CHANGED || intent?.action == Intent.ACTION_TIMEZONE_CHANGED) {
+            if (dateChanged) {
                 renderDailyIntent()
             }
         }
@@ -210,10 +243,11 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         setupInsets()
         setupHomeLayoutAutoFit()
         val bgColor = getThemeColor(R.attr.launcherBackground)
-        binding.rootLayout.setBackgroundColor(bgColor)
-        binding.homeContainer.setBackgroundColor(Color.TRANSPARENT)
+        window.setBackgroundDrawable(ColorDrawable(bgColor))
+        binding.rootLayout.background = null
+        binding.homeContainer.background = null
         binding.drawerContainer.setBackgroundColor(bgColor)
-        InsetsUtils.applyStatusBarBehavior(window, prefs.hideStatusBar, bgColor)
+        InsetsUtils.applyStatusBarBehavior(window, prefs.hideStatusBar, bgColor, force = true)
         InsetsUtils.attachStatusBarGuard(window) { prefs.hideStatusBar }
         setupRecyclerView()
         setupSearch()
@@ -248,6 +282,37 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         }
 
         handleLockoutIntent(intent)
+        maybePromptDefaultHomeOnFirstLaunch()
+    }
+
+    private fun maybePromptDefaultHomeOnFirstLaunch() {
+        if (prefs.hasPromptedDefaultHome || HomeRoleHelper.isDefaultHome(this)) {
+            return
+        }
+        prefs.hasPromptedDefaultHome = true
+        binding.rootLayout.post {
+            if (isFinishing || isDestroyed || activeDialog?.isShowing == true) return@post
+            if (HomeRoleHelper.isDefaultHome(this)) return@post
+
+            val dialog = AlertDialog.Builder(this)
+                .setTitle("Set Shoki as Default Home")
+                .setMessage("Switch your default Home app to Shoki so Home gestures stay responsive and Recents doesn't drop back to your previous launcher.")
+                .setPositiveButton("Set as Default") { _, _ ->
+                    defaultHomeRequestSentAt = SystemClock.elapsedRealtime()
+                    if (!HomeRoleHelper.requestDefaultHome(this, defaultHomeRoleLauncher)) {
+                        defaultHomeRequestSentAt = 0L
+                    }
+                }
+                .setNegativeButton("Not now", null)
+                .create()
+            activeDialog = dialog
+            dialog.setOnDismissListener {
+                if (activeDialog == dialog) {
+                    activeDialog = null
+                }
+            }
+            InsetsUtils.showDialogPreservingStatusBar(dialog, prefs.hideStatusBar)
+        }
     }
 
     override fun onStart() {
@@ -263,6 +328,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
     override fun onResume() {
         super.onResume()
         isForeground = true
+        isLaunchingApp = false
         AppLimitMonitorService.onLauncherResumed(this)
         AppLimitMonitorService.syncMonitoringState(this)
 
@@ -300,6 +366,11 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         val currentShowScreenTime = prefs.showScreenTimeGlance
         val currentAlignment = prefs.appAlignment
 
+        val wasAppsStale = needsAppsRefreshOnResume
+        needsAppsRefreshOnResume = false
+        val pendingDailyRefresh = needsDailyRefreshOnResume
+        needsDailyRefreshOnResume = false
+
         val slotsChanged = (currentSlotCount != lastAppliedSlotCount)
         val textChanged = (currentTextSize != lastAppliedTextSize)
         val alignmentChanged = (currentAlignment != lastAppliedAlignment)
@@ -311,23 +382,24 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         val calendarVisibilityChanged = (currentShowCalendar != lastAppliedShowCalendar) || (currentIsPro != lastAppliedIsPro)
         val hiddenAppsChanged = (currentHiddenHash != lastAppliedHiddenPackagesHash)
         val dailyIntentChanged = (currentShowDailyIntent != lastAppliedShowDailyIntent) ||
-                (currentDailyFocusHash != lastAppliedDailyFocusHash)
+                (currentDailyFocusHash != lastAppliedDailyFocusHash) ||
+                pendingDailyRefresh
         val screenTimeVisibilityChanged = (currentShowScreenTime != lastAppliedShowScreenTime)
 
-        if (hiddenAppsChanged) {
+        if (wasAppsStale || hiddenAppsChanged) {
             lastAppliedHiddenPackagesHash = currentHiddenHash
             val hiddenKeys = prefs.hiddenPackages
             val visibleApps = appRepo.getCachedApps().filterNot { hiddenKeys.contains(it.componentKey) }
             drawerAdapter.submitList(visibleApps, binding.etSearch.text?.toString().orEmpty())
         }
 
-        if (slotsChanged || textChanged || alignmentChanged) {
+        if (wasAppsStale || slotsChanged || textChanged || alignmentChanged) {
             renderHomeSlots()
             updateTextSizes()
             applyAppAlignment()
         }
 
-        if (shortcutsChanged) {
+        if (wasAppsStale || shortcutsChanged) {
             updateShortcutsText()
         }
 
@@ -339,17 +411,42 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
             renderDailyIntent()
         }
 
-        if (screenTimeVisibilityChanged) {
-            renderScreenTimeGlance(force = true)
-        } else if (currentShowScreenTime) {
-            renderScreenTimeGlance(force = false)
+        // Update synchronous view visibility now to prevent height jumps, then run background
+        // UsageStats / Calendar IPC queries cleanly after the 120Hz Home transition settles.
+        lastAppliedShowScreenTime = currentShowScreenTime
+        if (!currentShowScreenTime) {
+            binding.tvScreenTimeGlance.isVisible = false
+        } else {
+            binding.tvScreenTimeGlance.isVisible = true
+            if (!UsageHelper.hasUsagePermission(this)) {
+                val prompt = getString(R.string.screen_time_tap_enable)
+                if (binding.tvScreenTimeGlance.text != prompt) {
+                    binding.tvScreenTimeGlance.text = prompt
+                }
+            }
         }
 
         lastAppliedShowCalendar = currentShowCalendar
         lastAppliedIsPro = currentIsPro
+        binding.layoutCalendarContainer.isVisible = currentIsPro && currentShowCalendar
 
-        // Soft check: debounced query prevents ContentResolver churn on every gesture
-        loadTodayCalendarEvents(force = calendarVisibilityChanged)
+        scheduleDeferredResumeRefresh(
+            forceScreenTime = screenTimeVisibilityChanged || pendingDailyRefresh,
+            forceCalendar = calendarVisibilityChanged || pendingDailyRefresh
+        )
+    }
+
+    private fun scheduleDeferredResumeRefresh(forceScreenTime: Boolean, forceCalendar: Boolean) {
+        deferredResumeRunnable?.let { binding.rootLayout.removeCallbacks(it) }
+        val runnable = Runnable {
+            if (!isForeground || isFinishing || isDestroyed) return@Runnable
+            if (prefs.showScreenTimeGlance) {
+                renderScreenTimeGlance(force = forceScreenTime)
+            }
+            loadTodayCalendarEvents(force = forceCalendar)
+        }
+        deferredResumeRunnable = runnable
+        binding.rootLayout.postDelayed(runnable, 220L)
     }
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
@@ -363,6 +460,9 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
 
     override fun onPause() {
         isForeground = false
+        isLaunchingApp = false
+        deferredResumeRunnable?.let { binding.rootLayout.removeCallbacks(it) }
+        deferredResumeRunnable = null
         super.onPause()
     }
 
@@ -616,6 +716,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         }
 
         drawerAdapter.setTextSizeSp(drawerSize)
+        slotsNeedResize = true
         applySlotSizing()
     }
 
@@ -647,6 +748,16 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         val slotCount = container.childCount
         if (slotCount == 0) return
 
+        val availableHeight = binding.homeMiddleContainer.height
+        if (!slotsNeedResize &&
+            availableHeight > 0 &&
+            availableHeight == lastFittedAvailableHeight &&
+            slotCount == lastFittedSlotCount &&
+            prefs.textSize == lastFittedTextSize
+        ) {
+            return
+        }
+
         val firstTv = container.getChildAt(0)?.findViewById<TextView>(R.id.tvSlotName)
             ?: (container.getChildAt(0) as? TextView)
             ?: return
@@ -670,7 +781,6 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         var chosenSp = baseTextSizeSp
         var chosenPadPx = basePadPx
 
-        val availableHeight = binding.homeMiddleContainer.height
         if (availableHeight > 0) {
             val safetyMarginPx = (8 * density).toInt()
             val maxAllowedHeight = (availableHeight - safetyMarginPx).coerceAtLeast(0)
@@ -712,6 +822,12 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
             ) {
                 tv.setPadding(horizPadPx, chosenPadPx, horizPadPx, chosenPadPx)
             }
+        }
+        if (availableHeight > 0) {
+            lastFittedAvailableHeight = availableHeight
+            lastFittedSlotCount = slotCount
+            lastFittedTextSize = prefs.textSize
+            slotsNeedResize = false
         }
     }
 
@@ -1316,8 +1432,8 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         }
 
         val now = System.currentTimeMillis()
-        if (!force && (now - lastScreenTimeQueryTime < 2_000L)) {
-            // Brief debounce to avoid redundant IPC calls within the same gesture transition
+        if (!force && (now - lastScreenTimeQueryTime < 15_000L)) {
+            // Soft debounce prevents redundant UsageStats IPC calls across rapid app switching
             return
         }
         lastScreenTimeQueryTime = now
@@ -1416,6 +1532,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
             }
         }
 
+        slotsNeedResize = true
         applySlotSizing()
     }
 
@@ -1423,6 +1540,10 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
      * AppRepository listener callback. Delivers loaded apps off the main thread.
      */
     override fun onAppsLoaded(apps: List<AppModel>) {
+        if (!isForeground && lastAppliedSlotCount != -1) {
+            needsAppsRefreshOnResume = true
+            return
+        }
         val hiddenKeys = prefs.hiddenPackages
         val visibleApps = apps.filterNot { hiddenKeys.contains(it.componentKey) }
 
@@ -1434,19 +1555,25 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
     fun openDrawer() {
         if (binding.drawerContainer.isVisible) return
 
+        binding.drawerContainer.animate().cancel()
         binding.drawerContainer.alpha = 0f
         binding.drawerContainer.visibility = View.VISIBLE
         binding.drawerContainer.animate()
             .alpha(1f)
-            .setDuration(120)
+            .setDuration(100)
             .withLayer()
+            .withEndAction {
+                if (prefs.autoOpenKeyboard &&
+                    binding.drawerContainer.isVisible &&
+                    !isFinishing &&
+                    !isDestroyed
+                ) {
+                    binding.etSearch.requestFocus()
+                    val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
+                    imm?.showSoftInput(binding.etSearch, InputMethodManager.SHOW_IMPLICIT)
+                }
+            }
             .start()
-
-        if (prefs.autoOpenKeyboard) {
-            binding.etSearch.requestFocus()
-            val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
-            imm?.showSoftInput(binding.etSearch, InputMethodManager.SHOW_IMPLICIT)
-        }
     }
 
     fun closeDrawer() {
@@ -1479,6 +1606,8 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
 
     override fun onDestroy() {
         super.onDestroy()
+        deferredResumeRunnable?.let { binding.rootLayout.removeCallbacks(it) }
+        deferredResumeRunnable = null
         activeDialog?.dismiss()
         activeDialog = null
         appRepo.onStop(this)
@@ -1500,20 +1629,34 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
     private var mindfulTimer: CountDownTimer? = null
 
     fun launchApp(app: AppModel) {
-        // 1. App Screen-Time Limit Check (live millisecond usage check)
+        if (isLaunchingApp) return
+
+        // 1. App Screen-Time Limit Check (off main UI thread so UsageEvents IPC never stalls launch frame)
         val limitMinutes = prefs.getAppScreenTimeLimit(app.packageName)
         if (limitMinutes > 0 && app.packageName != packageName && UsageHelper.hasUsagePermission(this)) {
-            val isSnoozed = prefs.isAppSnoozed(app.packageName)
-            if (!isSnoozed) {
-                val usedMillis = UsageHelper.getTodayUsageMillis(this, app.packageName)
-                if (usedMillis >= limitMinutes * 60_000L) {
-                    val usedMinutes = (usedMillis / 60_000L).toInt().coerceAtLeast(limitMinutes)
-                    showGentleLockoutDialog(app, usedMinutes, limitMinutes)
-                    return
+            if (!prefs.isAppSnoozed(app.packageName)) {
+                isLaunchingApp = true
+                appRepo.executeInBackground {
+                    val usedMillis = UsageHelper.getTodayUsageMillis(this@MainActivity, app.packageName)
+                    runOnUiThread {
+                        isLaunchingApp = false
+                        if (isFinishing || isDestroyed) return@runOnUiThread
+                        if (usedMillis >= limitMinutes * 60_000L) {
+                            val usedMinutes = (usedMillis / 60_000L).toInt().coerceAtLeast(limitMinutes)
+                            showGentleLockoutDialog(app, usedMinutes, limitMinutes)
+                        } else {
+                            proceedAfterLimitCheck(app)
+                        }
+                    }
                 }
+                return
             }
         }
 
+        proceedAfterLimitCheck(app)
+    }
+
+    private fun proceedAfterLimitCheck(app: AppModel) {
         // 2. Mindful Delay Check (if configured by user)
         if (prefs.isMindfulApp(app.packageName)) {
             showMindfulDelayDialog(app)

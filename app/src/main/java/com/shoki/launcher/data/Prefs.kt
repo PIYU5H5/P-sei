@@ -74,6 +74,7 @@ class Prefs private constructor(context: Context) {
         private const val KEY_APP_LIMIT_PREFIX = "pref_app_limit_"
         private const val KEY_APP_SNOOZE_PREFIX = "pref_app_snooze_"
         private const val KEY_APP_SNOOZE_DATE_PREFIX = "pref_app_snooze_date_"
+        private const val KEY_PROMPTED_DEFAULT_HOME = "pref_prompted_default_home"
 
         const val SPECIAL_SHORTCUT_PHONE = "__DEFAULT_PHONE__"
         const val SPECIAL_SHORTCUT_CAMERA = "__DEFAULT_CAMERA__"
@@ -403,12 +404,27 @@ class Prefs private constructor(context: Context) {
         get() = sp.getBoolean(KEY_BIOMETRIC_LOCK, false)
         set(value) = sp.edit().putBoolean(KEY_BIOMETRIC_LOCK, value).apply()
 
+    var hasPromptedDefaultHome: Boolean
+        get() = sp.getBoolean(KEY_PROMPTED_DEFAULT_HOME, false)
+        set(value) = sp.edit().putBoolean(KEY_PROMPTED_DEFAULT_HOME, value).apply()
+
+    @Volatile
+    private var cachedConfiguredLimits: Map<String, Int>? = null
+
     // Screen-Time Limits
     fun getAppScreenTimeLimit(packageName: String): Int {
-        return sp.getInt(KEY_APP_LIMIT_PREFIX + packageName, 0)
+        return getAllConfiguredLimits()[packageName] ?: 0
     }
 
     fun setAppScreenTimeLimit(packageName: String, limitMinutes: Int) {
+        val current = getAllConfiguredLimits().toMutableMap()
+        if (limitMinutes <= 0) {
+            current.remove(packageName)
+        } else {
+            current[packageName] = limitMinutes
+        }
+        cachedConfiguredLimits = current
+
         sp.edit().apply {
             if (limitMinutes <= 0) {
                 remove(KEY_APP_LIMIT_PREFIX + packageName)
@@ -418,15 +434,22 @@ class Prefs private constructor(context: Context) {
         }.apply()
     }
 
+    fun hasConfiguredLimits(): Boolean = getAllConfiguredLimits().isNotEmpty()
+
     fun getAllConfiguredLimits(): Map<String, Int> {
-        val result = mutableMapOf<String, Int>()
-        for ((key, value) in sp.all) {
-            if (key.startsWith(KEY_APP_LIMIT_PREFIX) && value is Int && value > 0) {
-                val pkg = key.removePrefix(KEY_APP_LIMIT_PREFIX)
-                result[pkg] = value
+        cachedConfiguredLimits?.let { return it }
+        synchronized(this) {
+            cachedConfiguredLimits?.let { return it }
+            val result = mutableMapOf<String, Int>()
+            for ((key, value) in sp.all) {
+                if (key.startsWith(KEY_APP_LIMIT_PREFIX) && value is Int && value > 0) {
+                    val pkg = key.removePrefix(KEY_APP_LIMIT_PREFIX)
+                    result[pkg] = value
+                }
             }
+            cachedConfiguredLimits = result
+            return result
         }
-        return result
     }
 
     fun hasUsedEmergencySnoozeToday(packageName: String): Boolean {

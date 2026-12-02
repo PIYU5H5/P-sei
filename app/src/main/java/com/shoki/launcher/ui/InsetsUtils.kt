@@ -30,7 +30,10 @@ object InsetsUtils {
         var allowTemporaryUntilMs: Long = 0L,
         var wasImeVisible: Boolean = false,
         var installed: Boolean = false,
-        var rehideRunnable: Runnable? = null
+        var rehideRunnable: Runnable? = null,
+        var lastHideStatusBar: Boolean? = null,
+        var lastLightBg: Boolean? = null,
+        var behaviorConfigured: Boolean = false
     )
 
     private val windowGuards = WeakHashMap<View, GuardState>()
@@ -85,30 +88,56 @@ object InsetsUtils {
 
     /**
      * Hides or shows the top status/notification bar cleanly.
-     * When hidden, uses BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE so swiping down from the top
-     * reveals the notification bar transiently without shifting layout, and keeps notch cutout space seamless.
+     * Caches per-window attributes and light-bar state to avoid triggering WindowManager relayout
+     * IPCs or SystemUI bar fights during 120Hz Home/Recents gesture transitions.
      */
     fun applyStatusBarBehavior(
         window: Window,
         hideStatusBar: Boolean,
-        backgroundColor: Int = resolveThemeBackgroundColor(window.context)
+        backgroundColor: Int = resolveThemeBackgroundColor(window.context),
+        force: Boolean = false
     ) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            window.attributes = window.attributes.apply {
-                layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+            val attrs = window.attributes
+            if (attrs.layoutInDisplayCutoutMode != WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES) {
+                attrs.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES
+                window.attributes = attrs
             }
         }
+        val decorView = window.decorView
+        val state = windowGuards[decorView] ?: GuardState({ hideStatusBar }).also {
+            windowGuards[decorView] = it
+        }
         val isLightBg = ColorUtils.calculateLuminance(backgroundColor) > 0.5
-        val controller = WindowCompat.getInsetsController(window, window.decorView)
-        controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-        controller.isAppearanceLightStatusBars = isLightBg
-        controller.isAppearanceLightNavigationBars = isLightBg
+        val statusCurrentlyVisible = ViewCompat.getRootWindowInsets(decorView)
+            ?.isVisible(WindowInsetsCompat.Type.statusBars())
+
+        if (!force && state.lastHideStatusBar == hideStatusBar && state.lastLightBg == isLightBg) {
+            if (hideStatusBar && statusCurrentlyVisible == false) return
+            if (!hideStatusBar && statusCurrentlyVisible == true) return
+        }
+
+        val controller = WindowCompat.getInsetsController(window, decorView)
+        if (!state.behaviorConfigured || force) {
+            controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            state.behaviorConfigured = true
+        }
+        if (state.lastLightBg != isLightBg || force) {
+            controller.isAppearanceLightStatusBars = isLightBg
+            controller.isAppearanceLightNavigationBars = isLightBg
+            state.lastLightBg = isLightBg
+        }
+
+        state.lastHideStatusBar = hideStatusBar
         if (hideStatusBar) {
-            controller.hide(WindowInsetsCompat.Type.statusBars())
+            if (force || statusCurrentlyVisible != false) {
+                controller.hide(WindowInsetsCompat.Type.statusBars())
+            }
         } else {
-            val state = windowGuards[window.decorView]
-            state?.rehideRunnable?.let { window.decorView.removeCallbacks(it) }
-            controller.show(WindowInsetsCompat.Type.statusBars())
+            state.rehideRunnable?.let { decorView.removeCallbacks(it) }
+            if (force || statusCurrentlyVisible != true) {
+                controller.show(WindowInsetsCompat.Type.statusBars())
+            }
         }
     }
 
@@ -133,7 +162,7 @@ object InsetsUtils {
                     decorView.hasWindowFocus() &&
                     SystemClock.elapsedRealtime() >= state.allowTemporaryUntilMs
                 ) {
-                    applyStatusBarBehavior(window, true)
+                    applyStatusBarBehavior(window, hideStatusBar = true, force = true)
                 }
             }
             state.rehideRunnable = runnable
@@ -148,14 +177,15 @@ object InsetsUtils {
             state.wasImeVisible = imeVisible
 
             if (state.shouldHideStatusBar() &&
+                !imeVisible &&
                 view.hasWindowFocus() &&
                 SystemClock.elapsedRealtime() >= state.allowTemporaryUntilMs
             ) {
                 val statusVisible = compat.isVisible(WindowInsetsCompat.Type.statusBars())
                 if (imeJustClosed) {
-                    scheduleRehide(80L)
+                    scheduleRehide(120L)
                 } else if (statusVisible) {
-                    scheduleRehide(150L)
+                    scheduleRehide(280L)
                 }
             }
             result
@@ -198,7 +228,7 @@ object InsetsUtils {
 
         val runnable = Runnable {
             if (state.shouldHideStatusBar() && decorView.hasWindowFocus()) {
-                applyStatusBarBehavior(window, true)
+                applyStatusBarBehavior(window, hideStatusBar = true, force = true)
             }
         }
         state.rehideRunnable = runnable

@@ -2,7 +2,6 @@ package com.shoki.launcher
 
 import android.app.Dialog
 import android.app.KeyguardManager
-import android.app.role.RoleManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
@@ -11,6 +10,7 @@ import android.graphics.drawable.ColorDrawable
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.SystemClock
 import android.provider.Settings
 import android.text.Editable
 import android.text.TextWatcher
@@ -39,6 +39,7 @@ import com.shoki.launcher.databinding.DialogShokiProBinding
 import com.shoki.launcher.service.AppLimitMonitorService
 import com.shoki.launcher.ui.AppLimitDialogHelper
 import com.shoki.launcher.ui.AppListAdapter
+import com.shoki.launcher.ui.HomeRoleHelper
 import com.shoki.launcher.ui.InsetsUtils
 
 /**
@@ -53,6 +54,22 @@ class SettingsActivity : AppCompatActivity() {
     private var currentAppliedTheme: String = ""
     private var isBindingUiState = false
     private var activeProDialog: Dialog? = null
+    private var defaultHomeRequestSentAt = 0L
+
+    private val defaultHomeRoleLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) {
+        if (HomeRoleHelper.isDefaultHome(this)) {
+            Toast.makeText(this, "Shoki is now your default launcher", Toast.LENGTH_SHORT).show()
+            updateUiState()
+        } else {
+            val elapsed = SystemClock.elapsedRealtime() - defaultHomeRequestSentAt
+            if (defaultHomeRequestSentAt > 0L && elapsed < 250L) {
+                HomeRoleHelper.openSystemHomeSettings(this)
+            }
+        }
+        defaultHomeRequestSentAt = 0L
+    }
 
     private val hiddenAppsAuthLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -416,6 +433,11 @@ class SettingsActivity : AppCompatActivity() {
             }
 
             binding.tvHomeSlotsSummary.text = getString(R.string.pref_home_slots_count_summary, prefs.homeSlotsCount)
+            binding.tvDefaultLauncherSummary.text = if (HomeRoleHelper.isDefaultHome(this)) {
+                "Active — Shoki is your default home screen"
+            } else {
+                "Not set as default — Tap to switch"
+            }
 
             binding.tvThemeSummary.text = if (!prefs.isProUser) {
                 getString(R.string.pref_theme_dark)
@@ -520,29 +542,13 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     private fun openDefaultLauncherSettings() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            val roleManager = getSystemService(Context.ROLE_SERVICE) as? RoleManager
-            if (roleManager != null && roleManager.isRoleAvailable(RoleManager.ROLE_HOME)) {
-                if (!roleManager.isRoleHeld(RoleManager.ROLE_HOME)) {
-                    val intent = roleManager.createRequestRoleIntent(RoleManager.ROLE_HOME)
-                    startActivity(intent)
-                    return
-                } else {
-                    Toast.makeText(this, "Shoki is already your default launcher", Toast.LENGTH_SHORT).show()
-                    return
-                }
-            }
+        if (HomeRoleHelper.isDefaultHome(this)) {
+            HomeRoleHelper.openSystemHomeSettings(this)
+            return
         }
-
-        // Fallback to Settings.ACTION_HOME_SETTINGS
-        try {
-            startActivity(Intent(Settings.ACTION_HOME_SETTINGS))
-        } catch (e: Exception) {
-            try {
-                startActivity(Intent(Settings.ACTION_SETTINGS))
-            } catch (e2: Exception) {
-                Toast.makeText(this, "Unable to open Home Settings", Toast.LENGTH_SHORT).show()
-            }
+        defaultHomeRequestSentAt = SystemClock.elapsedRealtime()
+        if (!HomeRoleHelper.requestDefaultHome(this, defaultHomeRoleLauncher)) {
+            defaultHomeRequestSentAt = 0L
         }
     }
 

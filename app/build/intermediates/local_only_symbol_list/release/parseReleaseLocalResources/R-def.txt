@@ -172,6 +172,7 @@ id tvDailyIntentDialogSubtitle
 id tvDailyIntentDialogTitle
 id tvDailyIntentEmptyIcon
 id tvDailyIntentEmptyText
+id tvDefaultLauncherSummary
 id tvDialogProBadge
 id tvDuolingoStreak
 id tvDuolingoStreakSummary

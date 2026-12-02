@@ -144,6 +144,9 @@ public final class ActivitySettingsBinding implements ViewBinding {
   public final TextView tvAppLimitsSummary;
 
   @NonNull
+  public final TextView tvDefaultLauncherSummary;
+
+  @NonNull
   public final TextView tvDuolingoStreakSummary;
 
   @NonNull
@@ -206,13 +209,14 @@ public final class ActivitySettingsBinding implements ViewBinding {
       @NonNull SwitchCompat switchDuolingoWidget, @NonNull SwitchCompat switchHideStatusBar,
       @NonNull SwitchCompat switchMindfulDelay, @NonNull SwitchCompat switchScreenTimeGlance,
       @NonNull TextView tvAppAlignmentSummary, @NonNull TextView tvAppLimitsSummary,
-      @NonNull TextView tvDuolingoStreakSummary, @NonNull TextView tvHiddenAppsSummary,
-      @NonNull TextView tvHomeSlotsSummary, @NonNull TextView tvMindfulAppsSummary,
-      @NonNull TextView tvMindfulDurationSummary, @NonNull TextView tvProBadge,
-      @NonNull TextView tvProSubtitle, @NonNull TextView tvSettingsTitle,
-      @NonNull TextView tvShortcutBottomLeft, @NonNull TextView tvShortcutBottomRight,
-      @NonNull TextView tvShortcutSwipeLeft, @NonNull TextView tvShortcutSwipeRight,
-      @NonNull TextView tvTextSizeSummary, @NonNull TextView tvThemeSummary) {
+      @NonNull TextView tvDefaultLauncherSummary, @NonNull TextView tvDuolingoStreakSummary,
+      @NonNull TextView tvHiddenAppsSummary, @NonNull TextView tvHomeSlotsSummary,
+      @NonNull TextView tvMindfulAppsSummary, @NonNull TextView tvMindfulDurationSummary,
+      @NonNull TextView tvProBadge, @NonNull TextView tvProSubtitle,
+      @NonNull TextView tvSettingsTitle, @NonNull TextView tvShortcutBottomLeft,
+      @NonNull TextView tvShortcutBottomRight, @NonNull TextView tvShortcutSwipeLeft,
+      @NonNull TextView tvShortcutSwipeRight, @NonNull TextView tvTextSizeSummary,
+      @NonNull TextView tvThemeSummary) {
     this.rootView = rootView;
     this.btnBack = btnBack;
     this.cardShokiPro = cardShokiPro;
@@ -255,6 +259,7 @@ public final class ActivitySettingsBinding implements ViewBinding {
     this.switchScreenTimeGlance = switchScreenTimeGlance;
     this.tvAppAlignmentSummary = tvAppAlignmentSummary;
     this.tvAppLimitsSummary = tvAppLimitsSummary;
+    this.tvDefaultLauncherSummary = tvDefaultLauncherSummary;
     this.tvDuolingoStreakSummary = tvDuolingoStreakSummary;
     this.tvHiddenAppsSummary = tvHiddenAppsSummary;
     this.tvHomeSlotsSummary = tvHomeSlotsSummary;
@@ -540,6 +545,12 @@ public final class ActivitySettingsBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.tvDefaultLauncherSummary;
+      TextView tvDefaultLauncherSummary = ViewBindings.findChildViewById(rootView, id);
+      if (tvDefaultLauncherSummary == null) {
+        break missingId;
+      }
+
       id = R.id.tvDuolingoStreakSummary;
       TextView tvDuolingoStreakSummary = ViewBindings.findChildViewById(rootView, id);
       if (tvDuolingoStreakSummary == null) {
@@ -634,10 +645,10 @@ public final class ActivitySettingsBinding implements ViewBinding {
           settingsHeader, settingsRoot, switchAutoKeyboard, switchAutoLaunch, switchBiometricLock,
           switchCalendarWidget, switchDailyIntent, switchDuolingoWidget, switchHideStatusBar,
           switchMindfulDelay, switchScreenTimeGlance, tvAppAlignmentSummary, tvAppLimitsSummary,
-          tvDuolingoStreakSummary, tvHiddenAppsSummary, tvHomeSlotsSummary, tvMindfulAppsSummary,
-          tvMindfulDurationSummary, tvProBadge, tvProSubtitle, tvSettingsTitle,
-          tvShortcutBottomLeft, tvShortcutBottomRight, tvShortcutSwipeLeft, tvShortcutSwipeRight,
-          tvTextSizeSummary, tvThemeSummary);
+          tvDefaultLauncherSummary, tvDuolingoStreakSummary, tvHiddenAppsSummary,
+          tvHomeSlotsSummary, tvMindfulAppsSummary, tvMindfulDurationSummary, tvProBadge,
+          tvProSubtitle, tvSettingsTitle, tvShortcutBottomLeft, tvShortcutBottomRight,
+          tvShortcutSwipeLeft, tvShortcutSwipeRight, tvTextSizeSummary, tvThemeSummary);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

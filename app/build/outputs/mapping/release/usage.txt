@@ -9755,7 +9755,7 @@ com.shoki.launcher.databinding.ItemHomeSlotBinding:
     public synthetic bridge android.view.View getRoot()
 com.shoki.launcher.service.AppLimitMonitorService$Companion:
     public final void onAccessibilityPackageEntered(java.lang.String)
-    private static final void onAccessibilityPackageEntered$lambda$4(com.shoki.launcher.service.AppLimitMonitorService,java.lang.String)
+    private static final void onAccessibilityPackageEntered$lambda$5(com.shoki.launcher.service.AppLimitMonitorService,java.lang.String)
 com.shoki.launcher.service.AppLimitMonitorService:
     private static final java.lang.String ACTION_APP_LAUNCHED
     private static final java.lang.String ACTION_LAUNCHER_RESUMED
@@ -9763,7 +9763,9 @@ com.shoki.launcher.service.AppLimitMonitorService:
     private static final java.lang.String CHANNEL_ID
     private static final java.lang.String EXTRA_PACKAGE_NAME
     private static final int NOTIFICATION_ID
-    private static final long POLL_INTERVAL_MS
+    private static final long POLL_ACTIVE_LIMITED_MS
+    private static final long POLL_HOME_FOREGROUND_MS
+    private static final long POLL_IDLE_OTHER_MS
     public static final synthetic boolean access$isTransientOverlayPackage(com.shoki.launcher.service.AppLimitMonitorService,java.lang.String)
 com.shoki.launcher.service.DuolingoNotificationListener:
     public static final java.lang.String ACTION_DUOLINGO_UPDATED
@@ -22258,6 +22260,8 @@ com.shoki.launcher.HiddenAppsActivity:
 com.shoki.launcher.MainActivity$Companion
 com.shoki.launcher.MainActivity$handleSwipeDownNotifications$1:
     public final java.lang.Boolean invoke()
+com.shoki.launcher.MainActivity$launchApp$1:
+    public final void invoke$1()
 com.shoki.launcher.MainActivity$loadTodayCalendarEvents$1:
     public final void invoke$1()
 com.shoki.launcher.MainActivity$onCreate$1:
@@ -22296,8 +22300,10 @@ com.shoki.launcher.MainActivity:
     public static void applyCustomTheme()
     public static void handleCustomShortcut()
     public static void handleSwipeDownNotifications()
+    public static void maybePromptDefaultHomeOnFirstLaunch()
     public static synthetic void openGoogleCalendarApp$default(com.shoki.launcher.MainActivity)
     public static void renderCalendarEvents()
+    public static void scheduleDeferredResumeRefresh()
     public static void setupCalendarWidget()
     public static void setupDailyIntent()
     public static void setupDuolingoWidget()
@@ -22417,10 +22423,8 @@ com.shoki.launcher.service.AppLimitMonitorService:
     static void <clinit>()
     public static void createNotificationChannel()
     public static void enforceLockout()
-    public static void evaluateCurrentForeground()
     public static java.lang.String resolveAppLabel()
     public static int resolveOverlayThemeRes()
-    public final void scheduleNextPoll(long)
     public static void showLockoutOverlay()
     public static void silentlyPauseMediaAudio()
     public final void stopPolling()
@@ -22460,17 +22464,28 @@ com.shoki.launcher.ui.HiddenAppsAdapter:
     public static void onBindViewHolder$2()
     public static com.shoki.launcher.ui.HiddenAppsAdapter$HiddenAppViewHolder onCreateViewHolder()
     public static void submitList()
+com.shoki.launcher.ui.HomeRoleHelper:
+    public static final com.shoki.launcher.ui.HomeRoleHelper INSTANCE
+    static void <clinit>()
 com.shoki.launcher.ui.InsetsUtils$GuardState:
     public static long getAllowTemporaryUntilMs()
+    public static boolean getBehaviorConfigured()
     public static boolean getInstalled()
+    public static java.lang.Boolean getLastHideStatusBar()
+    public static java.lang.Boolean getLastLightBg()
     public static java.lang.Runnable getRehideRunnable()
     public static kotlin.jvm.functions.Function0 getShouldHideStatusBar()
     public static boolean getWasImeVisible()
     public static void setAllowTemporaryUntilMs()
+    public static void setBehaviorConfigured()
     public static void setInstalled()
+    public static void setLastHideStatusBar()
+    public static void setLastLightBg()
     public static void setRehideRunnable()
     public static void setShouldHideStatusBar()
     public static void setWasImeVisible()
+com.shoki.launcher.ui.InsetsUtils$applyStatusBarBehavior$state$1:
+    public final java.lang.Boolean invoke()
 com.shoki.launcher.ui.InsetsUtils:
     public static final com.shoki.launcher.ui.InsetsUtils INSTANCE
     public static void applySystemWindowInsets()
@@ -22547,6 +22562,7 @@ kotlin.collections.IntIterator
 kotlin.collections.MapsKt
 kotlin.collections.MapsKt__MapsKt:
     public static java.util.Map emptyMap()
+    public static java.util.LinkedHashMap toMutableMap(java.util.Map)
 kotlin.collections.MapsKt___MapsJvmKt
 kotlin.collections.MapsKt___MapsKt
 kotlin.collections.SetsKt

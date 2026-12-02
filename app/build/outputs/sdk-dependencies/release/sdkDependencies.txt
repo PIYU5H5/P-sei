@@ -578,23 +578,11 @@ library {
 library {
   maven_library {
     groupId: "com.android.billingclient"
-    artifactId: "billing-ktx"
-    version: "7.1.1"
-  }
-  digests {
-    sha256: "Y\030\316\250^\f#\347w\222\024bD-\246\350\341q\034bnC=X/\020J\334=\024 5"
-  }
-  repo_index {
-  }
-}
-library {
-  maven_library {
-    groupId: "com.android.billingclient"
     artifactId: "billing"
-    version: "7.1.1"
+    version: "8.0.0"
   }
   digests {
-    sha256: "\254\0352\372\000w\301\032\322b\335\004\215\336C&\037\303\005\220@\361R\005\215!\311F\003\271e\005"
+    sha256: "v\263\331,0\322\325\350\322%\231\370\331\306\324l\332\003\0374w\374\337\'2\376\032\210t\214Ou"
   }
   repo_index {
   }
@@ -1036,83 +1024,77 @@ library_dependencies {
 }
 library_dependencies {
   library_index: 48
+  library_dep_index: 21
   library_dep_index: 49
-  library_dep_index: 3
-  library_dep_index: 27
+  library_dep_index: 50
+  library_dep_index: 51
+  library_dep_index: 56
+  library_dep_index: 57
+  library_dep_index: 59
+  library_dep_index: 58
 }
 library_dependencies {
   library_index: 49
-  library_dep_index: 21
-  library_dep_index: 50
-  library_dep_index: 51
-  library_dep_index: 52
-  library_dep_index: 57
-  library_dep_index: 58
-  library_dep_index: 60
-  library_dep_index: 59
+  library_dep_index: 1
 }
 library_dependencies {
   library_index: 50
   library_dep_index: 1
+  library_dep_index: 49
+  library_dep_index: 51
+  library_dep_index: 52
+  library_dep_index: 55
 }
 library_dependencies {
   library_index: 51
   library_dep_index: 1
-  library_dep_index: 50
+  library_dep_index: 49
   library_dep_index: 52
   library_dep_index: 53
-  library_dep_index: 56
+  library_dep_index: 54
 }
 library_dependencies {
   library_index: 52
   library_dep_index: 1
-  library_dep_index: 50
-  library_dep_index: 53
-  library_dep_index: 54
-  library_dep_index: 55
 }
 library_dependencies {
   library_index: 53
   library_dep_index: 1
+  library_dep_index: 52
 }
 library_dependencies {
-  library_index: 54
+  library_index: 55
   library_dep_index: 1
-  library_dep_index: 53
+  library_dep_index: 52
 }
 library_dependencies {
   library_index: 56
-  library_dep_index: 1
-  library_dep_index: 53
+  library_dep_index: 11
+  library_dep_index: 9
+  library_dep_index: 41
+  library_dep_index: 57
+  library_dep_index: 58
 }
 library_dependencies {
   library_index: 57
   library_dep_index: 11
   library_dep_index: 9
   library_dep_index: 41
-  library_dep_index: 58
-  library_dep_index: 59
 }
 library_dependencies {
   library_index: 58
-  library_dep_index: 11
-  library_dep_index: 9
-  library_dep_index: 41
+  library_dep_index: 57
 }
 library_dependencies {
   library_index: 59
+  library_dep_index: 56
+  library_dep_index: 57
+  library_dep_index: 60
   library_dep_index: 58
 }
 library_dependencies {
   library_index: 60
   library_dep_index: 57
-  library_dep_index: 58
-  library_dep_index: 61
-  library_dep_index: 59
-}
-library_dependencies {
-  library_index: 61
-  library_dep_index: 58
 }
 module_dependencies {
   module_name: "base"

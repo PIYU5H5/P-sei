@@ -812,6 +812,7 @@ id btnBack
 id btnBackHidden
 id btnBottomLeft
 id btnBottomRight
+id btnCancelBugReport
 id btnCancelDailyIntent
 id btnCancelDuolingo
 id btnCancelMindful
@@ -836,6 +837,7 @@ id btnRestorePurchases
 id btnSaveDailyIntent
 id btnSaveDuolingo
 id btnSaveRename
+id btnSendBugReport
 id btnSettings
 id btnSnoozeEmergency
 id btnStepAway
@@ -866,6 +868,8 @@ id drawerContainer
 id edit_query
 id edit_text_id
 id end
+id etBugDescription
+id etBugSteps
 id etDailyIntent1
 id etDailyIntent2
 id etDailyIntent3
@@ -938,10 +942,12 @@ id right_side
 id rootLayout
 id rowAppAlignment
 id rowAppLimits
+id rowAttachDeviceInfo
 id rowAutoKeyboard
 id rowAutoLaunch
 id rowAutoSyncAccess
 id rowBiometricLock
+id rowBugArea
 id rowCalendarWidget
 id rowDailyFocus
 id rowDailyIntent
@@ -956,6 +962,7 @@ id rowMindfulApps
 id rowMindfulDelay
 id rowMindfulDuration
 id rowPracticedToday
+id rowReportBug
 id rowScreenTimeGlance
 id rowShortcutBottomLeft
 id rowShortcutBottomRight
@@ -1000,6 +1007,7 @@ id src_over
 id standard
 id submenuarrow
 id submit_area
+id switchAttachDeviceInfo
 id switchAutoKeyboard
 id switchAutoLaunch
 id switchBiometricLock
@@ -1038,7 +1046,9 @@ id tvActionAppTitle
 id tvAppAlignmentSummary
 id tvAppLimitsSummary
 id tvAppName
+id tvAppVersionFooter
 id tvBreathPhase
+id tvBugAreaValue
 id tvDailyIntentDialogSubtitle
 id tvDailyIntentDialogTitle
 id tvDailyIntentEmptyIcon
@@ -1142,6 +1152,7 @@ layout activity_settings
 layout custom_dialog
 layout dialog_app_actions
 layout dialog_app_picker
+layout dialog_bug_report
 layout dialog_daily_intent
 layout dialog_duolingo_edit
 layout dialog_gentle_lockout
@@ -1205,6 +1216,16 @@ string all_day
 string androidx_startup
 string app_hidden_toast
 string app_name
+string bug_report_area_label
+string bug_report_attach_device
+string bug_report_attach_device_summary
+string bug_report_dialog_subtitle
+string bug_report_dialog_title
+string bug_report_email
+string bug_report_empty_error
+string bug_report_hint
+string bug_report_send
+string bug_report_steps_hint
 string calendar_permission_denied
 string call_notification_answer_action
 string call_notification_answer_video_action
@@ -1270,6 +1291,7 @@ string pref_auto_launch_summary
 string pref_category_drawer
 string pref_category_general
 string pref_category_gestures
+string pref_category_support
 string pref_category_system
 string pref_category_widgets
 string pref_default_launcher
@@ -1280,6 +1302,8 @@ string pref_home_slots_count
 string pref_home_slots_count_summary
 string pref_manage_hidden
 string pref_manage_hidden_summary
+string pref_report_bug
+string pref_report_bug_summary
 string pref_shortcut_bottom_left
 string pref_shortcut_bottom_right
 string pref_shortcut_swipe_left
@@ -1723,4 +1747,6 @@ styleable Toolbar android_gravity android_minHeight buttonGravity collapseConten
 styleable View android_theme android_focusable paddingEnd paddingStart theme
 styleable ViewBackgroundHelper android_background backgroundTint backgroundTintMode
 styleable ViewStubCompat android_id android_layout android_inflatedId
+xml backup_rules
 xml com_android_billingclient_phenotype
+xml data_extraction_rules

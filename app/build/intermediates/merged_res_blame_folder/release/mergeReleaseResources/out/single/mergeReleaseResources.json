@@ -157,7 +157,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/xml_com_android_billingclient_phenotype.xml.flat",
-        "source": "com.shoki.launcher.app-billing-7.1.1-4:/xml/com_android_billingclient_phenotype.xml"
+        "source": "com.shoki.launcher.app-billing-8.0.0-6:/xml/com_android_billingclient_phenotype.xml"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/color_common_google_signin_btn_text_light.xml.flat",
@@ -673,7 +673,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/raw_com_android_billingclient_registration_info.binarypb.flat",
-        "source": "com.shoki.launcher.app-billing-7.1.1-4:/raw/com_android_billingclient_registration_info.binarypb"
+        "source": "com.shoki.launcher.app-billing-8.0.0-6:/raw/com_android_billingclient_registration_info.binarypb"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/layout_abc_action_mode_bar.xml.flat",
@@ -1053,7 +1053,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/raw_com_android_billingclient_heterodyne_info.flat",
-        "source": "com.shoki.launcher.app-billing-7.1.1-4:/raw/com_android_billingclient_heterodyne_info"
+        "source": "com.shoki.launcher.app-billing-8.0.0-6:/raw/com_android_billingclient_heterodyne_info"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xxhdpi-v4_abc_scrubber_control_to_pressed_mtrl_005.png.flat",
@@ -1066,6 +1066,10 @@
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xhdpi-v4_abc_scrubber_primary_mtrl_alpha.9.png.flat",
         "source": "com.shoki.launcher.app-appcompat-1.6.1-11:/drawable-xhdpi-v4/abc_scrubber_primary_mtrl_alpha.9.png"
+    },
+    {
+        "merged": "com.shoki.launcher.app-release-26:/xml_backup_rules.xml.flat",
+        "source": "com.shoki.launcher.app-main-27:/xml/backup_rules.xml"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-ldrtl-hdpi-v17_abc_spinner_mtrl_am_alpha.9.png.flat",
@@ -1556,6 +1560,10 @@
         "source": "com.shoki.launcher.app-fragment-1.3.6-9:/animator/fragment_close_exit.xml"
     },
     {
+        "merged": "com.shoki.launcher.app-release-26:/layout_dialog_bug_report.xml.flat",
+        "source": "com.shoki.launcher.app-main-27:/layout/dialog_bug_report.xml"
+    },
+    {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xxxhdpi-v4_abc_btn_switch_to_on_mtrl_00001.9.png.flat",
         "source": "com.shoki.launcher.app-appcompat-1.6.1-11:/drawable-xxxhdpi-v4/abc_btn_switch_to_on_mtrl_00001.9.png"
     },
@@ -1854,6 +1862,10 @@
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-watch-v20_abc_dialog_material_background.xml.flat",
         "source": "com.shoki.launcher.app-appcompat-1.6.1-11:/drawable-watch-v20/abc_dialog_material_background.xml"
+    },
+    {
+        "merged": "com.shoki.launcher.app-release-26:/xml_data_extraction_rules.xml.flat",
+        "source": "com.shoki.launcher.app-main-27:/xml/data_extraction_rules.xml"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xxxhdpi-v4_ic_call_decline.png.flat",

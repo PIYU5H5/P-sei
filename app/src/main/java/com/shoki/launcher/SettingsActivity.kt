@@ -39,6 +39,7 @@ import com.shoki.launcher.databinding.DialogShokiProBinding
 import com.shoki.launcher.service.AppLimitMonitorService
 import com.shoki.launcher.ui.AppLimitDialogHelper
 import com.shoki.launcher.ui.AppListAdapter
+import com.shoki.launcher.ui.BugReportHelper
 import com.shoki.launcher.ui.HomeRoleHelper
 import com.shoki.launcher.ui.InsetsUtils
 
@@ -54,6 +55,7 @@ class SettingsActivity : AppCompatActivity() {
     private var currentAppliedTheme: String = ""
     private var isBindingUiState = false
     private var activeProDialog: Dialog? = null
+    private var activeBugDialog: Dialog? = null
     private var defaultHomeRequestSentAt = 0L
 
     private val defaultHomeRoleLauncher = registerForActivityResult(
@@ -130,6 +132,8 @@ class SettingsActivity : AppCompatActivity() {
         super.onDestroy()
         activeProDialog?.dismiss()
         activeProDialog = null
+        activeBugDialog?.dismiss()
+        activeBugDialog = null
     }
 
     private fun setupInsets() {
@@ -416,6 +420,14 @@ class SettingsActivity : AppCompatActivity() {
         binding.rowStabilityHelp.setOnClickListener {
             showStabilityHelpDialog()
         }
+
+        // Bug Report Form
+        binding.rowReportBug.setOnClickListener {
+            if (activeBugDialog?.isShowing == true) return@setOnClickListener
+            activeBugDialog = BugReportHelper.showBugReportDialog(this, prefs.hideStatusBar) {
+                activeBugDialog = null
+            }
+        }
     }
 
     private fun updateUiState() {
@@ -438,6 +450,7 @@ class SettingsActivity : AppCompatActivity() {
             } else {
                 "Not set as default — Tap to switch"
             }
+            binding.tvAppVersionFooter.text = "Shoki v${BugReportHelper.getAppVersionName(this)}"
 
             binding.tvThemeSummary.text = if (!prefs.isProUser) {
                 getString(R.string.pref_theme_dark)

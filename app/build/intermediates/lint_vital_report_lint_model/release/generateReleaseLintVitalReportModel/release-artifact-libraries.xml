@@ -26,23 +26,10 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
-      name="com.android.billingclient:billing-ktx:7.1.1@aar"
-      jars="C:\Users\PIYUSH\.gradle\caches\8.9\transforms\4c6ee9b4a727d9aaadd86b97d811eb80\transformed\billing-ktx-7.1.1\jars\classes.jar"
-      resolved="com.android.billingclient:billing-ktx:7.1.1"
-      folder="C:\Users\PIYUSH\.gradle\caches\8.9\transforms\4c6ee9b4a727d9aaadd86b97d811eb80\transformed\billing-ktx-7.1.1"
-      manifest="AndroidManifest.xml"
-      resFolder="res"
-      assetsFolder="assets"
-      lintJar="lint.jar"
-      publicResources="public.txt"
-      symbolFile="R.txt"
-      externalAnnotations="annotations.zip"
-      proguardRules="proguard.txt"/>
-  <library
-      name="com.android.billingclient:billing:7.1.1@aar"
-      jars="C:\Users\PIYUSH\.gradle\caches\8.9\transforms\359c740640f0fa115a142ee1ae0eaf47\transformed\billing-7.1.1\jars\classes.jar"
-      resolved="com.android.billingclient:billing:7.1.1"
-      folder="C:\Users\PIYUSH\.gradle\caches\8.9\transforms\359c740640f0fa115a142ee1ae0eaf47\transformed\billing-7.1.1"
+      name="com.android.billingclient:billing:8.0.0@aar"
+      jars="C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\jars\classes.jar"
+      resolved="com.android.billingclient:billing:8.0.0"
+      folder="C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -312,6 +299,45 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
+      name="com.google.android.datatransport:transport-backend-cct:3.1.8@aar"
+      jars="C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8\jars\classes.jar"
+      resolved="com.google.android.datatransport:transport-backend-cct:3.1.8"
+      folder="C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.android.datatransport:transport-runtime:3.1.8@aar"
+      jars="C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7ee4ed9aa2dcb8f1802f1f82a08da8e3\transformed\transport-runtime-3.1.8\jars\classes.jar"
+      resolved="com.google.android.datatransport:transport-runtime:3.1.8"
+      folder="C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7ee4ed9aa2dcb8f1802f1f82a08da8e3\transformed\transport-runtime-3.1.8"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.android.datatransport:transport-api:3.0.0@aar"
+      jars="C:\Users\PIYUSH\.gradle\caches\8.9\transforms\e3e401ac406dc439b2080813bf1e0f7b\transformed\transport-api-3.0.0\jars\classes.jar"
+      resolved="com.google.android.datatransport:transport-api:3.0.0"
+      folder="C:\Users\PIYUSH\.gradle\caches\8.9\transforms\e3e401ac406dc439b2080813bf1e0f7b\transformed\transport-api-3.0.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
       name="androidx.lifecycle:lifecycle-runtime:2.5.1@aar"
       jars="C:\Users\PIYUSH\.gradle\caches\8.9\transforms\057ce2e3f6db9b33461bb40c181b302c\transformed\lifecycle-runtime-2.5.1\jars\classes.jar"
       resolved="androidx.lifecycle:lifecycle-runtime:2.5.1"
@@ -355,10 +381,10 @@
       jars="C:\Users\PIYUSH\.gradle\caches\modules-2\files-2.1\androidx.collection\collection\1.1.0\1f27220b47669781457de0d600849a5de0e89909\collection-1.1.0.jar"
       resolved="androidx.collection:collection:1.1.0"/>
   <library
-      name="com.google.android.datatransport:transport-backend-cct:3.1.8@aar"
-      jars="C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8\jars\classes.jar"
-      resolved="com.google.android.datatransport:transport-backend-cct:3.1.8"
-      folder="C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8"
+      name="com.google.firebase:firebase-encoders-json:18.0.0@aar"
+      jars="C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9a3814fb059a23fe052da37bcbe1d966\transformed\firebase-encoders-json-18.0.0\jars\classes.jar"
+      resolved="com.google.firebase:firebase-encoders-json:18.0.0"
+      folder="C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9a3814fb059a23fe052da37bcbe1d966\transformed\firebase-encoders-json-18.0.0"
       manifest="AndroidManifest.xml"
       resFolder="res"
       assetsFolder="assets"
@@ -368,31 +394,13 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
-      name="com.google.android.datatransport:transport-runtime:3.1.8@aar"
-      jars="C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7ee4ed9aa2dcb8f1802f1f82a08da8e3\transformed\transport-runtime-3.1.8\jars\classes.jar"
-      resolved="com.google.android.datatransport:transport-runtime:3.1.8"
-      folder="C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7ee4ed9aa2dcb8f1802f1f82a08da8e3\transformed\transport-runtime-3.1.8"
-      manifest="AndroidManifest.xml"
-      resFolder="res"
-      assetsFolder="assets"
-      lintJar="lint.jar"
-      publicResources="public.txt"
-      symbolFile="R.txt"
-      externalAnnotations="annotations.zip"
-      proguardRules="proguard.txt"/>
+      name="com.google.firebase:firebase-encoders-proto:16.0.0@jar"
+      jars="C:\Users\PIYUSH\.gradle\caches\modules-2\files-2.1\com.google.firebase\firebase-encoders-proto\16.0.0\a42d5fd83b96ae7b73a8617d29c94703e18c9992\firebase-encoders-proto-16.0.0.jar"
+      resolved="com.google.firebase:firebase-encoders-proto:16.0.0"/>
   <library
-      name="com.google.android.datatransport:transport-api:3.0.0@aar"
-      jars="C:\Users\PIYUSH\.gradle\caches\8.9\transforms\e3e401ac406dc439b2080813bf1e0f7b\transformed\transport-api-3.0.0\jars\classes.jar"
-      resolved="com.google.android.datatransport:transport-api:3.0.0"
-      folder="C:\Users\PIYUSH\.gradle\caches\8.9\transforms\e3e401ac406dc439b2080813bf1e0f7b\transformed\transport-api-3.0.0"
-      manifest="AndroidManifest.xml"
-      resFolder="res"
-      assetsFolder="assets"
-      lintJar="lint.jar"
-      publicResources="public.txt"
-      symbolFile="R.txt"
-      externalAnnotations="annotations.zip"
-      proguardRules="proguard.txt"/>
+      name="com.google.firebase:firebase-encoders:17.0.0@jar"
+      jars="C:\Users\PIYUSH\.gradle\caches\modules-2\files-2.1\com.google.firebase\firebase-encoders\17.0.0\26f52dc549c42575b155f8c720e84059ee600a85\firebase-encoders-17.0.0.jar"
+      resolved="com.google.firebase:firebase-encoders:17.0.0"/>
   <library
       name="androidx.lifecycle:lifecycle-livedata:2.0.0@aar"
       jars="C:\Users\PIYUSH\.gradle\caches\8.9\transforms\6588d8c0c8f50875b4fdd19b103b51b5\transformed\lifecycle-livedata-2.0.0\jars\classes.jar"
@@ -454,27 +462,6 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
-      name="com.google.firebase:firebase-encoders-json:18.0.0@aar"
-      jars="C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9a3814fb059a23fe052da37bcbe1d966\transformed\firebase-encoders-json-18.0.0\jars\classes.jar"
-      resolved="com.google.firebase:firebase-encoders-json:18.0.0"
-      folder="C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9a3814fb059a23fe052da37bcbe1d966\transformed\firebase-encoders-json-18.0.0"
-      manifest="AndroidManifest.xml"
-      resFolder="res"
-      assetsFolder="assets"
-      lintJar="lint.jar"
-      publicResources="public.txt"
-      symbolFile="R.txt"
-      externalAnnotations="annotations.zip"
-      proguardRules="proguard.txt"/>
-  <library
-      name="com.google.firebase:firebase-encoders-proto:16.0.0@jar"
-      jars="C:\Users\PIYUSH\.gradle\caches\modules-2\files-2.1\com.google.firebase\firebase-encoders-proto\16.0.0\a42d5fd83b96ae7b73a8617d29c94703e18c9992\firebase-encoders-proto-16.0.0.jar"
-      resolved="com.google.firebase:firebase-encoders-proto:16.0.0"/>
-  <library
-      name="com.google.firebase:firebase-encoders:17.0.0@jar"
-      jars="C:\Users\PIYUSH\.gradle\caches\modules-2\files-2.1\com.google.firebase\firebase-encoders\17.0.0\26f52dc549c42575b155f8c720e84059ee600a85\firebase-encoders-17.0.0.jar"
-      resolved="com.google.firebase:firebase-encoders:17.0.0"/>
-  <library
       name="androidx.annotation:annotation-jvm:1.6.0@jar"
       jars="C:\Users\PIYUSH\.gradle\caches\modules-2\files-2.1\androidx.annotation\annotation-jvm\1.6.0\a7257339a052df0f91433cf9651231bbb802b502\annotation-jvm-1.6.0.jar"
       resolved="androidx.annotation:annotation-jvm:1.6.0"/>
@@ -492,13 +479,13 @@
       externalAnnotations="annotations.zip"
       proguardRules="proguard.txt"/>
   <library
-      name="org.jetbrains.kotlinx:kotlinx-coroutines-android:1.6.1@jar"
-      jars="C:\Users\PIYUSH\.gradle\caches\modules-2\files-2.1\org.jetbrains.kotlinx\kotlinx-coroutines-android\1.6.1\4e61fcdcc508cbaa37c4a284a50205d7c7767e37\kotlinx-coroutines-android-1.6.1.jar"
-      resolved="org.jetbrains.kotlinx:kotlinx-coroutines-android:1.6.1"/>
-  <library
       name="org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.6.1@jar"
       jars="C:\Users\PIYUSH\.gradle\caches\modules-2\files-2.1\org.jetbrains.kotlinx\kotlinx-coroutines-core-jvm\1.6.1\97fd74ccf54a863d221956ffcd21835e168e2aaa\kotlinx-coroutines-core-jvm-1.6.1.jar"
       resolved="org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.6.1"/>
+  <library
+      name="org.jetbrains.kotlinx:kotlinx-coroutines-android:1.6.1@jar"
+      jars="C:\Users\PIYUSH\.gradle\caches\modules-2\files-2.1\org.jetbrains.kotlinx\kotlinx-coroutines-android\1.6.1\4e61fcdcc508cbaa37c4a284a50205d7c7767e37\kotlinx-coroutines-android-1.6.1.jar"
+      resolved="org.jetbrains.kotlinx:kotlinx-coroutines-android:1.6.1"/>
   <library
       name="org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.0@jar"
       jars="C:\Users\PIYUSH\.gradle\caches\modules-2\files-2.1\org.jetbrains.kotlin\kotlin-stdlib-jdk8\1.8.0\ed04f49e186a116753ad70d34f0ac2925d1d8020\kotlin-stdlib-jdk8-1.8.0.jar"

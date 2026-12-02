@@ -10,6 +10,7 @@ import com.android.billingclient.api.BillingClient
 import com.android.billingclient.api.BillingClientStateListener
 import com.android.billingclient.api.BillingFlowParams
 import com.android.billingclient.api.BillingResult
+import com.android.billingclient.api.PendingPurchasesParams
 import com.android.billingclient.api.ProductDetails
 import com.android.billingclient.api.Purchase
 import com.android.billingclient.api.PurchasesUpdatedListener
@@ -18,20 +19,21 @@ import com.android.billingclient.api.QueryPurchasesParams
 import com.shoki.launcher.data.Prefs
 
 /**
- * Ultra-lightweight, zero-battery Google Play Billing Manager.
- * Handles Subscriptions (Monthly, Yearly) and Lifetime In-App Purchase.
- * Thread-safe, reactive, and compliant with Google Play Billing 7.x.
+ * Lightweight, zero-battery Google Play Billing 8.x Manager.
+ * Handles Subscriptions (Monthly, Yearly) and Lifetime In-App Purchase,
+ * acknowledges all purchases, handles PENDING UPI/cash flows cleanly,
+ * and re-syncs Pro entitlement expiration/revocation against Play ownership.
  */
 class BillingManager private constructor(private val context: Context) : PurchasesUpdatedListener {
 
     companion object {
         private const val TAG = "BillingManager"
 
-        // Subscription Plans (Google Play Console -> Subscriptions)
+        // Subscription Plans (Google Play Console -> Monetize -> Subscriptions)
         const val PRODUCT_MONTHLY = "shoki_pro_monthly"
         const val PRODUCT_YEARLY = "shoki_pro_yearly"
 
-        // One-time Lifetime In-App Purchase (Google Play Console -> In-app products)
+        // One-time Lifetime In-App Product (Google Play Console -> Monetize -> In-app products)
         const val PRODUCT_LIFETIME = "shoki_pro_lifetime"
 
         @Volatile
@@ -52,7 +54,12 @@ class BillingManager private constructor(private val context: Context) : Purchas
 
     private val billingClient: BillingClient = BillingClient.newBuilder(context)
         .setListener(this)
-        .enablePendingPurchases()
+        .enablePendingPurchases(
+            PendingPurchasesParams.newBuilder()
+                .enableOneTimeProducts()
+                .build()
+        )
+        .enableAutoServiceReconnection()
         .build()
 
     interface BillingCallback {
@@ -113,9 +120,9 @@ class BillingManager private constructor(private val context: Context) : Purchas
 
         billingClient.queryProductDetailsAsync(
             QueryProductDetailsParams.newBuilder().setProductList(subProducts).build()
-        ) { billingResult, productDetailsList ->
+        ) { billingResult, queryProductDetailsResult ->
             if (billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
-                for (details in productDetailsList) {
+                for (details in queryProductDetailsResult.productDetailsList) {
                     productDetailsMap[details.productId] = details
                 }
                 mainHandler.post { activeCallback?.onProductsLoaded(getFormattedPrices()) }
@@ -132,9 +139,9 @@ class BillingManager private constructor(private val context: Context) : Purchas
 
         billingClient.queryProductDetailsAsync(
             QueryProductDetailsParams.newBuilder().setProductList(inAppProducts).build()
-        ) { billingResult, productDetailsList ->
+        ) { billingResult, queryProductDetailsResult ->
             if (billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
-                for (details in productDetailsList) {
+                for (details in queryProductDetailsResult.productDetailsList) {
                     productDetailsMap[details.productId] = details
                 }
                 mainHandler.post { activeCallback?.onProductsLoaded(getFormattedPrices()) }
@@ -145,15 +152,16 @@ class BillingManager private constructor(private val context: Context) : Purchas
     fun getFormattedPrices(): Map<String, String> {
         val prices = mutableMapOf<String, String>()
 
-        // Fallback default pricing ($ plans as requested)
+        // Fallback pricing until Google Play Store returns live regional pricing
         prices[PRODUCT_MONTHLY] = "$0.99 / month"
         prices[PRODUCT_YEARLY] = "$4.99 / year"
         prices[PRODUCT_LIFETIME] = "$9.99 (lifetime)"
 
         for ((productId, details) in productDetailsMap) {
             if (details.productType == BillingClient.ProductType.SUBS) {
+                // Use last recurring pricing phase so any free-trial intro phase doesn't display "Free"
                 val pricingPhase = details.subscriptionOfferDetails?.firstOrNull()
-                    ?.pricingPhases?.pricingPhaseList?.firstOrNull()
+                    ?.pricingPhases?.pricingPhaseList?.lastOrNull()
                 if (pricingPhase != null) {
                     val price = pricingPhase.formattedPrice
                     prices[productId] = when (productId) {
@@ -187,7 +195,11 @@ class BillingManager private constructor(private val context: Context) : Purchas
         }
 
         val flowParams = if (details.productType == BillingClient.ProductType.SUBS) {
-            val offerToken = details.subscriptionOfferDetails?.firstOrNull()?.offerToken ?: ""
+            val offerToken = details.subscriptionOfferDetails?.firstOrNull()?.offerToken
+            if (offerToken.isNullOrEmpty()) {
+                activeCallback?.onPurchaseFailed("Subscription offer not configured on Google Play.")
+                return
+            }
             val productDetailsParamsList = listOf(
                 BillingFlowParams.ProductDetailsParams.newBuilder()
                     .setProductDetails(details)
@@ -216,10 +228,29 @@ class BillingManager private constructor(private val context: Context) : Purchas
 
     override fun onPurchasesUpdated(billingResult: BillingResult, purchases: List<Purchase>?) {
         if (billingResult.responseCode == BillingClient.BillingResponseCode.OK && purchases != null) {
+            var unlockedAny = false
+            var hasPending = false
+
             for (purchase in purchases) {
-                handlePurchase(purchase)
+                when (purchase.purchaseState) {
+                    Purchase.PurchaseState.PURCHASED -> {
+                        handlePurchase(purchase)
+                        unlockedAny = true
+                    }
+                    Purchase.PurchaseState.PENDING -> {
+                        hasPending = true
+                    }
+                }
             }
-            mainHandler.post { activeCallback?.onPurchaseSuccess() }
+
+            mainHandler.post {
+                when {
+                    unlockedAny -> activeCallback?.onPurchaseSuccess()
+                    hasPending -> activeCallback?.onPurchaseFailed(
+                        "Payment is pending confirmation. Shoki Pro will unlock automatically once approved."
+                    )
+                }
+            }
         } else if (billingResult.responseCode == BillingClient.BillingResponseCode.USER_CANCELED) {
             Log.d(TAG, "User canceled purchase")
         } else {
@@ -246,6 +277,7 @@ class BillingManager private constructor(private val context: Context) : Purchas
 
     fun queryActivePurchases(onComplete: ((Boolean) -> Unit)? = null) {
         if (!isConnected) {
+            startConnection()
             onComplete?.invoke(prefs.isProUser)
             return
         }
@@ -281,7 +313,12 @@ class BillingManager private constructor(private val context: Context) : Purchas
                     }
                 }
 
-                if (hasActivePro) {
+                // Sync expiration / refund accurately only when both Play queries succeeded cleanly
+                if (subResult.responseCode == BillingClient.BillingResponseCode.OK &&
+                    inAppResult.responseCode == BillingClient.BillingResponseCode.OK
+                ) {
+                    prefs.isProUser = hasActivePro || prefs.isVipUser
+                } else if (hasActivePro) {
                     prefs.isProUser = true
                 }
 

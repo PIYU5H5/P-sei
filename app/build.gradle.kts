@@ -1,6 +1,16 @@
+import java.io.FileInputStream
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
+}
+
+val keystorePropertiesFile = rootProject.file("keystore.properties")
+val keystoreProperties = Properties()
+val hasReleaseKeystore = keystorePropertiesFile.exists()
+if (hasReleaseKeystore) {
+    FileInputStream(keystorePropertiesFile).use { keystoreProperties.load(it) }
 }
 
 android {
@@ -17,6 +27,20 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        if (hasReleaseKeystore) {
+            create("release") {
+                val storePath = keystoreProperties.getProperty("storeFile")
+                if (!storePath.isNullOrBlank()) {
+                    storeFile = rootProject.file(storePath)
+                }
+                storePassword = keystoreProperties.getProperty("storePassword")
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
             // Hard constraint: enable R8 full mode shrinking and resource shrinking for sub-2MB APK
@@ -26,8 +50,12 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            // Use debug signing for release build so adb install works out-of-the-box
-            signingConfig = signingConfigs.getByName("debug")
+            // Uses release upload keystore when keystore.properties is configured; falls back to debug for local testing
+            signingConfig = if (hasReleaseKeystore) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
         }
         debug {
             isMinifyEnabled = false
@@ -69,8 +97,8 @@ dependencies {
     // 3. AndroidX RecyclerView for fast, recycled text app list with stable IDs
     implementation("androidx.recyclerview:recyclerview:1.3.2")
 
-    // 4. Google Play Billing Library (Official Android In-App Purchases & Subscriptions)
-    implementation("com.android.billingclient:billing-ktx:7.1.1")
+    // 4. Google Play Billing Library (8.0.0+ required by Google Play Store policy)
+    implementation("com.android.billingclient:billing:8.0.0")
 
     // NO Material Components library (com.google.android.material:material is intentionally omitted to stay sub-2MB)
     // NO Jetpack Compose

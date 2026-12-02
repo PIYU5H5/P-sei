@@ -26,6 +26,16 @@
     <string name="all_day">All day</string>
     <string name="app_hidden_toast">App hidden. Manage in Settings.</string>
     <string name="app_name">Shoki</string>
+    <string name="bug_report_area_label">Bug Area</string>
+    <string name="bug_report_attach_device">Include device &amp; app info</string>
+    <string name="bug_report_attach_device_summary">Phone model, Android version, app version, default home status</string>
+    <string name="bug_report_dialog_subtitle">Opens your email app with your report pre-filled.</string>
+    <string name="bug_report_dialog_title">Report a Bug</string>
+    <string name="bug_report_email" translatable="false">piyushtoop@gmail.com</string>
+    <string name="bug_report_empty_error">Please describe the bug before sending</string>
+    <string name="bug_report_hint">What happened? Include steps to reproduce if possible…</string>
+    <string name="bug_report_send">Send Mail</string>
+    <string name="bug_report_steps_hint">Expected vs actual behavior (optional)</string>
     <string name="calendar_permission_denied">Calendar permission is required to display your events</string>
     <string name="cancel">Cancel</string>
     <string name="clear_slot">Clear Slot</string>
@@ -66,6 +76,7 @@
     <string name="pref_category_drawer">App Drawer</string>
     <string name="pref_category_general">General</string>
     <string name="pref_category_gestures">Gestures &amp; Shortcuts</string>
+    <string name="pref_category_support">Feedback &amp; Bugs</string>
     <string name="pref_category_system">Device &amp; Battery Stability</string>
     <string name="pref_category_widgets">Widgets</string>
     <string name="pref_default_launcher">Set as Default Launcher</string>
@@ -76,6 +87,8 @@
     <string name="pref_home_slots_count_summary">Currently showing %d apps</string>
     <string name="pref_manage_hidden">Manage Hidden Apps</string>
     <string name="pref_manage_hidden_summary">%d apps currently hidden</string>
+    <string name="pref_report_bug">Report a Bug</string>
+    <string name="pref_report_bug_summary">Fill out an issue report and send it via email</string>
     <string name="pref_shortcut_bottom_left">Bottom-Left Shortcut</string>
     <string name="pref_shortcut_bottom_right">Bottom-Right Shortcut</string>
     <string name="pref_shortcut_swipe_left">Swipe Left Shortcut</string>

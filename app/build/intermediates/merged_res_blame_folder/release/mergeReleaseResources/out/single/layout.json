@@ -4,6 +4,10 @@
         "source": "com.shoki.launcher.app-main-27:/layout/dialog_gentle_lockout.xml"
     },
     {
+        "merged": "com.shoki.launcher.app-mergeReleaseResources-24:/layout/dialog_bug_report.xml",
+        "source": "com.shoki.launcher.app-main-27:/layout/dialog_bug_report.xml"
+    },
+    {
         "merged": "com.shoki.launcher.app-mergeReleaseResources-24:/layout/dialog_mindful_delay.xml",
         "source": "com.shoki.launcher.app-main-27:/layout/dialog_mindful_delay.xml"
     },

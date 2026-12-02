@@ -178,16 +178,7 @@
     public boolean isLayoutSuppressed();
 }
 # End of content from C:\Users\PIYUSH\.gradle\caches\8.9\transforms\67b50426c5384c86a31a3195a9288215\transformed\recyclerview-1.3.2\proguard.txt
-# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.9\transforms\4c6ee9b4a727d9aaadd86b97d811eb80\transformed\billing-ktx-7.1.1\proguard.txt
-# See https://discuss.gradle.org/t/meta-inf-version-duplicate-error-when-using-proguard/31380
--dontwarn module-info
-
--dontwarn java.lang.instrument.ClassFileTransformer
--dontwarn sun.misc.SignalHandler
--dontwarn java.lang.instrument.Instrumentation
--dontwarn sun.misc.Signal
-# End of content from C:\Users\PIYUSH\.gradle\caches\8.9\transforms\4c6ee9b4a727d9aaadd86b97d811eb80\transformed\billing-ktx-7.1.1\proguard.txt
-# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.9\transforms\359c740640f0fa115a142ee1ae0eaf47\transformed\billing-7.1.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\proguard.txt
 # Keep the AIDL interface
 -keep class com.android.vending.billing.** { *; }
 -keep class com.google.android.apps.play.billingtestcompanion.aidl.** { *; }
@@ -219,11 +210,11 @@
 # We keep all fields for every generated proto file as the runtime uses
 # reflection over them that ProGuard cannot detect. Without this keep
 # rule, fields may be removed that would cause runtime failures.
--keepclassmembers class * extends com.google.android.gms.internal.play_billing.zzhk {
+-keepclassmembers class * extends com.google.android.gms.internal.play_billing.zzfi {
   <fields>;
 }
 
-# End of content from C:\Users\PIYUSH\.gradle\caches\8.9\transforms\359c740640f0fa115a142ee1ae0eaf47\transformed\billing-7.1.1\proguard.txt
+# End of content from C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\proguard.txt
 # The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.9\transforms\79038ce8ff428b9492368b4cbf2fe73a\transformed\play-services-base-18.5.0\proguard.txt
 # b/35135904 Ensure that proguard will not strip the mResultGuardian.
 -keepclassmembers class com.google.android.gms.common.api.internal.BasePendingResult {
@@ -448,6 +439,16 @@
 # Also this rule prevents registerIn from being inlined.
 -keepclassmembers class androidx.lifecycle.ReportFragment$LifecycleCallbacks { *; }
 # End of content from C:\Users\PIYUSH\.gradle\caches\8.9\transforms\057ce2e3f6db9b33461bb40c181b302c\transformed\lifecycle-runtime-2.5.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8\proguard.txt
+-dontwarn com.google.auto.value.AutoValue
+-dontwarn com.google.auto.value.AutoValue$Builder
+
+# End of content from C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8\proguard.txt
+# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.9\transforms\e3e401ac406dc439b2080813bf1e0f7b\transformed\transport-api-3.0.0\proguard.txt
+-dontwarn com.google.auto.value.AutoValue
+-dontwarn com.google.auto.value.AutoValue$Builder
+
+# End of content from C:\Users\PIYUSH\.gradle\caches\8.9\transforms\e3e401ac406dc439b2080813bf1e0f7b\transformed\transport-api-3.0.0\proguard.txt
 # The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.9\transforms\0c2da0f440a3e55eedf372880387a4f5\transformed\versionedparcelable-1.1.1\proguard.txt
 -keep class * implements androidx.versionedparcelable.VersionedParcelable
 -keep public class android.support.**Parcelizer { *; }
@@ -470,16 +471,6 @@
 -assumenosideeffects class androidx.startup.StartupLogger { public static <methods>; }
 
 # End of content from C:\Users\PIYUSH\.gradle\caches\8.9\transforms\f777a77e2ba32ab77a03adcce7c66046\transformed\startup-runtime-1.1.1\proguard.txt
-# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8\proguard.txt
--dontwarn com.google.auto.value.AutoValue
--dontwarn com.google.auto.value.AutoValue$Builder
-
-# End of content from C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8\proguard.txt
-# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.9\transforms\e3e401ac406dc439b2080813bf1e0f7b\transformed\transport-api-3.0.0\proguard.txt
--dontwarn com.google.auto.value.AutoValue
--dontwarn com.google.auto.value.AutoValue$Builder
-
-# End of content from C:\Users\PIYUSH\.gradle\caches\8.9\transforms\e3e401ac406dc439b2080813bf1e0f7b\transformed\transport-api-3.0.0\proguard.txt
 # The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9a3814fb059a23fe052da37bcbe1d966\transformed\firebase-encoders-json-18.0.0\proguard.txt
 
 # End of content from C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9a3814fb059a23fe052da37bcbe1d966\transformed\firebase-encoders-json-18.0.0\proguard.txt

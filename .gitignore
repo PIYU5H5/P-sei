@@ -9,4 +9,8 @@
 .cxx
 *.apk
 *.aab
-
+keystore.properties
+*.jks
+*.keystore
+*.p12
+*.pepk

@@ -111,5 +111,20 @@
     <string name="pref_show_screen_time_glance_summary">Displays total active screen time below the clock</string>
     <string name="screen_time_tap_enable">Tap to show screen time</string>
     <string name="screen_time_permission_toast">Please grant Usage Access to view daily screen time</string>
+
+    <!-- Feedback & Bug Report Strings -->
+    <string name="bug_report_email" translatable="false">piyushtoop@gmail.com</string>
+    <string name="pref_category_support">Feedback &amp; Bugs</string>
+    <string name="pref_report_bug">Report a Bug</string>
+    <string name="pref_report_bug_summary">Fill out an issue report and send it via email</string>
+    <string name="bug_report_dialog_title">Report a Bug</string>
+    <string name="bug_report_dialog_subtitle">Opens your email app with your report pre-filled.</string>
+    <string name="bug_report_area_label">Bug Area</string>
+    <string name="bug_report_hint">What happened? Include steps to reproduce if possible…</string>
+    <string name="bug_report_steps_hint">Expected vs actual behavior (optional)</string>
+    <string name="bug_report_attach_device">Include device &amp; app info</string>
+    <string name="bug_report_attach_device_summary">Phone model, Android version, app version, default home status</string>
+    <string name="bug_report_send">Send Mail</string>
+    <string name="bug_report_empty_error">Please describe the bug before sending</string>
 </resources>
 

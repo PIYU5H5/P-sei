@@ -1,7 +1,7 @@
 {
   "version": 3,
   "artifactType": {
-    "type": "SHRUNK_PROCESSED_RES",
+    "type": "LINKED_RESOURCES_PROTO_FORMAT",
     "kind": "Directory"
   },
   "applicationId": "com.shoki.launcher",
@@ -13,7 +13,7 @@
       "attributes": [],
       "versionCode": 1,
       "versionName": "1.0.0",
-      "outputFile": "resources-release-stripped.ap_"
+      "outputFile": "linked-resources-proto-format-release.ap_"
     }
   ],
   "elementType": "File"

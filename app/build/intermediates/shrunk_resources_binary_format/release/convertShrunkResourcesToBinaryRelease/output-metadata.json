@@ -1,7 +1,7 @@
 {
   "version": 3,
   "artifactType": {
-    "type": "PROCESSED_RES",
+    "type": "SHRUNK_RESOURCES_BINARY_FORMAT",
     "kind": "Directory"
   },
   "applicationId": "com.shoki.launcher",
@@ -13,7 +13,7 @@
       "attributes": [],
       "versionCode": 1,
       "versionName": "1.0.0",
-      "outputFile": "resources-release.ap_"
+      "outputFile": "shrunk-resources-binary-format-release.ap_"
     }
   ],
   "elementType": "File"

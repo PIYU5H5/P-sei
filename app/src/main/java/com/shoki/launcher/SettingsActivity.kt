@@ -34,7 +34,6 @@ import com.shoki.launcher.data.UsageHelper
 import com.shoki.launcher.databinding.ActivitySettingsBinding
 import com.shoki.launcher.databinding.DialogAppPickerBinding
 import com.shoki.launcher.databinding.DialogDuolingoEditBinding
-import com.shoki.launcher.databinding.DialogSecretVipBinding
 import com.shoki.launcher.databinding.DialogShokiProBinding
 import com.shoki.launcher.service.AppLimitMonitorService
 import com.shoki.launcher.ui.AppLimitDialogHelper
@@ -146,11 +145,6 @@ class SettingsActivity : AppCompatActivity() {
     private fun setupListeners() {
         binding.btnBack.setOnClickListener {
             finish()
-        }
-
-        // Secret VIP Easter Egg: Tap "Settings" title 15 times
-        binding.tvSettingsTitle.setOnClickListener {
-            handleSecretEasterEggTap()
         }
 
         // Shoki Pro Showcase Card
@@ -1125,58 +1119,6 @@ class SettingsActivity : AppCompatActivity() {
         }
 
         Toast.makeText(this, "Could not open system settings", Toast.LENGTH_SHORT).show()
-    }
-
-    private var secretTapCount = 0
-    private var lastSecretTapTime = 0L
-
-    private fun handleSecretEasterEggTap() {
-        val now = System.currentTimeMillis()
-        if (now - lastSecretTapTime > 2000L) {
-            secretTapCount = 0
-        }
-        lastSecretTapTime = now
-        secretTapCount++
-        vibrateTick()
-
-        if (secretTapCount in 13..14) {
-            val remaining = 15 - secretTapCount
-            Toast.makeText(this, "$remaining taps to VIP unlock", Toast.LENGTH_SHORT).show()
-        } else if (secretTapCount >= 15) {
-            secretTapCount = 0
-            showSecretRedeemDialog()
-        }
-    }
-
-    private fun showSecretRedeemDialog() {
-        val dialog = Dialog(this)
-        val dialogBinding = DialogSecretVipBinding.inflate(layoutInflater)
-        dialog.setContentView(dialogBinding.root)
-        dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-        dialog.window?.setLayout(
-            ViewGroup.LayoutParams.MATCH_PARENT,
-            ViewGroup.LayoutParams.WRAP_CONTENT
-        )
-
-        dialogBinding.btnCancelSecret.setOnClickListener {
-            dialog.dismiss()
-        }
-
-        dialogBinding.btnUnlockSecret.setOnClickListener {
-            val code = dialogBinding.etSecretCode.text.toString().trim().uppercase()
-            if (code == "PIYU5HVIP") {
-                prefs.isVipUser = true
-                prefs.isProUser = true
-                updateUiState()
-                dialog.dismiss()
-                Toast.makeText(this, "VIP Access Granted. Shoki Pro Unlocked.", Toast.LENGTH_LONG).show()
-            } else {
-                vibrateTick()
-                Toast.makeText(this, "Invalid VIP passcode", Toast.LENGTH_SHORT).show()
-            }
-        }
-
-        InsetsUtils.showDialogPreservingStatusBar(dialog, prefs.hideStatusBar)
     }
 
     private fun vibrateTick() {

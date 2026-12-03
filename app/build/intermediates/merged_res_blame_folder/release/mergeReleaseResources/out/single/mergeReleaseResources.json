@@ -9,7 +9,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-anydpi-v21_ic_call_answer_video.xml.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-anydpi-v21/ic_call_answer_video.xml"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-anydpi-v21/ic_call_answer_video.xml"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable_abc_ic_clear_material.xml.flat",
@@ -33,7 +33,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/layout-v21_notification_template_icon_group.xml.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/layout-v21/notification_template_icon_group.xml"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/layout-v21/notification_template_icon_group.xml"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/layout_abc_alert_dialog_title_material.xml.flat",
@@ -45,7 +45,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/layout-v21_notification_action_tombstone.xml.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/layout-v21/notification_action_tombstone.xml"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/layout-v21/notification_action_tombstone.xml"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/layout_dialog_daily_intent.xml.flat",
@@ -61,7 +61,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/layout_notification_template_part_chronometer.xml.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/layout/notification_template_part_chronometer.xml"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/layout/notification_template_part_chronometer.xml"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/layout_abc_popup_menu_header_item_layout.xml.flat",
@@ -73,7 +73,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-anydpi-v21_ic_call_answer_video_low.xml.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-anydpi-v21/ic_call_answer_video_low.xml"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-anydpi-v21/ic_call_answer_video_low.xml"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/layout_dialog_shoki_pro.xml.flat",
@@ -105,7 +105,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-hdpi-v4_ic_call_answer.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-hdpi-v4/ic_call_answer.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-hdpi-v4/ic_call_answer.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-v21_abc_action_bar_item_background_material.xml.flat",
@@ -117,7 +117,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/animator_fragment_open_exit.xml.flat",
-        "source": "com.shoki.launcher.app-fragment-1.3.6-9:/animator/fragment_open_exit.xml"
+        "source": "com.shoki.launcher.app-fragment-1.3.6-5:/animator/fragment_open_exit.xml"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/layout_abc_tooltip.xml.flat",
@@ -129,7 +129,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/layout_ime_secondary_split_test_activity.xml.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/layout/ime_secondary_split_test_activity.xml"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/layout/ime_secondary_split_test_activity.xml"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xhdpi-v4_common_google_signin_btn_text_dark_normal_background.9.png.flat",
@@ -141,7 +141,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xhdpi-v4_ic_call_decline.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-xhdpi-v4/ic_call_decline.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-xhdpi-v4/ic_call_decline.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-hdpi-v4_abc_scrubber_primary_mtrl_alpha.9.png.flat",
@@ -149,7 +149,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xhdpi-v4_notification_bg_low_pressed.9.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-xhdpi-v4/notification_bg_low_pressed.9.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-xhdpi-v4/notification_bg_low_pressed.9.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xxxhdpi-v4_abc_tab_indicator_mtrl_alpha.9.png.flat",
@@ -157,7 +157,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/xml_com_android_billingclient_phenotype.xml.flat",
-        "source": "com.shoki.launcher.app-billing-8.0.0-6:/xml/com_android_billingclient_phenotype.xml"
+        "source": "com.shoki.launcher.app-billing-8.0.0-16:/xml/com_android_billingclient_phenotype.xml"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/color_common_google_signin_btn_text_light.xml.flat",
@@ -181,7 +181,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable_notification_bg.xml.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable/notification_bg.xml"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable/notification_bg.xml"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xxxhdpi-v4_abc_scrubber_control_to_pressed_mtrl_000.png.flat",
@@ -193,7 +193,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-hdpi-v4_ic_call_answer_video_low.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-hdpi-v4/ic_call_answer_video_low.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-hdpi-v4/ic_call_answer_video_low.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/layout-v26_abc_screen_toolbar.xml.flat",
@@ -205,7 +205,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/anim-v21_fragment_fast_out_extra_slow_in.xml.flat",
-        "source": "com.shoki.launcher.app-fragment-1.3.6-9:/anim-v21/fragment_fast_out_extra_slow_in.xml"
+        "source": "com.shoki.launcher.app-fragment-1.3.6-5:/anim-v21/fragment_fast_out_extra_slow_in.xml"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/anim_btn_radio_to_on_mtrl_ring_outer_animation.xml.flat",
@@ -229,7 +229,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/layout_notification_template_part_time.xml.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/layout/notification_template_part_time.xml"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/layout/notification_template_part_time.xml"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xxhdpi-v4_abc_list_pressed_holo_light.9.png.flat",
@@ -237,15 +237,15 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xxxhdpi-v4_ic_call_decline_low.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-xxxhdpi-v4/ic_call_decline_low.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-xxxhdpi-v4/ic_call_decline_low.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/layout_custom_dialog.xml.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/layout/custom_dialog.xml"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/layout/custom_dialog.xml"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xhdpi-v4_ic_call_decline_low.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-xhdpi-v4/ic_call_decline_low.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-xhdpi-v4/ic_call_decline_low.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-hdpi-v4_abc_list_selector_disabled_holo_light.9.png.flat",
@@ -277,7 +277,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-hdpi-v4_ic_call_answer_low.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-hdpi-v4/ic_call_answer_low.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-hdpi-v4/ic_call_answer_low.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-hdpi-v4_abc_list_longpressed_holo.9.png.flat",
@@ -317,7 +317,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-anydpi-v21_ic_call_answer_low.xml.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-anydpi-v21/ic_call_answer_low.xml"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-anydpi-v21/ic_call_answer_low.xml"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-hdpi-v4_abc_tab_indicator_mtrl_alpha.9.png.flat",
@@ -349,11 +349,11 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xxxhdpi-v4_ic_call_answer_low.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-xxxhdpi-v4/ic_call_answer_low.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-xxxhdpi-v4/ic_call_answer_low.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xhdpi-v4_ic_call_answer_video.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-xhdpi-v4/ic_call_answer_video.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-xhdpi-v4/ic_call_answer_video.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable_common_google_signin_btn_icon_dark_focused.xml.flat",
@@ -369,7 +369,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xhdpi-v4_ic_call_answer_low.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-xhdpi-v4/ic_call_answer_low.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-xhdpi-v4/ic_call_answer_low.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable_abc_btn_radio_material_anim.xml.flat",
@@ -401,7 +401,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xxhdpi-v4_ic_call_answer.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-xxhdpi-v4/ic_call_answer.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-xxhdpi-v4/ic_call_answer.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-hdpi-v4_abc_list_selector_disabled_holo_dark.9.png.flat",
@@ -409,7 +409,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-mdpi-v4_ic_call_answer_video_low.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-mdpi-v4/ic_call_answer_video_low.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-mdpi-v4/ic_call_answer_video_low.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/layout_dialog_mindful_delay.xml.flat",
@@ -417,7 +417,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable_notification_icon_background.xml.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable/notification_icon_background.xml"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable/notification_icon_background.xml"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/color_switch_thumb_material_dark.xml.flat",
@@ -465,7 +465,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-hdpi-v4_ic_call_decline_low.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-hdpi-v4/ic_call_decline_low.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-hdpi-v4/ic_call_decline_low.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-ldrtl-xhdpi-v17_abc_spinner_mtrl_am_alpha.9.png.flat",
@@ -505,15 +505,15 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-ldpi-v4_ic_call_decline.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-ldpi-v4/ic_call_decline.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-ldpi-v4/ic_call_decline.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-mdpi-v4_notification_bg_normal_pressed.9.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-mdpi-v4/notification_bg_normal_pressed.9.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-mdpi-v4/notification_bg_normal_pressed.9.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-ldpi-v4_ic_call_answer_video_low.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-ldpi-v4/ic_call_answer_video_low.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-ldpi-v4/ic_call_answer_video_low.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xhdpi-v4_abc_list_focused_holo.9.png.flat",
@@ -537,7 +537,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xxxhdpi-v4_ic_call_answer_video.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-xxxhdpi-v4/ic_call_answer_video.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-xxxhdpi-v4/ic_call_answer_video.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/anim_btn_radio_to_off_mtrl_dot_group_animation.xml.flat",
@@ -589,7 +589,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-hdpi-v4_notify_panel_notification_icon_bg.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-hdpi-v4/notify_panel_notification_icon_bg.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-hdpi-v4/notify_panel_notification_icon_bg.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable_btn_radio_on_to_off_mtrl_animation.xml.flat",
@@ -597,11 +597,11 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-hdpi-v4_notification_bg_low_pressed.9.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-hdpi-v4/notification_bg_low_pressed.9.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-hdpi-v4/notification_bg_low_pressed.9.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/animator_fragment_fade_enter.xml.flat",
-        "source": "com.shoki.launcher.app-fragment-1.3.6-9:/animator/fragment_fade_enter.xml"
+        "source": "com.shoki.launcher.app-fragment-1.3.6-5:/animator/fragment_fade_enter.xml"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable_abc_ic_menu_share_mtrl_alpha.xml.flat",
@@ -621,7 +621,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xhdpi-v4_notify_panel_notification_icon_bg.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-xhdpi-v4/notify_panel_notification_icon_bg.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-xhdpi-v4/notify_panel_notification_icon_bg.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/anim_btn_checkbox_to_unchecked_check_path_merged_animation.xml.flat",
@@ -641,7 +641,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xxhdpi-v4_ic_call_answer_low.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-xxhdpi-v4/ic_call_answer_low.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-xxhdpi-v4/ic_call_answer_low.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-hdpi-v4_abc_list_pressed_holo_dark.9.png.flat",
@@ -653,7 +653,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xxhdpi-v4_ic_call_decline.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-xxhdpi-v4/ic_call_decline.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-xxhdpi-v4/ic_call_decline.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable_common_google_signin_btn_text_light_focused.xml.flat",
@@ -661,7 +661,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xxhdpi-v4_ic_call_decline_low.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-xxhdpi-v4/ic_call_decline_low.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-xxhdpi-v4/ic_call_decline_low.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xhdpi-v4_abc_switch_track_mtrl_alpha.9.png.flat",
@@ -673,7 +673,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/raw_com_android_billingclient_registration_info.binarypb.flat",
-        "source": "com.shoki.launcher.app-billing-8.0.0-6:/raw/com_android_billingclient_registration_info.binarypb"
+        "source": "com.shoki.launcher.app-billing-8.0.0-16:/raw/com_android_billingclient_registration_info.binarypb"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/layout_abc_action_mode_bar.xml.flat",
@@ -717,7 +717,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-hdpi-v4_ic_call_answer_video.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-hdpi-v4/ic_call_answer_video.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-hdpi-v4/ic_call_answer_video.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/interpolator_btn_checkbox_checked_mtrl_animation_interpolator_1.xml.flat",
@@ -769,7 +769,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-ldpi-v4_ic_call_answer_video.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-ldpi-v4/ic_call_answer_video.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-ldpi-v4/ic_call_answer_video.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xhdpi-v4_abc_menu_hardkey_panel_mtrl_mult.9.png.flat",
@@ -833,7 +833,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xhdpi-v4_ic_call_answer.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-xhdpi-v4/ic_call_answer.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-xhdpi-v4/ic_call_answer.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable_abc_tab_indicator_material.xml.flat",
@@ -865,7 +865,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xxhdpi-v4_ic_call_answer_video_low.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-xxhdpi-v4/ic_call_answer_video_low.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-xxhdpi-v4/ic_call_answer_video_low.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-ldrtl-mdpi-v17_abc_spinner_mtrl_am_alpha.9.png.flat",
@@ -881,7 +881,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-mdpi-v4_notification_bg_low_normal.9.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-mdpi-v4/notification_bg_low_normal.9.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-mdpi-v4/notification_bg_low_normal.9.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-hdpi-v4_abc_scrubber_control_off_mtrl_alpha.png.flat",
@@ -921,7 +921,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable_notification_bg_low.xml.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable/notification_bg_low.xml"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable/notification_bg_low.xml"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable_abc_btn_check_material_anim.xml.flat",
@@ -945,7 +945,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-mdpi-v4_ic_call_answer_video.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-mdpi-v4/ic_call_answer_video.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-mdpi-v4/ic_call_answer_video.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xhdpi-v4_googleg_disabled_color_18.png.flat",
@@ -973,7 +973,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-anydpi-v21_ic_call_decline.xml.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-anydpi-v21/ic_call_decline.xml"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-anydpi-v21/ic_call_decline.xml"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/anim_abc_fade_out.xml.flat",
@@ -1001,7 +1001,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-hdpi-v4_notification_bg_normal.9.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-hdpi-v4/notification_bg_normal.9.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-hdpi-v4/notification_bg_normal.9.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xxhdpi-v4_abc_scrubber_primary_mtrl_alpha.9.png.flat",
@@ -1029,7 +1029,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/animator_fragment_open_enter.xml.flat",
-        "source": "com.shoki.launcher.app-fragment-1.3.6-9:/animator/fragment_open_enter.xml"
+        "source": "com.shoki.launcher.app-fragment-1.3.6-5:/animator/fragment_open_enter.xml"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xhdpi-v4_abc_tab_indicator_mtrl_alpha.9.png.flat",
@@ -1053,7 +1053,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/raw_com_android_billingclient_heterodyne_info.flat",
-        "source": "com.shoki.launcher.app-billing-8.0.0-6:/raw/com_android_billingclient_heterodyne_info"
+        "source": "com.shoki.launcher.app-billing-8.0.0-16:/raw/com_android_billingclient_heterodyne_info"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xxhdpi-v4_abc_scrubber_control_to_pressed_mtrl_005.png.flat",
@@ -1061,7 +1061,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-hdpi-v4_notification_bg_low_normal.9.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-hdpi-v4/notification_bg_low_normal.9.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-hdpi-v4/notification_bg_low_normal.9.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xhdpi-v4_abc_scrubber_primary_mtrl_alpha.9.png.flat",
@@ -1097,7 +1097,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-hdpi-v4_ic_call_decline.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-hdpi-v4/ic_call_decline.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-hdpi-v4/ic_call_decline.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/layout_item_hidden_app.xml.flat",
@@ -1145,7 +1145,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/layout-v21_notification_template_custom_big.xml.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/layout-v21/notification_template_custom_big.xml"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/layout-v21/notification_template_custom_big.xml"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-mdpi-v4_abc_ab_share_pack_mtrl_alpha.9.png.flat",
@@ -1165,7 +1165,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-mdpi-v4_ic_call_answer.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-mdpi-v4/ic_call_answer.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-mdpi-v4/ic_call_answer.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/layout_abc_action_bar_up_container.xml.flat",
@@ -1269,11 +1269,11 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-mdpi-v4_ic_call_decline_low.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-mdpi-v4/ic_call_decline_low.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-mdpi-v4/ic_call_decline_low.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/animator_fragment_close_enter.xml.flat",
-        "source": "com.shoki.launcher.app-fragment-1.3.6-9:/animator/fragment_close_enter.xml"
+        "source": "com.shoki.launcher.app-fragment-1.3.6-5:/animator/fragment_close_enter.xml"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/layout_abc_list_menu_item_icon.xml.flat",
@@ -1369,7 +1369,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-ldpi-v4_ic_call_answer.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-ldpi-v4/ic_call_answer.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-ldpi-v4/ic_call_answer.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable_common_google_signin_btn_icon_light_normal.xml.flat",
@@ -1397,7 +1397,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-ldpi-v4_ic_call_answer_low.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-ldpi-v4/ic_call_answer_low.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-ldpi-v4/ic_call_answer_low.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xhdpi-v4_abc_btn_check_to_on_mtrl_000.png.flat",
@@ -1425,7 +1425,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-ldpi-v4_ic_call_decline_low.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-ldpi-v4/ic_call_decline_low.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-ldpi-v4/ic_call_decline_low.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/anim_btn_checkbox_to_unchecked_box_inner_merged_animation.xml.flat",
@@ -1441,11 +1441,11 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xxhdpi-v4_ic_call_answer_video.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-xxhdpi-v4/ic_call_answer_video.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-xxhdpi-v4/ic_call_answer_video.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-mdpi-v4_notification_bg_low_pressed.9.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-mdpi-v4/notification_bg_low_pressed.9.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-mdpi-v4/notification_bg_low_pressed.9.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable_abc_btn_borderless_material.xml.flat",
@@ -1465,11 +1465,11 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-mdpi-v4_ic_call_answer_low.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-mdpi-v4/ic_call_answer_low.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-mdpi-v4/ic_call_answer_low.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-mdpi-v4_notification_bg_normal.9.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-mdpi-v4/notification_bg_normal.9.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-mdpi-v4/notification_bg_normal.9.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/layout_abc_action_menu_item_layout.xml.flat",
@@ -1525,7 +1525,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/layout-v21_notification_action.xml.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/layout-v21/notification_action.xml"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/layout-v21/notification_action.xml"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-mdpi-v4_abc_switch_track_mtrl_alpha.9.png.flat",
@@ -1533,7 +1533,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-mdpi-v4_ic_call_decline.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-mdpi-v4/ic_call_decline.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-mdpi-v4/ic_call_decline.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xxxhdpi-v4_abc_text_select_handle_left_mtrl.png.flat",
@@ -1545,7 +1545,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xhdpi-v4_ic_call_answer_video_low.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-xhdpi-v4/ic_call_answer_video_low.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-xhdpi-v4/ic_call_answer_video_low.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable_common_google_signin_btn_icon_light_focused.xml.flat",
@@ -1557,7 +1557,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/animator_fragment_close_exit.xml.flat",
-        "source": "com.shoki.launcher.app-fragment-1.3.6-9:/animator/fragment_close_exit.xml"
+        "source": "com.shoki.launcher.app-fragment-1.3.6-5:/animator/fragment_close_exit.xml"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/layout_dialog_bug_report.xml.flat",
@@ -1601,11 +1601,11 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xhdpi-v4_notification_bg_normal.9.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-xhdpi-v4/notification_bg_normal.9.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-xhdpi-v4/notification_bg_normal.9.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-anydpi-v21_ic_call_decline_low.xml.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-anydpi-v21/ic_call_decline_low.xml"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-anydpi-v21/ic_call_decline_low.xml"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable_bg_lockout_button.xml.flat",
@@ -1617,11 +1617,11 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-hdpi-v4_notification_bg_normal_pressed.9.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-hdpi-v4/notification_bg_normal_pressed.9.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-hdpi-v4/notification_bg_normal_pressed.9.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable_abc_vector_test.xml.flat",
-        "source": "com.shoki.launcher.app-appcompat-resources-1.6.1-1:/drawable/abc_vector_test.xml"
+        "source": "com.shoki.launcher.app-appcompat-resources-1.6.1-0:/drawable/abc_vector_test.xml"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-mdpi-v4_abc_popup_background_mtrl_mult.9.png.flat",
@@ -1629,11 +1629,11 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-anydpi-v21_ic_call_answer.xml.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-anydpi-v21/ic_call_answer.xml"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-anydpi-v21/ic_call_answer.xml"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-hdpi-v4_notification_oversize_large_icon_bg.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-hdpi-v4/notification_oversize_large_icon_bg.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-hdpi-v4/notification_oversize_large_icon_bg.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/anim_abc_tooltip_exit.xml.flat",
@@ -1673,7 +1673,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xxxhdpi-v4_ic_call_answer_video_low.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-xxxhdpi-v4/ic_call_answer_video_low.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-xxxhdpi-v4/ic_call_answer_video_low.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xxhdpi-v4_common_google_signin_btn_icon_dark_normal_background.9.png.flat",
@@ -1725,7 +1725,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable_notification_tile_bg.xml.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable/notification_tile_bg.xml"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable/notification_tile_bg.xml"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-mdpi-v4_abc_btn_radio_to_on_mtrl_015.png.flat",
@@ -1793,11 +1793,11 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xhdpi-v4_notification_bg_low_normal.9.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-xhdpi-v4/notification_bg_low_normal.9.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-xhdpi-v4/notification_bg_low_normal.9.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/animator_fragment_fade_exit.xml.flat",
-        "source": "com.shoki.launcher.app-fragment-1.3.6-9:/animator/fragment_fade_exit.xml"
+        "source": "com.shoki.launcher.app-fragment-1.3.6-5:/animator/fragment_fade_exit.xml"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable_tooltip_frame_dark.xml.flat",
@@ -1805,7 +1805,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xxxhdpi-v4_ic_call_answer.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-xxxhdpi-v4/ic_call_answer.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-xxxhdpi-v4/ic_call_answer.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-mdpi-v4_abc_scrubber_control_to_pressed_mtrl_005.png.flat",
@@ -1813,11 +1813,11 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-v21_notification_action_background.xml.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-v21/notification_action_background.xml"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-v21/notification_action_background.xml"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/layout_ime_base_split_test_activity.xml.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/layout/ime_base_split_test_activity.xml"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/layout/ime_base_split_test_activity.xml"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xxhdpi-v4_abc_btn_radio_to_on_mtrl_000.png.flat",
@@ -1825,7 +1825,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-mdpi-v4_notify_panel_notification_icon_bg.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-mdpi-v4/notify_panel_notification_icon_bg.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-mdpi-v4/notify_panel_notification_icon_bg.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable_bg_search_forest.xml.flat",
@@ -1841,7 +1841,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xhdpi-v4_notification_bg_normal_pressed.9.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-xhdpi-v4/notification_bg_normal_pressed.9.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-xhdpi-v4/notification_bg_normal_pressed.9.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xhdpi-v4_abc_list_selector_disabled_holo_light.9.png.flat",
@@ -1869,7 +1869,7 @@
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/drawable-xxxhdpi-v4_ic_call_decline.png.flat",
-        "source": "com.shoki.launcher.app-core-1.12.0-17:/drawable-xxxhdpi-v4/ic_call_decline.png"
+        "source": "com.shoki.launcher.app-core-1.12.0-3:/drawable-xxxhdpi-v4/ic_call_decline.png"
     },
     {
         "merged": "com.shoki.launcher.app-release-26:/layout_abc_action_bar_title_item.xml.flat",

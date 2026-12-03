@@ -1,4 +1,69 @@
-# The proguard configuration file for the following section is E:\Coding\Launcher\app\build\intermediates\default_proguard_files\global\proguard-android-optimize.txt-8.4.2
+# The proguard configuration file for the following section is E:\Coding\Launcher\app\build\intermediates\aapt_proguard_file\release\processReleaseResources\aapt_rules.txt
+-keep class androidx.core.app.CoreComponentFactory { <init>(); }
+-keep class androidx.startup.InitializationProvider { <init>(); }
+-keep class com.android.billingclient.api.ProxyBillingActivity { <init>(); }
+-keep class com.android.billingclient.api.ProxyBillingActivityV2 { <init>(); }
+-keep class com.google.android.datatransport.runtime.backends.TransportBackendDiscovery { <init>(); }
+-keep class com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver { <init>(); }
+-keep class com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService { <init>(); }
+-keep class com.google.android.gms.common.api.GoogleApiActivity { <init>(); }
+-keep class com.shoki.launcher.HiddenAppsActivity { <init>(); }
+-keep class com.shoki.launcher.LauncherActivity { <init>(); }
+-keep class com.shoki.launcher.MainActivity { <init>(); }
+-keep class com.shoki.launcher.SettingsActivity { <init>(); }
+-keep class com.shoki.launcher.ShokiApp { <init>(); }
+-keep class com.shoki.launcher.service.AppLimitMonitorService { <init>(); }
+-keep class com.shoki.launcher.service.BootReceiver { <init>(); }
+-keep class com.shoki.launcher.service.DuolingoNotificationListener { <init>(); }
+-keep class android.widget.Space { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.app.AlertController$RecycleListView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.view.menu.ActionMenuItemView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.view.menu.ExpandedMenuView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.view.menu.ListMenuItemView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.ActionBarContainer { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.ActionBarContextView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.ActionBarOverlayLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.ActionMenuView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.ActivityChooserView$InnerLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.AlertDialogLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.ButtonBarLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.ContentFrameLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.DialogTitle { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.FitWindowsFrameLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.FitWindowsLinearLayout { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.SearchView$SearchAutoComplete { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.SwitchCompat { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.Toolbar { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.appcompat.widget.ViewStubCompat { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.core.widget.NestedScrollView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class androidx.recyclerview.widget.RecyclerView { <init>(android.content.Context, android.util.AttributeSet); }
+
+-keep class com.shoki.launcher.ui.BreathingBackdropView { <init>(android.content.Context, android.util.AttributeSet); }
+
+
+# End of content from E:\Coding\Launcher\app\build\intermediates\aapt_proguard_file\release\processReleaseResources\aapt_rules.txt
+# The proguard configuration file for the following section is E:\Coding\Launcher\app\build\intermediates\default_proguard_files\global\proguard-android-optimize.txt-8.9.1
 # This is a configuration file for ProGuard.
 # http://proguard.sourceforge.net/index.html#manual/usage.html
 #
@@ -89,7 +154,7 @@
 # These classes are duplicated between android.jar and core-lambda-stubs.jar.
 -dontnote java.lang.invoke.**
 
-# End of content from E:\Coding\Launcher\app\build\intermediates\default_proguard_files\global\proguard-android-optimize.txt-8.4.2
+# End of content from E:\Coding\Launcher\app\build\intermediates\default_proguard_files\global\proguard-android-optimize.txt-8.9.1
 # The proguard configuration file for the following section is E:\Coding\Launcher\app\proguard-rules.pro
 # Shoki R8 / ProGuard Optimization Rules
 
@@ -126,7 +191,7 @@
 
 
 # End of content from E:\Coding\Launcher\app\proguard-rules.pro
-# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7417d8c619773e32092d3532d18f8a8b\transformed\appcompat-1.6.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\c75ad84eb0518b9e4054017fd73a6795\transformed\appcompat-1.6.1\proguard.txt
 # Copyright (C) 2018 The Android Open Source Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -150,8 +215,8 @@
   <methods>;
 }
 
-# End of content from C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7417d8c619773e32092d3532d18f8a8b\transformed\appcompat-1.6.1\proguard.txt
-# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.9\transforms\67b50426c5384c86a31a3195a9288215\transformed\recyclerview-1.3.2\proguard.txt
+# End of content from C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\c75ad84eb0518b9e4054017fd73a6795\transformed\appcompat-1.6.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\e7aa94cefeb7b22804cdba02163fe83d\transformed\recyclerview-1.3.2\proguard.txt
 # Copyright (C) 2015 The Android Open Source Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -177,8 +242,8 @@
     public void suppressLayout(boolean);
     public boolean isLayoutSuppressed();
 }
-# End of content from C:\Users\PIYUSH\.gradle\caches\8.9\transforms\67b50426c5384c86a31a3195a9288215\transformed\recyclerview-1.3.2\proguard.txt
-# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\proguard.txt
+# End of content from C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\e7aa94cefeb7b22804cdba02163fe83d\transformed\recyclerview-1.3.2\proguard.txt
+# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\proguard.txt
 # Keep the AIDL interface
 -keep class com.android.vending.billing.** { *; }
 -keep class com.google.android.apps.play.billingtestcompanion.aidl.** { *; }
@@ -214,8 +279,8 @@
   <fields>;
 }
 
-# End of content from C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\proguard.txt
-# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.9\transforms\79038ce8ff428b9492368b4cbf2fe73a\transformed\play-services-base-18.5.0\proguard.txt
+# End of content from C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\c811ce5e48ef81de7a9a658bc789238c\transformed\play-services-base-18.5.0\proguard.txt
 # b/35135904 Ensure that proguard will not strip the mResultGuardian.
 -keepclassmembers class com.google.android.gms.common.api.internal.BasePendingResult {
   com.google.android.gms.common.api.internal.BasePendingResult$ReleasableResultGuardian mResultGuardian;
@@ -223,12 +288,12 @@
 
 
 
-# End of content from C:\Users\PIYUSH\.gradle\caches\8.9\transforms\79038ce8ff428b9492368b4cbf2fe73a\transformed\play-services-base-18.5.0\proguard.txt
-# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.9\transforms\e72240334bdf83ec000c256e76b00635\transformed\play-services-tasks-18.2.0\proguard.txt
+# End of content from C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\c811ce5e48ef81de7a9a658bc789238c\transformed\play-services-base-18.5.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\97090937a3c2c6de742e199d7ea1d8e1\transformed\play-services-tasks-18.2.0\proguard.txt
 
 
-# End of content from C:\Users\PIYUSH\.gradle\caches\8.9\transforms\e72240334bdf83ec000c256e76b00635\transformed\play-services-tasks-18.2.0\proguard.txt
-# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.9\transforms\8236351a01a5e94257d084ecc4285139\transformed\play-services-basement-18.4.0\proguard.txt
+# End of content from C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\97090937a3c2c6de742e199d7ea1d8e1\transformed\play-services-tasks-18.2.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\a44643834fa06bdb7b13b4481bc140c0\transformed\play-services-basement-18.4.0\proguard.txt
 # Needed when building against pre-Marshmallow SDK.
 -dontwarn android.security.NetworkSecurityPolicy
 
@@ -306,8 +371,8 @@
 
 
 
-# End of content from C:\Users\PIYUSH\.gradle\caches\8.9\transforms\8236351a01a5e94257d084ecc4285139\transformed\play-services-basement-18.4.0\proguard.txt
-# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.9\transforms\61407c69f4b83332e648b44902c46a44\transformed\fragment-1.3.6\proguard.txt
+# End of content from C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\a44643834fa06bdb7b13b4481bc140c0\transformed\play-services-basement-18.4.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\8c150ce8b0cbabe5f3dab4030510fc4d\transformed\fragment-1.3.6\proguard.txt
 # Copyright (C) 2020 The Android Open Source Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -328,8 +393,8 @@
     public <init>();
 }
 
-# End of content from C:\Users\PIYUSH\.gradle\caches\8.9\transforms\61407c69f4b83332e648b44902c46a44\transformed\fragment-1.3.6\proguard.txt
-# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.9\transforms\6fc6457be738fd43246d0988303accd4\transformed\vectordrawable-animated-1.1.0\proguard.txt
+# End of content from C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\8c150ce8b0cbabe5f3dab4030510fc4d\transformed\fragment-1.3.6\proguard.txt
+# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\cda86f8b43e7bdb0c0e203ea49169472\transformed\vectordrawable-animated-1.1.0\proguard.txt
 # Copyright (C) 2016 The Android Open Source Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -350,8 +415,8 @@
    *** get*();
 }
 
-# End of content from C:\Users\PIYUSH\.gradle\caches\8.9\transforms\6fc6457be738fd43246d0988303accd4\transformed\vectordrawable-animated-1.1.0\proguard.txt
-# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\proguard.txt
+# End of content from C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\cda86f8b43e7bdb0c0e203ea49169472\transformed\vectordrawable-animated-1.1.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\proguard.txt
 # Never inline methods, but allow shrinking and obfuscation.
 -keepclassmembernames,allowobfuscation,allowshrinking class androidx.core.view.ViewCompat$Api* {
   <methods>;
@@ -369,8 +434,8 @@
   <methods>;
 }
 
-# End of content from C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\proguard.txt
-# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.9\transforms\80472c39c0ded1d7b6a79151f2dbfa4a\transformed\lifecycle-viewmodel-2.5.1\proguard.txt
+# End of content from C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\ab9e3863737d24138e63122f23fa6101\transformed\lifecycle-viewmodel-2.5.1\proguard.txt
 -keepclassmembers,allowobfuscation class * extends androidx.lifecycle.ViewModel {
     <init>();
 }
@@ -379,8 +444,8 @@
     <init>(android.app.Application);
 }
 
-# End of content from C:\Users\PIYUSH\.gradle\caches\8.9\transforms\80472c39c0ded1d7b6a79151f2dbfa4a\transformed\lifecycle-viewmodel-2.5.1\proguard.txt
-# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.9\transforms\5eee31e7108e8e08c477a1a23341273d\transformed\lifecycle-viewmodel-savedstate-2.5.1\proguard.txt
+# End of content from C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\ab9e3863737d24138e63122f23fa6101\transformed\lifecycle-viewmodel-2.5.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\9b88301ea478998899240969d4edad3f\transformed\lifecycle-viewmodel-savedstate-2.5.1\proguard.txt
 -keepclassmembers,allowobfuscation class * extends androidx.lifecycle.ViewModel {
     <init>(androidx.lifecycle.SavedStateHandle);
 }
@@ -389,8 +454,8 @@
     <init>(android.app.Application,androidx.lifecycle.SavedStateHandle);
 }
 
-# End of content from C:\Users\PIYUSH\.gradle\caches\8.9\transforms\5eee31e7108e8e08c477a1a23341273d\transformed\lifecycle-viewmodel-savedstate-2.5.1\proguard.txt
-# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.9\transforms\3781b62f19285cf8d9fb386862063d4f\transformed\savedstate-1.2.0\proguard.txt
+# End of content from C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\9b88301ea478998899240969d4edad3f\transformed\lifecycle-viewmodel-savedstate-2.5.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\ed0fc488db953d16670231f42403f3b6\transformed\savedstate-1.2.0\proguard.txt
 # Copyright (C) 2019 The Android Open Source Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
@@ -409,12 +474,12 @@
     <init>();
 }
 
-# End of content from C:\Users\PIYUSH\.gradle\caches\8.9\transforms\3781b62f19285cf8d9fb386862063d4f\transformed\savedstate-1.2.0\proguard.txt
-# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.9\transforms\52ed8d67b53872301ce5933a5501c7ba\transformed\lifecycle-process-2.4.1\proguard.txt
+# End of content from C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\ed0fc488db953d16670231f42403f3b6\transformed\savedstate-1.2.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\97a8cc32534446c2c79c9d9aed8aaf3a\transformed\lifecycle-process-2.4.1\proguard.txt
 # this rule is need to work properly when app is compiled with api 28, see b/142778206
 -keepclassmembers class * extends androidx.lifecycle.EmptyActivityLifecycleCallbacks { *; }
-# End of content from C:\Users\PIYUSH\.gradle\caches\8.9\transforms\52ed8d67b53872301ce5933a5501c7ba\transformed\lifecycle-process-2.4.1\proguard.txt
-# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.9\transforms\057ce2e3f6db9b33461bb40c181b302c\transformed\lifecycle-runtime-2.5.1\proguard.txt
+# End of content from C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\97a8cc32534446c2c79c9d9aed8aaf3a\transformed\lifecycle-process-2.4.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d6058a20811383e906a0835ceed841ed\transformed\lifecycle-runtime-2.5.1\proguard.txt
 -keepattributes AnnotationDefault,
                 RuntimeVisibleAnnotations,
                 RuntimeVisibleParameterAnnotations,
@@ -438,25 +503,25 @@
 # this rule is need to work properly when app is compiled with api 28, see b/142778206
 # Also this rule prevents registerIn from being inlined.
 -keepclassmembers class androidx.lifecycle.ReportFragment$LifecycleCallbacks { *; }
-# End of content from C:\Users\PIYUSH\.gradle\caches\8.9\transforms\057ce2e3f6db9b33461bb40c181b302c\transformed\lifecycle-runtime-2.5.1\proguard.txt
-# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8\proguard.txt
+# End of content from C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d6058a20811383e906a0835ceed841ed\transformed\lifecycle-runtime-2.5.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\proguard.txt
 -dontwarn com.google.auto.value.AutoValue
 -dontwarn com.google.auto.value.AutoValue$Builder
 
-# End of content from C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8\proguard.txt
-# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.9\transforms\e3e401ac406dc439b2080813bf1e0f7b\transformed\transport-api-3.0.0\proguard.txt
+# End of content from C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\proguard.txt
+# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d2a8d42ecc9f4ae10dadf417581d3a99\transformed\transport-api-3.0.0\proguard.txt
 -dontwarn com.google.auto.value.AutoValue
 -dontwarn com.google.auto.value.AutoValue$Builder
 
-# End of content from C:\Users\PIYUSH\.gradle\caches\8.9\transforms\e3e401ac406dc439b2080813bf1e0f7b\transformed\transport-api-3.0.0\proguard.txt
-# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.9\transforms\0c2da0f440a3e55eedf372880387a4f5\transformed\versionedparcelable-1.1.1\proguard.txt
+# End of content from C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d2a8d42ecc9f4ae10dadf417581d3a99\transformed\transport-api-3.0.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\0918fe15538975ca4f10e235de0f26e7\transformed\versionedparcelable-1.1.1\proguard.txt
 -keep class * implements androidx.versionedparcelable.VersionedParcelable
 -keep public class android.support.**Parcelizer { *; }
 -keep public class androidx.**Parcelizer { *; }
 -keep public class androidx.versionedparcelable.ParcelImpl
 
-# End of content from C:\Users\PIYUSH\.gradle\caches\8.9\transforms\0c2da0f440a3e55eedf372880387a4f5\transformed\versionedparcelable-1.1.1\proguard.txt
-# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.9\transforms\f777a77e2ba32ab77a03adcce7c66046\transformed\startup-runtime-1.1.1\proguard.txt
+# End of content from C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\0918fe15538975ca4f10e235de0f26e7\transformed\versionedparcelable-1.1.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f9dff10a5fad122e963279d0cc68c67d\transformed\startup-runtime-1.1.1\proguard.txt
 # It's important that we preserve initializer names, given they are used in the AndroidManifest.xml.
 -keepnames class * extends androidx.startup.Initializer
 
@@ -470,11 +535,11 @@
 
 -assumenosideeffects class androidx.startup.StartupLogger { public static <methods>; }
 
-# End of content from C:\Users\PIYUSH\.gradle\caches\8.9\transforms\f777a77e2ba32ab77a03adcce7c66046\transformed\startup-runtime-1.1.1\proguard.txt
-# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9a3814fb059a23fe052da37bcbe1d966\transformed\firebase-encoders-json-18.0.0\proguard.txt
+# End of content from C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f9dff10a5fad122e963279d0cc68c67d\transformed\startup-runtime-1.1.1\proguard.txt
+# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\df4ae293389fb082887c5e4430b9d02f\transformed\firebase-encoders-json-18.0.0\proguard.txt
 
-# End of content from C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9a3814fb059a23fe052da37bcbe1d966\transformed\firebase-encoders-json-18.0.0\proguard.txt
-# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.9\transforms\4b6e6d527ddd6ae7f69a1cc566a251b3\transformed\rules\lib\META-INF\proguard\androidx-annotations.pro
+# End of content from C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\df4ae293389fb082887c5e4430b9d02f\transformed\firebase-encoders-json-18.0.0\proguard.txt
+# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d047b5fac3d5c6c2bdda98c057311d2f\transformed\rules\lib\META-INF\proguard\androidx-annotations.pro
 -keep,allowobfuscation @interface androidx.annotation.Keep
 -keep @androidx.annotation.Keep class * {*;}
 
@@ -494,8 +559,8 @@
   @androidx.annotation.DoNotInline <methods>;
 }
 
-# End of content from C:\Users\PIYUSH\.gradle\caches\8.9\transforms\4b6e6d527ddd6ae7f69a1cc566a251b3\transformed\rules\lib\META-INF\proguard\androidx-annotations.pro
-# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9ef791d148a094908e1cf4efb2596884\transformed\rules\lib\META-INF\com.android.tools\r8\coroutines.pro
+# End of content from C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d047b5fac3d5c6c2bdda98c057311d2f\transformed\rules\lib\META-INF\proguard\androidx-annotations.pro
+# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\cc153611cab50d7eb6292076f46c5e5e\transformed\rules\lib\META-INF\com.android.tools\r8\coroutines.pro
 # When editing this file, update the following files as well:
 # - META-INF/proguard/coroutines.pro
 # - META-INF/com.android.tools/proguard/coroutines.pro
@@ -523,8 +588,8 @@
 
 # An annotation used for build tooling, won't be directly accessed.
 -dontwarn org.codehaus.mojo.animal_sniffer.IgnoreJRERequirement
-# End of content from C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9ef791d148a094908e1cf4efb2596884\transformed\rules\lib\META-INF\com.android.tools\r8\coroutines.pro
-# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7fd3d1f0d1e88fe53742940d8fc1ff82\transformed\rules\lib\META-INF\com.android.tools\r8-from-1.6.0\coroutines.pro
+# End of content from C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\cc153611cab50d7eb6292076f46c5e5e\transformed\rules\lib\META-INF\com.android.tools\r8\coroutines.pro
+# The proguard configuration file for the following section is C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\fcbf384f5305e0c31c72737508763e32\transformed\rules\lib\META-INF\com.android.tools\r8-from-1.6.0\coroutines.pro
 # Allow R8 to optimize away the FastServiceLoader.
 # Together with ServiceLoader optimization in R8
 # this results in direct instantiation when loading Dispatchers.Main
@@ -549,72 +614,7 @@
     boolean getDEBUG() return false;
     boolean getRECOVER_STACK_TRACES() return false;
 }
-# End of content from C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7fd3d1f0d1e88fe53742940d8fc1ff82\transformed\rules\lib\META-INF\com.android.tools\r8-from-1.6.0\coroutines.pro
-# The proguard configuration file for the following section is E:\Coding\Launcher\app\build\intermediates\aapt_proguard_file\release\processReleaseResources\aapt_rules.txt
--keep class androidx.core.app.CoreComponentFactory { <init>(); }
--keep class androidx.startup.InitializationProvider { <init>(); }
--keep class com.android.billingclient.api.ProxyBillingActivity { <init>(); }
--keep class com.android.billingclient.api.ProxyBillingActivityV2 { <init>(); }
--keep class com.google.android.datatransport.runtime.backends.TransportBackendDiscovery { <init>(); }
--keep class com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver { <init>(); }
--keep class com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService { <init>(); }
--keep class com.google.android.gms.common.api.GoogleApiActivity { <init>(); }
--keep class com.shoki.launcher.HiddenAppsActivity { <init>(); }
--keep class com.shoki.launcher.LauncherActivity { <init>(); }
--keep class com.shoki.launcher.MainActivity { <init>(); }
--keep class com.shoki.launcher.SettingsActivity { <init>(); }
--keep class com.shoki.launcher.ShokiApp { <init>(); }
--keep class com.shoki.launcher.service.AppLimitMonitorService { <init>(); }
--keep class com.shoki.launcher.service.BootReceiver { <init>(); }
--keep class com.shoki.launcher.service.DuolingoNotificationListener { <init>(); }
--keep class android.widget.Space { <init>(android.content.Context, android.util.AttributeSet); }
-
--keep class androidx.appcompat.app.AlertController$RecycleListView { <init>(android.content.Context, android.util.AttributeSet); }
-
--keep class androidx.appcompat.view.menu.ActionMenuItemView { <init>(android.content.Context, android.util.AttributeSet); }
-
--keep class androidx.appcompat.view.menu.ExpandedMenuView { <init>(android.content.Context, android.util.AttributeSet); }
-
--keep class androidx.appcompat.view.menu.ListMenuItemView { <init>(android.content.Context, android.util.AttributeSet); }
-
--keep class androidx.appcompat.widget.ActionBarContainer { <init>(android.content.Context, android.util.AttributeSet); }
-
--keep class androidx.appcompat.widget.ActionBarContextView { <init>(android.content.Context, android.util.AttributeSet); }
-
--keep class androidx.appcompat.widget.ActionBarOverlayLayout { <init>(android.content.Context, android.util.AttributeSet); }
-
--keep class androidx.appcompat.widget.ActionMenuView { <init>(android.content.Context, android.util.AttributeSet); }
-
--keep class androidx.appcompat.widget.ActivityChooserView$InnerLayout { <init>(android.content.Context, android.util.AttributeSet); }
-
--keep class androidx.appcompat.widget.AlertDialogLayout { <init>(android.content.Context, android.util.AttributeSet); }
-
--keep class androidx.appcompat.widget.ButtonBarLayout { <init>(android.content.Context, android.util.AttributeSet); }
-
--keep class androidx.appcompat.widget.ContentFrameLayout { <init>(android.content.Context, android.util.AttributeSet); }
-
--keep class androidx.appcompat.widget.DialogTitle { <init>(android.content.Context, android.util.AttributeSet); }
-
--keep class androidx.appcompat.widget.FitWindowsFrameLayout { <init>(android.content.Context, android.util.AttributeSet); }
-
--keep class androidx.appcompat.widget.FitWindowsLinearLayout { <init>(android.content.Context, android.util.AttributeSet); }
-
--keep class androidx.appcompat.widget.SearchView$SearchAutoComplete { <init>(android.content.Context, android.util.AttributeSet); }
-
--keep class androidx.appcompat.widget.SwitchCompat { <init>(android.content.Context, android.util.AttributeSet); }
-
--keep class androidx.appcompat.widget.Toolbar { <init>(android.content.Context, android.util.AttributeSet); }
-
--keep class androidx.appcompat.widget.ViewStubCompat { <init>(android.content.Context, android.util.AttributeSet); }
-
--keep class androidx.core.widget.NestedScrollView { <init>(android.content.Context, android.util.AttributeSet); }
-
--keep class androidx.recyclerview.widget.RecyclerView { <init>(android.content.Context, android.util.AttributeSet); }
-
--keep class com.shoki.launcher.ui.BreathingBackdropView { <init>(android.content.Context, android.util.AttributeSet); }
-
-
-# End of content from E:\Coding\Launcher\app\build\intermediates\aapt_proguard_file\release\processReleaseResources\aapt_rules.txt
+# End of content from C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\fcbf384f5305e0c31c72737508763e32\transformed\rules\lib\META-INF\com.android.tools\r8-from-1.6.0\coroutines.pro
 # The proguard configuration file for the following section is <unknown>
 
 # End of content from <unknown>

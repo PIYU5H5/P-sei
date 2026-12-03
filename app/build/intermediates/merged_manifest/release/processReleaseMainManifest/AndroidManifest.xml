@@ -6,7 +6,7 @@
 
     <uses-sdk
         android:minSdkVersion="26"
-        android:targetSdkVersion="34" />
+        android:targetSdkVersion="36" />
 
     <!-- Hard Constraint: NO android.permission.INTERNET -->
     <!-- Permission to expand the status bar / notification shade on swipe down -->

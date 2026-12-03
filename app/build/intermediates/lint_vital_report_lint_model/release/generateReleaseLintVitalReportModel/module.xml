@@ -4,11 +4,11 @@
     name=":app"
     type="APP"
     maven="Shoki:app:unspecified"
-    agpVersion="8.4.2"
+    agpVersion="8.9.1"
     buildFolder="build"
-    bootClassPath="C:\Users\PIYUSH\AppData\Local\Android\Sdk\platforms\android-34\android.jar;C:\Users\PIYUSH\AppData\Local\Android\Sdk\build-tools\34.0.0\core-lambda-stubs.jar"
+    bootClassPath="C:\Users\PIYUSH\AppData\Local\Android\Sdk\platforms\android-36\android.jar;C:\Users\PIYUSH\AppData\Local\Android\Sdk\build-tools\35.0.0\core-lambda-stubs.jar"
     javaSourceLevel="17"
-    compileTarget="android-34">
+    compileTarget="android-36">
   <lintOptions
       abortOnError="true"
       absolutePaths="true"

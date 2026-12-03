@@ -2,11 +2,11 @@
     name="release"
     package="com.shoki.launcher"
     minSdkVersion="26"
-    targetSdkVersion="34"
+    targetSdkVersion="36"
     shrinking="true"
     mergedManifest="build\intermediates\merged_manifest\release\processReleaseMainManifest\AndroidManifest.xml"
     manifestMergeReport="build\outputs\logs\manifest-merger-release-report.txt"
-    proguardFiles="build\intermediates\default_proguard_files\global\proguard-android-optimize.txt-8.4.2;proguard-rules.pro"
+    proguardFiles="build\intermediates\default_proguard_files\global\proguard-android-optimize.txt-8.9.1;proguard-rules.pro"
     partialResultsDir="build\intermediates\lint_vital_partial_results\release\lintVitalAnalyzeRelease\out">
   <buildFeatures
       viewBinding="true"
@@ -28,6 +28,6 @@
       applicationId="com.shoki.launcher"
       generatedSourceFolders="build\generated\ap_generated_sources\release\out;build\generated\data_binding_base_class_source_out\release\out"
       generatedResourceFolders="build\generated\res\resValues\release"
-      desugaredMethodsFiles="C:\Users\PIYUSH\.gradle\caches\8.9\transforms\d0516b1e5dcc17c57add089aa3eca512\transformed\D8BackportedDesugaredMethods.txt">
+      desugaredMethodsFiles="C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\22697b70482433d842f30766bb98fe55\transformed\D8BackportedDesugaredMethods.txt">
   </artifact>
 </variant>

@@ -4,47 +4,47 @@ ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:2:1-167:12
 INJECTED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:2:1-167:12
 INJECTED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:2:1-167:12
 INJECTED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:2:1-167:12
-MERGED from [androidx.databinding:viewbinding:8.4.2] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\4e5d28d5e9f9f4730974a9c3243121a6\transformed\viewbinding-8.4.2\AndroidManifest.xml:2:1-7:12
-MERGED from [androidx.appcompat:appcompat-resources:1.6.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\06d6748a76ae186bcf2a013203889041\transformed\appcompat-resources-1.6.1\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.appcompat:appcompat:1.6.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7417d8c619773e32092d3532d18f8a8b\transformed\appcompat-1.6.1\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.recyclerview:recyclerview:1.3.2] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\67b50426c5384c86a31a3195a9288215\transformed\recyclerview-1.3.2\AndroidManifest.xml:17:1-22:12
-MERGED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:2:1-38:12
-MERGED from [com.google.android.gms:play-services-location:19.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\1c0104dd358777aef83b3359afe3770b\transformed\play-services-location-19.0.0\AndroidManifest.xml:2:1-9:12
-MERGED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\79038ce8ff428b9492368b4cbf2fe73a\transformed\play-services-base-18.5.0\AndroidManifest.xml:2:1-7:12
-MERGED from [com.google.android.gms:play-services-tasks:18.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\e72240334bdf83ec000c256e76b00635\transformed\play-services-tasks-18.2.0\AndroidManifest.xml:2:1-5:12
-MERGED from [com.google.android.gms:play-services-places-placereport:17.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\c84b6d1ca8906289a5e38a74f41d523d\transformed\play-services-places-placereport-17.0.0\AndroidManifest.xml:17:1-24:12
-MERGED from [com.google.android.gms:play-services-basement:18.4.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\8236351a01a5e94257d084ecc4285139\transformed\play-services-basement-18.4.0\AndroidManifest.xml:2:1-9:12
-MERGED from [androidx.fragment:fragment:1.3.6] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\61407c69f4b83332e648b44902c46a44\transformed\fragment-1.3.6\AndroidManifest.xml:17:1-24:12
-MERGED from [androidx.activity:activity:1.6.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\2cabcf52ed420a283060219ddb9bfe1f\transformed\activity-1.6.0\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7962ef4e6070d9d51819ed45de54f13a\transformed\drawerlayout-1.0.0\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.emoji2:emoji2-views-helper:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\26f6a8ada91027efe05b6081f39cfcb4\transformed\emoji2-views-helper-1.2.0\AndroidManifest.xml:2:1-7:12
-MERGED from [androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9e9c674b632de5e139bc5906d051fe70\transformed\emoji2-1.2.0\AndroidManifest.xml:17:1-35:12
-MERGED from [androidx.viewpager:viewpager:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\df24741ccc542b85598adaec815f2c8e\transformed\viewpager-1.0.0\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.customview:customview:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\22151219e160eaac476ac6921956363e\transformed\customview-1.0.0\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\6fc6457be738fd43246d0988303accd4\transformed\vectordrawable-animated-1.1.0\AndroidManifest.xml:17:1-24:12
-MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\548da754201aecc96da31b85c6ed43b0\transformed\vectordrawable-1.1.0\AndroidManifest.xml:17:1-24:12
-MERGED from [androidx.loader:loader:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\c9907d63ef05854c9e74f2e011c3a162\transformed\loader-1.0.0\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:17:1-30:12
-MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\58505bdae8417c8a3e211ba8f01d8c6b\transformed\customview-poolingcontainer-1.0.0\AndroidManifest.xml:17:1-23:12
-MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.5.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\80472c39c0ded1d7b6a79151f2dbfa4a\transformed\lifecycle-viewmodel-2.5.1\AndroidManifest.xml:17:1-24:12
-MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.5.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\5eee31e7108e8e08c477a1a23341273d\transformed\lifecycle-viewmodel-savedstate-2.5.1\AndroidManifest.xml:17:1-24:12
-MERGED from [androidx.core:core-ktx:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9f0049873d32c5bfa35f92c7419ccda3\transformed\core-ktx-1.12.0\AndroidManifest.xml:2:1-7:12
-MERGED from [androidx.savedstate:savedstate:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\3781b62f19285cf8d9fb386862063d4f\transformed\savedstate-1.2.0\AndroidManifest.xml:17:1-24:12
-MERGED from [androidx.annotation:annotation-experimental:1.3.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\dd8e0133d306f9a5fa89012c9231423b\transformed\annotation-experimental-1.3.0\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b19a2cecffcb18bb85b0923cfbb5fac7\transformed\cursoradapter-1.0.0\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\52ed8d67b53872301ce5933a5501c7ba\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:17:1-37:12
-MERGED from [androidx.lifecycle:lifecycle-runtime:2.5.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\057ce2e3f6db9b33461bb40c181b302c\transformed\lifecycle-runtime-2.5.1\AndroidManifest.xml:17:1-24:12
-MERGED from [com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:15:1-37:12
-MERGED from [com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7ee4ed9aa2dcb8f1802f1f82a08da8e3\transformed\transport-runtime-3.1.8\AndroidManifest.xml:15:1-41:12
-MERGED from [com.google.android.datatransport:transport-api:3.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\e3e401ac406dc439b2080813bf1e0f7b\transformed\transport-api-3.0.0\AndroidManifest.xml:15:1-22:12
-MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\c90894742cf0e15e36ddaa059a7b24fc\transformed\interpolator-1.0.0\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\0c2da0f440a3e55eedf372880387a4f5\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:17:1-27:12
-MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\f777a77e2ba32ab77a03adcce7c66046\transformed\startup-runtime-1.1.1\AndroidManifest.xml:17:1-33:12
-MERGED from [androidx.tracing:tracing:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\fbb89d9b5bac666e27da8fb53c344d3d\transformed\tracing-1.0.0\AndroidManifest.xml:17:1-24:12
-MERGED from [androidx.lifecycle:lifecycle-livedata:2.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\6588d8c0c8f50875b4fdd19b103b51b5\transformed\lifecycle-livedata-2.0.0\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.5.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\fba96052d7f2865c267eeda153c1713c\transformed\lifecycle-livedata-core-2.5.1\AndroidManifest.xml:17:1-24:12
-MERGED from [androidx.arch.core:core-runtime:2.1.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\d4cc2e2730af596c5bce70bca969916c\transformed\core-runtime-2.1.0\AndroidManifest.xml:17:1-24:12
-MERGED from [com.google.firebase:firebase-encoders-json:18.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9a3814fb059a23fe052da37bcbe1d966\transformed\firebase-encoders-json-18.0.0\AndroidManifest.xml:15:1-23:12
+MERGED from [androidx.databinding:viewbinding:8.9.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\cca47e06b723ed9e2b9b6a20232a7342\transformed\viewbinding-8.9.1\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.appcompat:appcompat-resources:1.6.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\095a61c553cbc4a2cade2e076ecc6855\transformed\appcompat-resources-1.6.1\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.appcompat:appcompat:1.6.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\c75ad84eb0518b9e4054017fd73a6795\transformed\appcompat-1.6.1\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.recyclerview:recyclerview:1.3.2] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\e7aa94cefeb7b22804cdba02163fe83d\transformed\recyclerview-1.3.2\AndroidManifest.xml:17:1-22:12
+MERGED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:2:1-38:12
+MERGED from [com.google.android.gms:play-services-location:19.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\94c0372439957eaab27f27b740a25573\transformed\play-services-location-19.0.0\AndroidManifest.xml:2:1-9:12
+MERGED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\c811ce5e48ef81de7a9a658bc789238c\transformed\play-services-base-18.5.0\AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\97090937a3c2c6de742e199d7ea1d8e1\transformed\play-services-tasks-18.2.0\AndroidManifest.xml:2:1-5:12
+MERGED from [com.google.android.gms:play-services-places-placereport:17.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\91222484f75c7baa3c967be1392ec140\transformed\play-services-places-placereport-17.0.0\AndroidManifest.xml:17:1-24:12
+MERGED from [com.google.android.gms:play-services-basement:18.4.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\a44643834fa06bdb7b13b4481bc140c0\transformed\play-services-basement-18.4.0\AndroidManifest.xml:2:1-9:12
+MERGED from [androidx.fragment:fragment:1.3.6] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\8c150ce8b0cbabe5f3dab4030510fc4d\transformed\fragment-1.3.6\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.activity:activity:1.6.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d240217784df54be475e477179b81dfe\transformed\activity-1.6.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\a8611c2d6b08a35d482034be597fe7d5\transformed\drawerlayout-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.emoji2:emoji2-views-helper:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\b4c52eeff5ed897b5ea9a5aeb57c5f76\transformed\emoji2-views-helper-1.2.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:17:1-35:12
+MERGED from [androidx.viewpager:viewpager:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\278735fc2d170d48d72675f2f7d5b7b2\transformed\viewpager-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.customview:customview:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d311e2834a8ce33d3a59834276a9b575\transformed\customview-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\cda86f8b43e7bdb0c0e203ea49169472\transformed\vectordrawable-animated-1.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\ab97432f102bc8c9712a005405810cf9\transformed\vectordrawable-1.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.loader:loader:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\ddb58932080d95293934463e4ef841c7\transformed\loader-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:17:1-30:12
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\ca845d3737e25c6fe4184b2d983e7e1d\transformed\customview-poolingcontainer-1.0.0\AndroidManifest.xml:17:1-23:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.5.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\ab9e3863737d24138e63122f23fa6101\transformed\lifecycle-viewmodel-2.5.1\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.5.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\9b88301ea478998899240969d4edad3f\transformed\lifecycle-viewmodel-savedstate-2.5.1\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.core:core-ktx:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\646e3496595511f7cb41478f4bb066f8\transformed\core-ktx-1.12.0\AndroidManifest.xml:2:1-7:12
+MERGED from [androidx.savedstate:savedstate:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\ed0fc488db953d16670231f42403f3b6\transformed\savedstate-1.2.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.annotation:annotation-experimental:1.3.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\3d109fd524cc58663f5e1dd01bec8287\transformed\annotation-experimental-1.3.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\57b427807632ace8b536197232b57c86\transformed\cursoradapter-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\97a8cc32534446c2c79c9d9aed8aaf3a\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:17:1-37:12
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.5.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d6058a20811383e906a0835ceed841ed\transformed\lifecycle-runtime-2.5.1\AndroidManifest.xml:17:1-24:12
+MERGED from [com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:15:1-37:12
+MERGED from [com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:15:1-41:12
+MERGED from [com.google.android.datatransport:transport-api:3.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d2a8d42ecc9f4ae10dadf417581d3a99\transformed\transport-api-3.0.0\AndroidManifest.xml:15:1-22:12
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\af747be6f6b031ff23b67f3ccee9e3ef\transformed\interpolator-1.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\0918fe15538975ca4f10e235de0f26e7\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:17:1-27:12
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f9dff10a5fad122e963279d0cc68c67d\transformed\startup-runtime-1.1.1\AndroidManifest.xml:17:1-33:12
+MERGED from [androidx.tracing:tracing:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\e14c54cf2fbff9132241a85fa535ed89\transformed\tracing-1.0.0\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\7e6937963ea6818cdaed346b6e908bd2\transformed\lifecycle-livedata-2.0.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.5.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\46d6039bc5624b65bc78bea435173ecf\transformed\lifecycle-livedata-core-2.5.1\AndroidManifest.xml:17:1-24:12
+MERGED from [androidx.arch.core:core-runtime:2.1.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\1623b1b3139fe000ac7ccd3ff4e1a905\transformed\core-runtime-2.1.0\AndroidManifest.xml:17:1-24:12
+MERGED from [com.google.firebase:firebase-encoders-json:18.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\df4ae293389fb082887c5e4430b9d02f\transformed\firebase-encoders-json-18.0.0\AndroidManifest.xml:15:1-23:12
 	package
 		INJECTED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml
 	android:versionName
@@ -95,8 +95,8 @@ ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:25:5-82
 		ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:25:22-79
 queries
 ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:32:5-55:15
-MERGED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:12:5-19:15
-MERGED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:12:5-19:15
+MERGED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:12:5-19:15
+MERGED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:12:5-19:15
 intent#action:name:android.intent.action.MAIN+category:name:android.intent.category.LAUNCHER
 ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:33:9-36:18
 action#android.intent.action.MAIN
@@ -144,36 +144,36 @@ ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:53:13-45
 application
 ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:57:5-165:19
 INJECTED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:57:5-165:19
-MERGED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:21:5-36:19
-MERGED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:21:5-36:19
-MERGED from [com.google.android.gms:play-services-location:19.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\1c0104dd358777aef83b3359afe3770b\transformed\play-services-location-19.0.0\AndroidManifest.xml:7:5-20
-MERGED from [com.google.android.gms:play-services-location:19.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\1c0104dd358777aef83b3359afe3770b\transformed\play-services-location-19.0.0\AndroidManifest.xml:7:5-20
-MERGED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\79038ce8ff428b9492368b4cbf2fe73a\transformed\play-services-base-18.5.0\AndroidManifest.xml:4:5-6:19
-MERGED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\79038ce8ff428b9492368b4cbf2fe73a\transformed\play-services-base-18.5.0\AndroidManifest.xml:4:5-6:19
-MERGED from [com.google.android.gms:play-services-tasks:18.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\e72240334bdf83ec000c256e76b00635\transformed\play-services-tasks-18.2.0\AndroidManifest.xml:4:5-20
-MERGED from [com.google.android.gms:play-services-tasks:18.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\e72240334bdf83ec000c256e76b00635\transformed\play-services-tasks-18.2.0\AndroidManifest.xml:4:5-20
-MERGED from [com.google.android.gms:play-services-places-placereport:17.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\c84b6d1ca8906289a5e38a74f41d523d\transformed\play-services-places-placereport-17.0.0\AndroidManifest.xml:22:5-20
-MERGED from [com.google.android.gms:play-services-places-placereport:17.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\c84b6d1ca8906289a5e38a74f41d523d\transformed\play-services-places-placereport-17.0.0\AndroidManifest.xml:22:5-20
-MERGED from [com.google.android.gms:play-services-basement:18.4.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\8236351a01a5e94257d084ecc4285139\transformed\play-services-basement-18.4.0\AndroidManifest.xml:5:5-7:19
-MERGED from [com.google.android.gms:play-services-basement:18.4.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\8236351a01a5e94257d084ecc4285139\transformed\play-services-basement-18.4.0\AndroidManifest.xml:5:5-7:19
-MERGED from [androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9e9c674b632de5e139bc5906d051fe70\transformed\emoji2-1.2.0\AndroidManifest.xml:23:5-33:19
-MERGED from [androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9e9c674b632de5e139bc5906d051fe70\transformed\emoji2-1.2.0\AndroidManifest.xml:23:5-33:19
-MERGED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:28:5-89
-MERGED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:28:5-89
-MERGED from [androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\52ed8d67b53872301ce5933a5501c7ba\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:25:5-35:19
-MERGED from [androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\52ed8d67b53872301ce5933a5501c7ba\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:25:5-35:19
-MERGED from [com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:27:5-35:19
-MERGED from [com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:27:5-35:19
-MERGED from [com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7ee4ed9aa2dcb8f1802f1f82a08da8e3\transformed\transport-runtime-3.1.8\AndroidManifest.xml:25:5-39:19
-MERGED from [com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7ee4ed9aa2dcb8f1802f1f82a08da8e3\transformed\transport-runtime-3.1.8\AndroidManifest.xml:25:5-39:19
-MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\0c2da0f440a3e55eedf372880387a4f5\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
-MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\0c2da0f440a3e55eedf372880387a4f5\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
-MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\f777a77e2ba32ab77a03adcce7c66046\transformed\startup-runtime-1.1.1\AndroidManifest.xml:25:5-31:19
-MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\f777a77e2ba32ab77a03adcce7c66046\transformed\startup-runtime-1.1.1\AndroidManifest.xml:25:5-31:19
+MERGED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:21:5-36:19
+MERGED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:21:5-36:19
+MERGED from [com.google.android.gms:play-services-location:19.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\94c0372439957eaab27f27b740a25573\transformed\play-services-location-19.0.0\AndroidManifest.xml:7:5-20
+MERGED from [com.google.android.gms:play-services-location:19.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\94c0372439957eaab27f27b740a25573\transformed\play-services-location-19.0.0\AndroidManifest.xml:7:5-20
+MERGED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\c811ce5e48ef81de7a9a658bc789238c\transformed\play-services-base-18.5.0\AndroidManifest.xml:4:5-6:19
+MERGED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\c811ce5e48ef81de7a9a658bc789238c\transformed\play-services-base-18.5.0\AndroidManifest.xml:4:5-6:19
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\97090937a3c2c6de742e199d7ea1d8e1\transformed\play-services-tasks-18.2.0\AndroidManifest.xml:4:5-20
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\97090937a3c2c6de742e199d7ea1d8e1\transformed\play-services-tasks-18.2.0\AndroidManifest.xml:4:5-20
+MERGED from [com.google.android.gms:play-services-places-placereport:17.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\91222484f75c7baa3c967be1392ec140\transformed\play-services-places-placereport-17.0.0\AndroidManifest.xml:22:5-20
+MERGED from [com.google.android.gms:play-services-places-placereport:17.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\91222484f75c7baa3c967be1392ec140\transformed\play-services-places-placereport-17.0.0\AndroidManifest.xml:22:5-20
+MERGED from [com.google.android.gms:play-services-basement:18.4.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\a44643834fa06bdb7b13b4481bc140c0\transformed\play-services-basement-18.4.0\AndroidManifest.xml:5:5-7:19
+MERGED from [com.google.android.gms:play-services-basement:18.4.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\a44643834fa06bdb7b13b4481bc140c0\transformed\play-services-basement-18.4.0\AndroidManifest.xml:5:5-7:19
+MERGED from [androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:23:5-33:19
+MERGED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:28:5-89
+MERGED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:28:5-89
+MERGED from [androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\97a8cc32534446c2c79c9d9aed8aaf3a\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:25:5-35:19
+MERGED from [androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\97a8cc32534446c2c79c9d9aed8aaf3a\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:25:5-35:19
+MERGED from [com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:27:5-35:19
+MERGED from [com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:27:5-35:19
+MERGED from [com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:25:5-39:19
+MERGED from [com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:25:5-39:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\0918fe15538975ca4f10e235de0f26e7\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\0918fe15538975ca4f10e235de0f26e7\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:24:5-25:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f9dff10a5fad122e963279d0cc68c67d\transformed\startup-runtime-1.1.1\AndroidManifest.xml:25:5-31:19
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f9dff10a5fad122e963279d0cc68c67d\transformed\startup-runtime-1.1.1\AndroidManifest.xml:25:5-31:19
 	android:extractNativeLibs
 		INJECTED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml
 	android:appComponentFactory
-		ADDED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:28:18-86
+		ADDED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:28:18-86
 	android:supportsRtl
 		ADDED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml:65:9-35
 	android:label
@@ -322,229 +322,229 @@ uses-sdk
 INJECTED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml reason: use-sdk injection requested
 INJECTED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml
 INJECTED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml
-MERGED from [androidx.databinding:viewbinding:8.4.2] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\4e5d28d5e9f9f4730974a9c3243121a6\transformed\viewbinding-8.4.2\AndroidManifest.xml:5:5-44
-MERGED from [androidx.databinding:viewbinding:8.4.2] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\4e5d28d5e9f9f4730974a9c3243121a6\transformed\viewbinding-8.4.2\AndroidManifest.xml:5:5-44
-MERGED from [androidx.appcompat:appcompat-resources:1.6.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\06d6748a76ae186bcf2a013203889041\transformed\appcompat-resources-1.6.1\AndroidManifest.xml:20:5-44
-MERGED from [androidx.appcompat:appcompat-resources:1.6.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\06d6748a76ae186bcf2a013203889041\transformed\appcompat-resources-1.6.1\AndroidManifest.xml:20:5-44
-MERGED from [androidx.appcompat:appcompat:1.6.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7417d8c619773e32092d3532d18f8a8b\transformed\appcompat-1.6.1\AndroidManifest.xml:20:5-44
-MERGED from [androidx.appcompat:appcompat:1.6.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7417d8c619773e32092d3532d18f8a8b\transformed\appcompat-1.6.1\AndroidManifest.xml:20:5-44
-MERGED from [androidx.recyclerview:recyclerview:1.3.2] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\67b50426c5384c86a31a3195a9288215\transformed\recyclerview-1.3.2\AndroidManifest.xml:20:5-44
-MERGED from [androidx.recyclerview:recyclerview:1.3.2] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\67b50426c5384c86a31a3195a9288215\transformed\recyclerview-1.3.2\AndroidManifest.xml:20:5-44
-MERGED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:6:5-8:41
-MERGED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:6:5-8:41
-MERGED from [com.google.android.gms:play-services-location:19.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\1c0104dd358777aef83b3359afe3770b\transformed\play-services-location-19.0.0\AndroidManifest.xml:5:5-44
-MERGED from [com.google.android.gms:play-services-location:19.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\1c0104dd358777aef83b3359afe3770b\transformed\play-services-location-19.0.0\AndroidManifest.xml:5:5-44
-MERGED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\79038ce8ff428b9492368b4cbf2fe73a\transformed\play-services-base-18.5.0\AndroidManifest.xml:3:5-44
-MERGED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\79038ce8ff428b9492368b4cbf2fe73a\transformed\play-services-base-18.5.0\AndroidManifest.xml:3:5-44
-MERGED from [com.google.android.gms:play-services-tasks:18.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\e72240334bdf83ec000c256e76b00635\transformed\play-services-tasks-18.2.0\AndroidManifest.xml:3:5-44
-MERGED from [com.google.android.gms:play-services-tasks:18.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\e72240334bdf83ec000c256e76b00635\transformed\play-services-tasks-18.2.0\AndroidManifest.xml:3:5-44
-MERGED from [com.google.android.gms:play-services-places-placereport:17.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\c84b6d1ca8906289a5e38a74f41d523d\transformed\play-services-places-placereport-17.0.0\AndroidManifest.xml:20:5-44
-MERGED from [com.google.android.gms:play-services-places-placereport:17.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\c84b6d1ca8906289a5e38a74f41d523d\transformed\play-services-places-placereport-17.0.0\AndroidManifest.xml:20:5-44
-MERGED from [com.google.android.gms:play-services-basement:18.4.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\8236351a01a5e94257d084ecc4285139\transformed\play-services-basement-18.4.0\AndroidManifest.xml:3:5-44
-MERGED from [com.google.android.gms:play-services-basement:18.4.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\8236351a01a5e94257d084ecc4285139\transformed\play-services-basement-18.4.0\AndroidManifest.xml:3:5-44
-MERGED from [androidx.fragment:fragment:1.3.6] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\61407c69f4b83332e648b44902c46a44\transformed\fragment-1.3.6\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.fragment:fragment:1.3.6] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\61407c69f4b83332e648b44902c46a44\transformed\fragment-1.3.6\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.activity:activity:1.6.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\2cabcf52ed420a283060219ddb9bfe1f\transformed\activity-1.6.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.activity:activity:1.6.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\2cabcf52ed420a283060219ddb9bfe1f\transformed\activity-1.6.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7962ef4e6070d9d51819ed45de54f13a\transformed\drawerlayout-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7962ef4e6070d9d51819ed45de54f13a\transformed\drawerlayout-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.emoji2:emoji2-views-helper:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\26f6a8ada91027efe05b6081f39cfcb4\transformed\emoji2-views-helper-1.2.0\AndroidManifest.xml:5:5-44
-MERGED from [androidx.emoji2:emoji2-views-helper:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\26f6a8ada91027efe05b6081f39cfcb4\transformed\emoji2-views-helper-1.2.0\AndroidManifest.xml:5:5-44
-MERGED from [androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9e9c674b632de5e139bc5906d051fe70\transformed\emoji2-1.2.0\AndroidManifest.xml:21:5-44
-MERGED from [androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9e9c674b632de5e139bc5906d051fe70\transformed\emoji2-1.2.0\AndroidManifest.xml:21:5-44
-MERGED from [androidx.viewpager:viewpager:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\df24741ccc542b85598adaec815f2c8e\transformed\viewpager-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.viewpager:viewpager:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\df24741ccc542b85598adaec815f2c8e\transformed\viewpager-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.customview:customview:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\22151219e160eaac476ac6921956363e\transformed\customview-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.customview:customview:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\22151219e160eaac476ac6921956363e\transformed\customview-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\6fc6457be738fd43246d0988303accd4\transformed\vectordrawable-animated-1.1.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\6fc6457be738fd43246d0988303accd4\transformed\vectordrawable-animated-1.1.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\548da754201aecc96da31b85c6ed43b0\transformed\vectordrawable-1.1.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\548da754201aecc96da31b85c6ed43b0\transformed\vectordrawable-1.1.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.loader:loader:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\c9907d63ef05854c9e74f2e011c3a162\transformed\loader-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.loader:loader:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\c9907d63ef05854c9e74f2e011c3a162\transformed\loader-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\58505bdae8417c8a3e211ba8f01d8c6b\transformed\customview-poolingcontainer-1.0.0\AndroidManifest.xml:20:5-21:38
-MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\58505bdae8417c8a3e211ba8f01d8c6b\transformed\customview-poolingcontainer-1.0.0\AndroidManifest.xml:20:5-21:38
-MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.5.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\80472c39c0ded1d7b6a79151f2dbfa4a\transformed\lifecycle-viewmodel-2.5.1\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.5.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\80472c39c0ded1d7b6a79151f2dbfa4a\transformed\lifecycle-viewmodel-2.5.1\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.5.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\5eee31e7108e8e08c477a1a23341273d\transformed\lifecycle-viewmodel-savedstate-2.5.1\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.5.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\5eee31e7108e8e08c477a1a23341273d\transformed\lifecycle-viewmodel-savedstate-2.5.1\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.core:core-ktx:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9f0049873d32c5bfa35f92c7419ccda3\transformed\core-ktx-1.12.0\AndroidManifest.xml:5:5-44
-MERGED from [androidx.core:core-ktx:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9f0049873d32c5bfa35f92c7419ccda3\transformed\core-ktx-1.12.0\AndroidManifest.xml:5:5-44
-MERGED from [androidx.savedstate:savedstate:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\3781b62f19285cf8d9fb386862063d4f\transformed\savedstate-1.2.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.savedstate:savedstate:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\3781b62f19285cf8d9fb386862063d4f\transformed\savedstate-1.2.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.annotation:annotation-experimental:1.3.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\dd8e0133d306f9a5fa89012c9231423b\transformed\annotation-experimental-1.3.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.annotation:annotation-experimental:1.3.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\dd8e0133d306f9a5fa89012c9231423b\transformed\annotation-experimental-1.3.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b19a2cecffcb18bb85b0923cfbb5fac7\transformed\cursoradapter-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b19a2cecffcb18bb85b0923cfbb5fac7\transformed\cursoradapter-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\52ed8d67b53872301ce5933a5501c7ba\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:21:5-23:41
-MERGED from [androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\52ed8d67b53872301ce5933a5501c7ba\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:21:5-23:41
-MERGED from [androidx.lifecycle:lifecycle-runtime:2.5.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\057ce2e3f6db9b33461bb40c181b302c\transformed\lifecycle-runtime-2.5.1\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.lifecycle:lifecycle-runtime:2.5.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\057ce2e3f6db9b33461bb40c181b302c\transformed\lifecycle-runtime-2.5.1\AndroidManifest.xml:20:5-22:41
-MERGED from [com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:18:5-20:41
-MERGED from [com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:18:5-20:41
-MERGED from [com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7ee4ed9aa2dcb8f1802f1f82a08da8e3\transformed\transport-runtime-3.1.8\AndroidManifest.xml:18:5-20:41
-MERGED from [com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7ee4ed9aa2dcb8f1802f1f82a08da8e3\transformed\transport-runtime-3.1.8\AndroidManifest.xml:18:5-20:41
-MERGED from [com.google.android.datatransport:transport-api:3.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\e3e401ac406dc439b2080813bf1e0f7b\transformed\transport-api-3.0.0\AndroidManifest.xml:18:5-20:41
-MERGED from [com.google.android.datatransport:transport-api:3.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\e3e401ac406dc439b2080813bf1e0f7b\transformed\transport-api-3.0.0\AndroidManifest.xml:18:5-20:41
-MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\c90894742cf0e15e36ddaa059a7b24fc\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\c90894742cf0e15e36ddaa059a7b24fc\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\0c2da0f440a3e55eedf372880387a4f5\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\0c2da0f440a3e55eedf372880387a4f5\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\f777a77e2ba32ab77a03adcce7c66046\transformed\startup-runtime-1.1.1\AndroidManifest.xml:21:5-23:41
-MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\f777a77e2ba32ab77a03adcce7c66046\transformed\startup-runtime-1.1.1\AndroidManifest.xml:21:5-23:41
-MERGED from [androidx.tracing:tracing:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\fbb89d9b5bac666e27da8fb53c344d3d\transformed\tracing-1.0.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.tracing:tracing:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\fbb89d9b5bac666e27da8fb53c344d3d\transformed\tracing-1.0.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.lifecycle:lifecycle-livedata:2.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\6588d8c0c8f50875b4fdd19b103b51b5\transformed\lifecycle-livedata-2.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.lifecycle:lifecycle-livedata:2.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\6588d8c0c8f50875b4fdd19b103b51b5\transformed\lifecycle-livedata-2.0.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.5.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\fba96052d7f2865c267eeda153c1713c\transformed\lifecycle-livedata-core-2.5.1\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.5.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\fba96052d7f2865c267eeda153c1713c\transformed\lifecycle-livedata-core-2.5.1\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.arch.core:core-runtime:2.1.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\d4cc2e2730af596c5bce70bca969916c\transformed\core-runtime-2.1.0\AndroidManifest.xml:20:5-22:41
-MERGED from [androidx.arch.core:core-runtime:2.1.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\d4cc2e2730af596c5bce70bca969916c\transformed\core-runtime-2.1.0\AndroidManifest.xml:20:5-22:41
-MERGED from [com.google.firebase:firebase-encoders-json:18.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9a3814fb059a23fe052da37bcbe1d966\transformed\firebase-encoders-json-18.0.0\AndroidManifest.xml:19:5-21:41
-MERGED from [com.google.firebase:firebase-encoders-json:18.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9a3814fb059a23fe052da37bcbe1d966\transformed\firebase-encoders-json-18.0.0\AndroidManifest.xml:19:5-21:41
+MERGED from [androidx.databinding:viewbinding:8.9.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\cca47e06b723ed9e2b9b6a20232a7342\transformed\viewbinding-8.9.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.databinding:viewbinding:8.9.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\cca47e06b723ed9e2b9b6a20232a7342\transformed\viewbinding-8.9.1\AndroidManifest.xml:5:5-44
+MERGED from [androidx.appcompat:appcompat-resources:1.6.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\095a61c553cbc4a2cade2e076ecc6855\transformed\appcompat-resources-1.6.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.appcompat:appcompat-resources:1.6.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\095a61c553cbc4a2cade2e076ecc6855\transformed\appcompat-resources-1.6.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.appcompat:appcompat:1.6.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\c75ad84eb0518b9e4054017fd73a6795\transformed\appcompat-1.6.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.appcompat:appcompat:1.6.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\c75ad84eb0518b9e4054017fd73a6795\transformed\appcompat-1.6.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.recyclerview:recyclerview:1.3.2] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\e7aa94cefeb7b22804cdba02163fe83d\transformed\recyclerview-1.3.2\AndroidManifest.xml:20:5-44
+MERGED from [androidx.recyclerview:recyclerview:1.3.2] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\e7aa94cefeb7b22804cdba02163fe83d\transformed\recyclerview-1.3.2\AndroidManifest.xml:20:5-44
+MERGED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:6:5-8:41
+MERGED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:6:5-8:41
+MERGED from [com.google.android.gms:play-services-location:19.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\94c0372439957eaab27f27b740a25573\transformed\play-services-location-19.0.0\AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-location:19.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\94c0372439957eaab27f27b740a25573\transformed\play-services-location-19.0.0\AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\c811ce5e48ef81de7a9a658bc789238c\transformed\play-services-base-18.5.0\AndroidManifest.xml:3:5-44
+MERGED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\c811ce5e48ef81de7a9a658bc789238c\transformed\play-services-base-18.5.0\AndroidManifest.xml:3:5-44
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\97090937a3c2c6de742e199d7ea1d8e1\transformed\play-services-tasks-18.2.0\AndroidManifest.xml:3:5-44
+MERGED from [com.google.android.gms:play-services-tasks:18.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\97090937a3c2c6de742e199d7ea1d8e1\transformed\play-services-tasks-18.2.0\AndroidManifest.xml:3:5-44
+MERGED from [com.google.android.gms:play-services-places-placereport:17.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\91222484f75c7baa3c967be1392ec140\transformed\play-services-places-placereport-17.0.0\AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.gms:play-services-places-placereport:17.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\91222484f75c7baa3c967be1392ec140\transformed\play-services-places-placereport-17.0.0\AndroidManifest.xml:20:5-44
+MERGED from [com.google.android.gms:play-services-basement:18.4.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\a44643834fa06bdb7b13b4481bc140c0\transformed\play-services-basement-18.4.0\AndroidManifest.xml:3:5-44
+MERGED from [com.google.android.gms:play-services-basement:18.4.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\a44643834fa06bdb7b13b4481bc140c0\transformed\play-services-basement-18.4.0\AndroidManifest.xml:3:5-44
+MERGED from [androidx.fragment:fragment:1.3.6] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\8c150ce8b0cbabe5f3dab4030510fc4d\transformed\fragment-1.3.6\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.fragment:fragment:1.3.6] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\8c150ce8b0cbabe5f3dab4030510fc4d\transformed\fragment-1.3.6\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.activity:activity:1.6.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d240217784df54be475e477179b81dfe\transformed\activity-1.6.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.activity:activity:1.6.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d240217784df54be475e477179b81dfe\transformed\activity-1.6.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\a8611c2d6b08a35d482034be597fe7d5\transformed\drawerlayout-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.drawerlayout:drawerlayout:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\a8611c2d6b08a35d482034be597fe7d5\transformed\drawerlayout-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.emoji2:emoji2-views-helper:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\b4c52eeff5ed897b5ea9a5aeb57c5f76\transformed\emoji2-views-helper-1.2.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.emoji2:emoji2-views-helper:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\b4c52eeff5ed897b5ea9a5aeb57c5f76\transformed\emoji2-views-helper-1.2.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:21:5-44
+MERGED from [androidx.viewpager:viewpager:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\278735fc2d170d48d72675f2f7d5b7b2\transformed\viewpager-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.viewpager:viewpager:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\278735fc2d170d48d72675f2f7d5b7b2\transformed\viewpager-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.customview:customview:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d311e2834a8ce33d3a59834276a9b575\transformed\customview-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.customview:customview:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d311e2834a8ce33d3a59834276a9b575\transformed\customview-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\cda86f8b43e7bdb0c0e203ea49169472\transformed\vectordrawable-animated-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable-animated:1.1.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\cda86f8b43e7bdb0c0e203ea49169472\transformed\vectordrawable-animated-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\ab97432f102bc8c9712a005405810cf9\transformed\vectordrawable-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.vectordrawable:vectordrawable:1.1.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\ab97432f102bc8c9712a005405810cf9\transformed\vectordrawable-1.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.loader:loader:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\ddb58932080d95293934463e4ef841c7\transformed\loader-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.loader:loader:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\ddb58932080d95293934463e4ef841c7\transformed\loader-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\ca845d3737e25c6fe4184b2d983e7e1d\transformed\customview-poolingcontainer-1.0.0\AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.customview:customview-poolingcontainer:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\ca845d3737e25c6fe4184b2d983e7e1d\transformed\customview-poolingcontainer-1.0.0\AndroidManifest.xml:20:5-21:38
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.5.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\ab9e3863737d24138e63122f23fa6101\transformed\lifecycle-viewmodel-2.5.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.lifecycle:lifecycle-viewmodel:2.5.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\ab9e3863737d24138e63122f23fa6101\transformed\lifecycle-viewmodel-2.5.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.5.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\9b88301ea478998899240969d4edad3f\transformed\lifecycle-viewmodel-savedstate-2.5.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.lifecycle:lifecycle-viewmodel-savedstate:2.5.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\9b88301ea478998899240969d4edad3f\transformed\lifecycle-viewmodel-savedstate-2.5.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.core:core-ktx:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\646e3496595511f7cb41478f4bb066f8\transformed\core-ktx-1.12.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.core:core-ktx:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\646e3496595511f7cb41478f4bb066f8\transformed\core-ktx-1.12.0\AndroidManifest.xml:5:5-44
+MERGED from [androidx.savedstate:savedstate:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\ed0fc488db953d16670231f42403f3b6\transformed\savedstate-1.2.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.savedstate:savedstate:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\ed0fc488db953d16670231f42403f3b6\transformed\savedstate-1.2.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.annotation:annotation-experimental:1.3.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\3d109fd524cc58663f5e1dd01bec8287\transformed\annotation-experimental-1.3.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.annotation:annotation-experimental:1.3.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\3d109fd524cc58663f5e1dd01bec8287\transformed\annotation-experimental-1.3.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\57b427807632ace8b536197232b57c86\transformed\cursoradapter-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\57b427807632ace8b536197232b57c86\transformed\cursoradapter-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\97a8cc32534446c2c79c9d9aed8aaf3a\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\97a8cc32534446c2c79c9d9aed8aaf3a\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.5.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d6058a20811383e906a0835ceed841ed\transformed\lifecycle-runtime-2.5.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.lifecycle:lifecycle-runtime:2.5.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d6058a20811383e906a0835ceed841ed\transformed\lifecycle-runtime-2.5.1\AndroidManifest.xml:20:5-22:41
+MERGED from [com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:18:5-20:41
+MERGED from [com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:18:5-20:41
+MERGED from [com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:18:5-20:41
+MERGED from [com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:18:5-20:41
+MERGED from [com.google.android.datatransport:transport-api:3.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d2a8d42ecc9f4ae10dadf417581d3a99\transformed\transport-api-3.0.0\AndroidManifest.xml:18:5-20:41
+MERGED from [com.google.android.datatransport:transport-api:3.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d2a8d42ecc9f4ae10dadf417581d3a99\transformed\transport-api-3.0.0\AndroidManifest.xml:18:5-20:41
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\af747be6f6b031ff23b67f3ccee9e3ef\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\af747be6f6b031ff23b67f3ccee9e3ef\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\0918fe15538975ca4f10e235de0f26e7\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.versionedparcelable:versionedparcelable:1.1.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\0918fe15538975ca4f10e235de0f26e7\transformed\versionedparcelable-1.1.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f9dff10a5fad122e963279d0cc68c67d\transformed\startup-runtime-1.1.1\AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f9dff10a5fad122e963279d0cc68c67d\transformed\startup-runtime-1.1.1\AndroidManifest.xml:21:5-23:41
+MERGED from [androidx.tracing:tracing:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\e14c54cf2fbff9132241a85fa535ed89\transformed\tracing-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.tracing:tracing:1.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\e14c54cf2fbff9132241a85fa535ed89\transformed\tracing-1.0.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\7e6937963ea6818cdaed346b6e908bd2\transformed\lifecycle-livedata-2.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata:2.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\7e6937963ea6818cdaed346b6e908bd2\transformed\lifecycle-livedata-2.0.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.5.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\46d6039bc5624b65bc78bea435173ecf\transformed\lifecycle-livedata-core-2.5.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.5.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\46d6039bc5624b65bc78bea435173ecf\transformed\lifecycle-livedata-core-2.5.1\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.arch.core:core-runtime:2.1.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\1623b1b3139fe000ac7ccd3ff4e1a905\transformed\core-runtime-2.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [androidx.arch.core:core-runtime:2.1.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\1623b1b3139fe000ac7ccd3ff4e1a905\transformed\core-runtime-2.1.0\AndroidManifest.xml:20:5-22:41
+MERGED from [com.google.firebase:firebase-encoders-json:18.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\df4ae293389fb082887c5e4430b9d02f\transformed\firebase-encoders-json-18.0.0\AndroidManifest.xml:19:5-21:41
+MERGED from [com.google.firebase:firebase-encoders-json:18.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\df4ae293389fb082887c5e4430b9d02f\transformed\firebase-encoders-json-18.0.0\AndroidManifest.xml:19:5-21:41
 	android:targetSdkVersion
 		INJECTED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml
 	android:minSdkVersion
 		INJECTED from E:\Coding\Launcher\app\src\main\AndroidManifest.xml
 uses-permission#com.android.vending.BILLING
-ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:10:5-67
+ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:10:5-67
 	android:name
-		ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:10:22-64
+		ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:10:22-64
 intent#action:name:com.android.vending.billing.InAppBillingService.BIND
-ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:13:9-15:18
+ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:13:9-15:18
 action#com.android.vending.billing.InAppBillingService.BIND
-ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:14:13-91
+ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:14:13-91
 	android:name
-		ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:14:21-88
+		ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:14:21-88
 intent#action:name:com.google.android.apps.play.billingtestcompanion.BillingOverrideService.BIND
-ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:16:9-18:18
+ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:16:9-18:18
 action#com.google.android.apps.play.billingtestcompanion.BillingOverrideService.BIND
-ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:17:13-116
+ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:17:13-116
 	android:name
-		ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:17:21-113
+		ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:17:21-113
 meta-data#com.google.android.play.billingclient.version
-ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:22:9-24:37
+ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:22:9-24:37
 	android:value
-		ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:24:13-34
+		ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:24:13-34
 	android:name
-		ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:23:13-73
+		ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:23:13-73
 activity#com.android.billingclient.api.ProxyBillingActivity
-ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:26:9-30:75
+ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:26:9-30:75
 	android:exported
-		ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:29:13-37
+		ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:29:13-37
 	android:configChanges
-		ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:28:13-96
+		ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:28:13-96
 	android:theme
-		ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:30:13-72
+		ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:30:13-72
 	android:name
-		ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:27:13-78
+		ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:27:13-78
 activity#com.android.billingclient.api.ProxyBillingActivityV2
-ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:31:9-35:75
+ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:31:9-35:75
 	android:exported
-		ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:34:13-37
+		ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:34:13-37
 	android:configChanges
-		ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:33:13-96
+		ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:33:13-96
 	android:theme
-		ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:35:13-72
+		ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:35:13-72
 	android:name
-		ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:32:13-80
+		ADDED from [com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:32:13-80
 activity#com.google.android.gms.common.api.GoogleApiActivity
-ADDED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\79038ce8ff428b9492368b4cbf2fe73a\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:9-173
+ADDED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\c811ce5e48ef81de7a9a658bc789238c\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:9-173
 	android:exported
-		ADDED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\79038ce8ff428b9492368b4cbf2fe73a\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:146-170
+		ADDED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\c811ce5e48ef81de7a9a658bc789238c\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:146-170
 	android:theme
-		ADDED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\79038ce8ff428b9492368b4cbf2fe73a\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:86-145
+		ADDED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\c811ce5e48ef81de7a9a658bc789238c\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:86-145
 	android:name
-		ADDED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\79038ce8ff428b9492368b4cbf2fe73a\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:19-85
+		ADDED from [com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\c811ce5e48ef81de7a9a658bc789238c\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:19-85
 meta-data#com.google.android.gms.version
-ADDED from [com.google.android.gms:play-services-basement:18.4.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\8236351a01a5e94257d084ecc4285139\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:9-122
+ADDED from [com.google.android.gms:play-services-basement:18.4.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\a44643834fa06bdb7b13b4481bc140c0\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:9-122
 	android:value
-		ADDED from [com.google.android.gms:play-services-basement:18.4.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\8236351a01a5e94257d084ecc4285139\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:66-119
+		ADDED from [com.google.android.gms:play-services-basement:18.4.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\a44643834fa06bdb7b13b4481bc140c0\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:66-119
 	android:name
-		ADDED from [com.google.android.gms:play-services-basement:18.4.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\8236351a01a5e94257d084ecc4285139\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:20-65
+		ADDED from [com.google.android.gms:play-services-basement:18.4.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\a44643834fa06bdb7b13b4481bc140c0\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:20-65
 provider#androidx.startup.InitializationProvider
-ADDED from [androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9e9c674b632de5e139bc5906d051fe70\transformed\emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
-MERGED from [androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\52ed8d67b53872301ce5933a5501c7ba\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:26:9-34:20
-MERGED from [androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\52ed8d67b53872301ce5933a5501c7ba\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:26:9-34:20
-MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\f777a77e2ba32ab77a03adcce7c66046\transformed\startup-runtime-1.1.1\AndroidManifest.xml:26:9-30:34
-MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\f777a77e2ba32ab77a03adcce7c66046\transformed\startup-runtime-1.1.1\AndroidManifest.xml:26:9-30:34
+ADDED from [androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\97a8cc32534446c2c79c9d9aed8aaf3a\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:26:9-34:20
+MERGED from [androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\97a8cc32534446c2c79c9d9aed8aaf3a\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:26:9-34:20
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f9dff10a5fad122e963279d0cc68c67d\transformed\startup-runtime-1.1.1\AndroidManifest.xml:26:9-30:34
+MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f9dff10a5fad122e963279d0cc68c67d\transformed\startup-runtime-1.1.1\AndroidManifest.xml:26:9-30:34
 	tools:node
-		ADDED from [androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9e9c674b632de5e139bc5906d051fe70\transformed\emoji2-1.2.0\AndroidManifest.xml:28:13-31
+		ADDED from [androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:28:13-31
 	android:authorities
-		ADDED from [androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9e9c674b632de5e139bc5906d051fe70\transformed\emoji2-1.2.0\AndroidManifest.xml:26:13-68
+		ADDED from [androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:26:13-68
 	android:exported
-		ADDED from [androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9e9c674b632de5e139bc5906d051fe70\transformed\emoji2-1.2.0\AndroidManifest.xml:27:13-37
+		ADDED from [androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:27:13-37
 	android:name
-		ADDED from [androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9e9c674b632de5e139bc5906d051fe70\transformed\emoji2-1.2.0\AndroidManifest.xml:25:13-67
+		ADDED from [androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:25:13-67
 meta-data#androidx.emoji2.text.EmojiCompatInitializer
-ADDED from [androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9e9c674b632de5e139bc5906d051fe70\transformed\emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
+ADDED from [androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
 	android:value
-		ADDED from [androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9e9c674b632de5e139bc5906d051fe70\transformed\emoji2-1.2.0\AndroidManifest.xml:31:17-49
+		ADDED from [androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:31:17-49
 	android:name
-		ADDED from [androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9e9c674b632de5e139bc5906d051fe70\transformed\emoji2-1.2.0\AndroidManifest.xml:30:17-75
+		ADDED from [androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:30:17-75
 permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
-ADDED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:22:5-24:47
+ADDED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:22:5-24:47
 	android:protectionLevel
-		ADDED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:24:9-44
+		ADDED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:24:9-44
 	android:name
-		ADDED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:23:9-81
+		ADDED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:23:9-81
 permission#com.shoki.launcher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
-ADDED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:22:5-24:47
+ADDED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:22:5-24:47
 	android:protectionLevel
-		ADDED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:24:9-44
+		ADDED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:24:9-44
 	android:name
-		ADDED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:23:9-81
+		ADDED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:23:9-81
 uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
-ADDED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:26:5-97
+ADDED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:26:5-97
 	android:name
-		ADDED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:26:22-94
+		ADDED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:26:22-94
 uses-permission#com.shoki.launcher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
-ADDED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:26:5-97
+ADDED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:26:5-97
 	android:name
-		ADDED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:26:22-94
+		ADDED from [androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:26:22-94
 meta-data#androidx.lifecycle.ProcessLifecycleInitializer
-ADDED from [androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\52ed8d67b53872301ce5933a5501c7ba\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:31:13-33:52
+ADDED from [androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\97a8cc32534446c2c79c9d9aed8aaf3a\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:31:13-33:52
 	android:value
-		ADDED from [androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\52ed8d67b53872301ce5933a5501c7ba\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:33:17-49
+		ADDED from [androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\97a8cc32534446c2c79c9d9aed8aaf3a\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:33:17-49
 	android:name
-		ADDED from [androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\52ed8d67b53872301ce5933a5501c7ba\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:32:17-78
+		ADDED from [androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\97a8cc32534446c2c79c9d9aed8aaf3a\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:32:17-78
 uses-permission#android.permission.ACCESS_NETWORK_STATE
-ADDED from [com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:24:5-79
-MERGED from [com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7ee4ed9aa2dcb8f1802f1f82a08da8e3\transformed\transport-runtime-3.1.8\AndroidManifest.xml:22:5-79
-MERGED from [com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7ee4ed9aa2dcb8f1802f1f82a08da8e3\transformed\transport-runtime-3.1.8\AndroidManifest.xml:22:5-79
+ADDED from [com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:24:5-79
+MERGED from [com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:22:5-79
+MERGED from [com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:22:5-79
 	android:name
-		ADDED from [com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:24:22-76
+		ADDED from [com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:24:22-76
 uses-permission#android.permission.INTERNET
-ADDED from [com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:25:5-67
+ADDED from [com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:25:5-67
 	android:name
-		ADDED from [com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:25:22-64
+		ADDED from [com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:25:22-64
 service#com.google.android.datatransport.runtime.backends.TransportBackendDiscovery
-ADDED from [com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:28:9-34:19
-MERGED from [com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7ee4ed9aa2dcb8f1802f1f82a08da8e3\transformed\transport-runtime-3.1.8\AndroidManifest.xml:36:9-38:40
-MERGED from [com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7ee4ed9aa2dcb8f1802f1f82a08da8e3\transformed\transport-runtime-3.1.8\AndroidManifest.xml:36:9-38:40
+ADDED from [com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:28:9-34:19
+MERGED from [com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:36:9-38:40
+MERGED from [com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:36:9-38:40
 	android:exported
-		ADDED from [com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:30:13-37
+		ADDED from [com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:30:13-37
 	android:name
-		ADDED from [com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:29:13-103
+		ADDED from [com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:29:13-103
 meta-data#backend:com.google.android.datatransport.cct.CctBackendFactory
-ADDED from [com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:31:13-33:39
+ADDED from [com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:31:13-33:39
 	android:value
-		ADDED from [com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:33:17-36
+		ADDED from [com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:33:17-36
 	android:name
-		ADDED from [com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:32:17-94
+		ADDED from [com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:32:17-94
 service#com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService
-ADDED from [com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7ee4ed9aa2dcb8f1802f1f82a08da8e3\transformed\transport-runtime-3.1.8\AndroidManifest.xml:26:9-30:19
+ADDED from [com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:26:9-30:19
 	android:exported
-		ADDED from [com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7ee4ed9aa2dcb8f1802f1f82a08da8e3\transformed\transport-runtime-3.1.8\AndroidManifest.xml:28:13-37
+		ADDED from [com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:28:13-37
 	android:permission
-		ADDED from [com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7ee4ed9aa2dcb8f1802f1f82a08da8e3\transformed\transport-runtime-3.1.8\AndroidManifest.xml:29:13-69
+		ADDED from [com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:29:13-69
 	android:name
-		ADDED from [com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7ee4ed9aa2dcb8f1802f1f82a08da8e3\transformed\transport-runtime-3.1.8\AndroidManifest.xml:27:13-117
+		ADDED from [com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:27:13-117
 receiver#com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver
-ADDED from [com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7ee4ed9aa2dcb8f1802f1f82a08da8e3\transformed\transport-runtime-3.1.8\AndroidManifest.xml:32:9-34:40
+ADDED from [com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:32:9-34:40
 	android:exported
-		ADDED from [com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7ee4ed9aa2dcb8f1802f1f82a08da8e3\transformed\transport-runtime-3.1.8\AndroidManifest.xml:34:13-37
+		ADDED from [com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:34:13-37
 	android:name
-		ADDED from [com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7ee4ed9aa2dcb8f1802f1f82a08da8e3\transformed\transport-runtime-3.1.8\AndroidManifest.xml:33:13-132
+		ADDED from [com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:33:13-132

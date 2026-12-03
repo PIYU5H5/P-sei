@@ -6,7 +6,7 @@
 6
 7    <uses-sdk
 8        android:minSdkVersion="26"
-9        android:targetSdkVersion="34" />
+9        android:targetSdkVersion="36" />
 10
 11    <!-- Hard Constraint: NO android.permission.INTERNET -->
 12    <!-- Permission to expand the status bar / notification shade on swipe down -->
@@ -106,40 +106,40 @@
 61-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:53:19-42
 62        </intent>
 63        <intent>
-63-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:13:9-15:18
+63-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:13:9-15:18
 64            <action android:name="com.android.vending.billing.InAppBillingService.BIND" />
-64-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:14:13-91
-64-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:14:21-88
+64-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:14:13-91
+64-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:14:21-88
 65        </intent>
 66        <intent>
-66-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:16:9-18:18
+66-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:16:9-18:18
 67            <action android:name="com.google.android.apps.play.billingtestcompanion.BillingOverrideService.BIND" />
-67-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:17:13-116
-67-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:17:21-113
+67-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:17:13-116
+67-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:17:21-113
 68        </intent>
 69    </queries>
 70
 71    <uses-permission android:name="com.android.vending.BILLING" />
-71-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:10:5-67
-71-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:10:22-64
+71-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:10:5-67
+71-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:10:22-64
 72
 73    <permission
-73-->[androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:22:5-24:47
+73-->[androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:22:5-24:47
 74        android:name="com.shoki.launcher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-74-->[androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:23:9-81
+74-->[androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:23:9-81
 75        android:protectionLevel="signature" />
-75-->[androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:24:9-44
+75-->[androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:24:9-44
 76
 77    <uses-permission android:name="com.shoki.launcher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" /> <!-- Although the *SdkVersion is captured in gradle build files, this is required for non gradle builds -->
-77-->[androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:26:5-97
-77-->[androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:26:22-94
+77-->[androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:26:5-97
+77-->[androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:26:22-94
 78    <!-- <uses-sdk android:minSdkVersion="14"/> -->
 79    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-79-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:24:5-79
-79-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:24:22-76
+79-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:24:5-79
+79-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:24:22-76
 80    <uses-permission android:name="android.permission.INTERNET" />
-80-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:25:5-67
-80-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:25:22-64
+80-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:25:5-67
+80-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:25:22-64
 81
 82    <application
 82-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:57:5-165:19
@@ -148,7 +148,7 @@
 84        android:allowBackup="true"
 84-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:59:9-35
 85        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-85-->[androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\b2adead3c965649ab169fcf445a5dcfe\transformed\core-1.12.0\AndroidManifest.xml:28:18-86
+85-->[androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:28:18-86
 86        android:dataExtractionRules="@xml/data_extraction_rules"
 86-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:60:9-65
 87        android:extractNativeLibs="false"
@@ -330,99 +330,99 @@
 189        </receiver>
 190
 191        <meta-data
-191-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:22:9-24:37
+191-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:22:9-24:37
 192            android:name="com.google.android.play.billingclient.version"
-192-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:23:13-73
+192-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:23:13-73
 193            android:value="8.0.0" />
-193-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:24:13-34
+193-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:24:13-34
 194
 195        <activity
-195-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:26:9-30:75
+195-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:26:9-30:75
 196            android:name="com.android.billingclient.api.ProxyBillingActivity"
-196-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:27:13-78
+196-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:27:13-78
 197            android:configChanges="keyboard|keyboardHidden|screenLayout|screenSize|orientation"
-197-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:28:13-96
+197-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:28:13-96
 198            android:exported="false"
-198-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:29:13-37
+198-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:29:13-37
 199            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-199-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:30:13-72
+199-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:30:13-72
 200        <activity
-200-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:31:9-35:75
+200-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:31:9-35:75
 201            android:name="com.android.billingclient.api.ProxyBillingActivityV2"
-201-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:32:13-80
+201-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:32:13-80
 202            android:configChanges="keyboard|keyboardHidden|screenLayout|screenSize|orientation"
-202-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:33:13-96
+202-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:33:13-96
 203            android:exported="false"
-203-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:34:13-37
+203-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:34:13-37
 204            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-204-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\552ac750f4c4d39d0a4b7875c9a10bbb\transformed\billing-8.0.0\AndroidManifest.xml:35:13-72
+204-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:35:13-72
 205        <activity
-205-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\79038ce8ff428b9492368b4cbf2fe73a\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:9-173
+205-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\c811ce5e48ef81de7a9a658bc789238c\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:9-173
 206            android:name="com.google.android.gms.common.api.GoogleApiActivity"
-206-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\79038ce8ff428b9492368b4cbf2fe73a\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:19-85
+206-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\c811ce5e48ef81de7a9a658bc789238c\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:19-85
 207            android:exported="false"
-207-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\79038ce8ff428b9492368b4cbf2fe73a\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:146-170
+207-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\c811ce5e48ef81de7a9a658bc789238c\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:146-170
 208            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-208-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\79038ce8ff428b9492368b4cbf2fe73a\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:86-145
+208-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\c811ce5e48ef81de7a9a658bc789238c\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:86-145
 209
 210        <meta-data
-210-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\8236351a01a5e94257d084ecc4285139\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:9-122
+210-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\a44643834fa06bdb7b13b4481bc140c0\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:9-122
 211            android:name="com.google.android.gms.version"
-211-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\8236351a01a5e94257d084ecc4285139\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:20-65
+211-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\a44643834fa06bdb7b13b4481bc140c0\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:20-65
 212            android:value="@integer/google_play_services_version" />
-212-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\8236351a01a5e94257d084ecc4285139\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:66-119
+212-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\a44643834fa06bdb7b13b4481bc140c0\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:66-119
 213
 214        <provider
-214-->[androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9e9c674b632de5e139bc5906d051fe70\transformed\emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
+214-->[androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
 215            android:name="androidx.startup.InitializationProvider"
-215-->[androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9e9c674b632de5e139bc5906d051fe70\transformed\emoji2-1.2.0\AndroidManifest.xml:25:13-67
+215-->[androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:25:13-67
 216            android:authorities="com.shoki.launcher.androidx-startup"
-216-->[androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9e9c674b632de5e139bc5906d051fe70\transformed\emoji2-1.2.0\AndroidManifest.xml:26:13-68
+216-->[androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:26:13-68
 217            android:exported="false" >
-217-->[androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9e9c674b632de5e139bc5906d051fe70\transformed\emoji2-1.2.0\AndroidManifest.xml:27:13-37
+217-->[androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:27:13-37
 218            <meta-data
-218-->[androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9e9c674b632de5e139bc5906d051fe70\transformed\emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
+218-->[androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
 219                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-219-->[androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9e9c674b632de5e139bc5906d051fe70\transformed\emoji2-1.2.0\AndroidManifest.xml:30:17-75
+219-->[androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:30:17-75
 220                android:value="androidx.startup" />
-220-->[androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\9e9c674b632de5e139bc5906d051fe70\transformed\emoji2-1.2.0\AndroidManifest.xml:31:17-49
+220-->[androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:31:17-49
 221            <meta-data
-221-->[androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\52ed8d67b53872301ce5933a5501c7ba\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:31:13-33:52
+221-->[androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\97a8cc32534446c2c79c9d9aed8aaf3a\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:31:13-33:52
 222                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-222-->[androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\52ed8d67b53872301ce5933a5501c7ba\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:32:17-78
+222-->[androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\97a8cc32534446c2c79c9d9aed8aaf3a\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:32:17-78
 223                android:value="androidx.startup" />
-223-->[androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\52ed8d67b53872301ce5933a5501c7ba\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:33:17-49
+223-->[androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\97a8cc32534446c2c79c9d9aed8aaf3a\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:33:17-49
 224        </provider>
 225
 226        <service
-226-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:28:9-34:19
+226-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:28:9-34:19
 227            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
-227-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:29:13-103
+227-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:29:13-103
 228            android:exported="false" >
-228-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:30:13-37
+228-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:30:13-37
 229            <meta-data
-229-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:31:13-33:39
+229-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:31:13-33:39
 230                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
-230-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:32:17-94
+230-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:32:17-94
 231                android:value="cct" />
-231-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\cce6c17c1a107302271a90c8d0f593ce\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:33:17-36
+231-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:33:17-36
 232        </service>
 233        <service
-233-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7ee4ed9aa2dcb8f1802f1f82a08da8e3\transformed\transport-runtime-3.1.8\AndroidManifest.xml:26:9-30:19
+233-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:26:9-30:19
 234            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
-234-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7ee4ed9aa2dcb8f1802f1f82a08da8e3\transformed\transport-runtime-3.1.8\AndroidManifest.xml:27:13-117
+234-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:27:13-117
 235            android:exported="false"
-235-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7ee4ed9aa2dcb8f1802f1f82a08da8e3\transformed\transport-runtime-3.1.8\AndroidManifest.xml:28:13-37
+235-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:28:13-37
 236            android:permission="android.permission.BIND_JOB_SERVICE" >
-236-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7ee4ed9aa2dcb8f1802f1f82a08da8e3\transformed\transport-runtime-3.1.8\AndroidManifest.xml:29:13-69
+236-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:29:13-69
 237        </service>
 238
 239        <receiver
-239-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7ee4ed9aa2dcb8f1802f1f82a08da8e3\transformed\transport-runtime-3.1.8\AndroidManifest.xml:32:9-34:40
+239-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:32:9-34:40
 240            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
-240-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7ee4ed9aa2dcb8f1802f1f82a08da8e3\transformed\transport-runtime-3.1.8\AndroidManifest.xml:33:13-132
+240-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:33:13-132
 241            android:exported="false" />
-241-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.9\transforms\7ee4ed9aa2dcb8f1802f1f82a08da8e3\transformed\transport-runtime-3.1.8\AndroidManifest.xml:34:13-37
+241-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:34:13-37
 242    </application>
 243
 244</manifest>

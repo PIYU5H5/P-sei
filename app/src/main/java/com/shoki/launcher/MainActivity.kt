@@ -144,6 +144,15 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
     private var lastFittedTextSize: String? = null
     private var slotsNeedResize = true
     private var defaultHomeRequestSentAt = 0L
+    private var hasCheckedPostNotifications = false
+
+    private val notificationPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            AppLimitMonitorService.syncMonitoringState(this)
+        }
+    }
 
     private val defaultHomeRoleLauncher = registerForActivityResult(
         ActivityResultContracts.StartActivityForResult()
@@ -331,6 +340,15 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         isLaunchingApp = false
         AppLimitMonitorService.onLauncherResumed(this)
         AppLimitMonitorService.syncMonitoringState(this)
+
+        if (!hasCheckedPostNotifications &&
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            prefs.hasConfiguredLimits() &&
+            ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            hasCheckedPostNotifications = true
+            notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
 
         if (prefs.theme != currentAppliedTheme) {
             recreate()

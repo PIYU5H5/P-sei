@@ -1,10 +1,12 @@
 package com.shoki.launcher
 
+import android.Manifest
 import android.app.Dialog
 import android.app.KeyguardManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.content.pm.PackageManager
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.net.Uri
@@ -23,6 +25,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -70,6 +73,14 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
         defaultHomeRequestSentAt = 0L
+    }
+
+    private val notificationPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            AppLimitMonitorService.syncMonitoringState(this)
+        }
     }
 
     private val hiddenAppsAuthLauncher = registerForActivityResult(
@@ -379,6 +390,7 @@ class SettingsActivity : AppCompatActivity() {
                 showProShowcaseDialog("App Screen-Time Limits with gentle lockouts are a Shoki Pro feature.")
                 return@setOnClickListener
             }
+            ensureNotificationPermissionForLimits()
             if (!UsageHelper.hasUsagePermission(this)) {
                 AppLimitDialogHelper.showUsageAccessPromptDialog(this)
             } else if (!UsageHelper.hasOverlayPermission(this)) {
@@ -421,6 +433,30 @@ class SettingsActivity : AppCompatActivity() {
             activeBugDialog = BugReportHelper.showBugReportDialog(this, prefs.hideStatusBar) {
                 activeBugDialog = null
             }
+        }
+
+        // Privacy Policy
+        binding.rowPrivacyPolicy.setOnClickListener {
+            openPrivacyPolicy()
+        }
+    }
+
+    private fun openPrivacyPolicy() {
+        val url = getString(R.string.privacy_policy_url)
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+        } catch (e: Exception) {
+            val dialog = AlertDialog.Builder(this)
+                .setTitle(R.string.pref_privacy_policy)
+                .setMessage(
+                    "Shoki has no INTERNET permission, no ads, and no analytics.\n\n" +
+                        "Calendar, Usage Access, and Notification Listener data stay strictly on your device. " +
+                        "Shoki Pro purchases are processed securely by Google Play Billing.\n\n" +
+                        "Full policy: $url"
+                )
+                .setPositiveButton("OK", null)
+                .create()
+            InsetsUtils.showDialogPreservingStatusBar(dialog, prefs.hideStatusBar)
         }
     }
 
@@ -545,6 +581,18 @@ class SettingsActivity : AppCompatActivity() {
             }
         } finally {
             isBindingUiState = false
+        }
+    }
+
+    private fun ensureNotificationPermissionForLimits() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val granted = ContextCompat.checkSelfPermission(
+                this,
+                Manifest.permission.POST_NOTIFICATIONS
+            ) == PackageManager.PERMISSION_GRANTED
+            if (!granted) {
+                notificationPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+            }
         }
     }
 

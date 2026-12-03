@@ -962,6 +962,7 @@ id rowMindfulApps
 id rowMindfulDelay
 id rowMindfulDuration
 id rowPracticedToday
+id rowPrivacyPolicy
 id rowReportBug
 id rowScreenTimeGlance
 id rowShortcutBottomLeft
@@ -1302,6 +1303,8 @@ string pref_home_slots_count
 string pref_home_slots_count_summary
 string pref_manage_hidden
 string pref_manage_hidden_summary
+string pref_privacy_policy
+string pref_privacy_policy_summary
 string pref_report_bug
 string pref_report_bug_summary
 string pref_shortcut_bottom_left
@@ -1326,6 +1329,7 @@ string pref_theme
 string pref_theme_dark
 string pref_theme_light
 string pref_theme_system
+string privacy_policy_url
 string reassign_slot
 string rename_dialog_title
 string rename_hint

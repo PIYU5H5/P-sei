@@ -87,6 +87,8 @@
     <string name="pref_home_slots_count_summary">Currently showing %d apps</string>
     <string name="pref_manage_hidden">Manage Hidden Apps</string>
     <string name="pref_manage_hidden_summary">%d apps currently hidden</string>
+    <string name="pref_privacy_policy">Privacy Policy</string>
+    <string name="pref_privacy_policy_summary">View how Shoki handles permissions and offline privacy</string>
     <string name="pref_report_bug">Report a Bug</string>
     <string name="pref_report_bug_summary">Fill out an issue report and send it via email</string>
     <string name="pref_shortcut_bottom_left">Bottom-Left Shortcut</string>
@@ -111,6 +113,7 @@
     <string name="pref_theme_dark">Dark (AMOLED pure black)</string>
     <string name="pref_theme_light">Light</string>
     <string name="pref_theme_system">System default</string>
+    <string name="privacy_policy_url" translatable="false">https://piyu5h5.github.io/P-sei/privacy-policy.html</string>
     <string name="reassign_slot">Assign Slot</string>
     <string name="rename_dialog_title">Rename App</string>
     <string name="rename_hint">Enter new display name</string>

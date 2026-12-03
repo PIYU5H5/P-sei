@@ -1,8 +1,8 @@
 1<?xml version="1.0" encoding="utf-8"?>
 2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
 3    package="com.shoki.launcher"
-4    android:versionCode="1"
-5    android:versionName="1.0.0" >
+4    android:versionCode="3"
+5    android:versionName="1.0.2" >
 6
 7    <uses-sdk
 8        android:minSdkVersion="26"
@@ -37,392 +37,395 @@
 25    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
 25-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:21:5-89
 25-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:21:22-86
-26    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-26-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:22:5-81
-26-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:22:22-78
-27
-28    <!-- Allows launcher to trigger app uninstallation dialogs on Android 8.0+ / 11+ -->
-29    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
-29-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:25:5-82
-29-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:25:22-79
-30
-31    <!--
-32        Android 11+ (API 30+) Package Visibility requirement.
-33        Focused <queries> for LAUNCHER apps, Dialer, Camera, and Calendar across all OEMs
-34        without requesting QUERY_ALL_PACKAGES.
-35    -->
-36    <queries>
-36-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:32:5-55:15
-37        <intent>
-37-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:33:9-36:18
-38            <action android:name="android.intent.action.MAIN" />
-38-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:34:13-65
-38-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:34:21-62
-39
-40            <category android:name="android.intent.category.LAUNCHER" />
-40-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:35:13-73
-40-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:35:23-70
-41        </intent>
-42        <intent>
-42-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:37:9-40:18
-43            <action android:name="android.intent.action.MAIN" />
-43-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:34:13-65
-43-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:34:21-62
-44
-45            <category android:name="android.intent.category.HOME" />
-45-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:39:13-69
-45-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:39:23-66
-46        </intent>
-47        <intent>
-47-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:41:9-43:18
-48            <action android:name="android.intent.action.DIAL" />
-48-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:42:13-65
-48-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:42:21-62
-49        </intent>
-50        <intent>
-50-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:44:9-46:18
-51            <action android:name="android.media.action.STILL_IMAGE_CAMERA" />
-51-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:45:13-78
-51-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:45:21-75
-52        </intent>
-53        <intent>
-53-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:47:9-50:18
-54            <action android:name="android.intent.action.MAIN" />
-54-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:34:13-65
-54-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:34:21-62
-55
-56            <category android:name="android.intent.category.APP_CALENDAR" />
-56-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:49:13-77
-56-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:49:23-74
-57        </intent>
-58        <intent>
-58-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:51:9-54:18
-59            <action android:name="android.intent.action.SENDTO" />
-59-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:52:13-67
-59-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:52:21-64
-60
-61            <data android:scheme="mailto" />
-61-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:53:13-45
-61-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:53:19-42
-62        </intent>
-63        <intent>
-63-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:13:9-15:18
-64            <action android:name="com.android.vending.billing.InAppBillingService.BIND" />
-64-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:14:13-91
-64-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:14:21-88
-65        </intent>
-66        <intent>
-66-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:16:9-18:18
-67            <action android:name="com.google.android.apps.play.billingtestcompanion.BillingOverrideService.BIND" />
-67-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:17:13-116
-67-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:17:21-113
-68        </intent>
-69    </queries>
-70
-71    <uses-permission android:name="com.android.vending.BILLING" />
-71-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:10:5-67
-71-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:10:22-64
-72
-73    <permission
-73-->[androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:22:5-24:47
-74        android:name="com.shoki.launcher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
-74-->[androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:23:9-81
-75        android:protectionLevel="signature" />
-75-->[androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:24:9-44
-76
-77    <uses-permission android:name="com.shoki.launcher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" /> <!-- Although the *SdkVersion is captured in gradle build files, this is required for non gradle builds -->
-77-->[androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:26:5-97
-77-->[androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:26:22-94
-78    <!-- <uses-sdk android:minSdkVersion="14"/> -->
-79    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-79-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:24:5-79
-79-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:24:22-76
-80    <uses-permission android:name="android.permission.INTERNET" />
-80-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:25:5-67
-80-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:25:22-64
-81
-82    <application
-82-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:57:5-165:19
-83        android:name="com.shoki.launcher.ShokiApp"
-83-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:58:9-33
-84        android:allowBackup="true"
-84-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:59:9-35
-85        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
-85-->[androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:28:18-86
-86        android:dataExtractionRules="@xml/data_extraction_rules"
-86-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:60:9-65
-87        android:extractNativeLibs="false"
-88        android:fullBackupContent="@xml/backup_rules"
-88-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:61:9-54
-89        android:hardwareAccelerated="true"
-89-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:66:9-43
-90        android:icon="@mipmap/ic_launcher"
-90-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:62:9-43
-91        android:label="@string/app_name"
-91-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:64:9-41
-92        android:roundIcon="@mipmap/ic_launcher_round"
-92-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:63:9-54
-93        android:supportsRtl="true"
-93-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:65:9-35
-94        android:theme="@style/Theme.Shoki" >
-94-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:67:9-43
-95
-96        <!-- Main Home Launcher Activity (Registered with HOME + DEFAULT) -->
-97        <activity
-97-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:70:9-86:20
-98            android:name="com.shoki.launcher.MainActivity"
-98-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:71:13-41
-99            android:clearTaskOnLaunch="true"
-99-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:72:13-45
-100            android:configChanges="keyboard|keyboardHidden|mcc|mnc|navigation|orientation|screenSize|screenLayout|smallestScreenSize|uiMode"
-100-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:73:13-141
-101            android:exported="true"
-101-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:74:13-36
-102            android:hardwareAccelerated="true"
-102-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:75:13-47
-103            android:launchMode="singleTask"
-103-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:76:13-44
-104            android:screenOrientation="portrait"
-104-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:77:13-49
-105            android:stateNotNeeded="true"
-105-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:78:13-42
-106            android:windowSoftInputMode="adjustPan" >
-106-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:79:13-52
-107            <intent-filter>
-107-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:81:13-85:29
-108                <action android:name="android.intent.action.MAIN" />
-108-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:34:13-65
-108-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:34:21-62
-109
-110                <category android:name="android.intent.category.HOME" />
-110-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:39:13-69
-110-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:39:23-66
-111                <category android:name="android.intent.category.DEFAULT" />
-111-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:84:17-76
-111-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:84:27-73
-112            </intent-filter>
-113        </activity>
-114
-115        <!--
-116            Normal App Entry Activity (Registered ONLY with LAUNCHER).
-117            This guarantees that stock OEM launchers will display
-118            Shoki with its icon in the device's app drawer and home screen.
-119        -->
-120        <activity
-120-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:93:9-107:20
-121            android:name="com.shoki.launcher.LauncherActivity"
-121-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:94:13-45
-122            android:excludeFromRecents="true"
-122-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:95:13-46
-123            android:exported="true"
-123-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:96:13-36
-124            android:icon="@mipmap/ic_launcher"
-124-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:97:13-47
-125            android:label="@string/app_name"
-125-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:98:13-45
-126            android:noHistory="true"
-126-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:99:13-37
-127            android:roundIcon="@mipmap/ic_launcher_round"
-127-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:100:13-58
-128            android:taskAffinity=""
-128-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:101:13-36
-129            android:theme="@android:style/Theme.Translucent.NoTitleBar" >
-129-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:102:13-72
-130            <intent-filter>
-130-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:103:13-106:29
-131                <action android:name="android.intent.action.MAIN" />
-131-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:34:13-65
-131-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:34:21-62
-132
-133                <category android:name="android.intent.category.LAUNCHER" />
-133-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:35:13-73
-133-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:35:23-70
-134            </intent-filter>
-135        </activity>
-136
-137        <!-- Settings Screen (Text-only, lightweight) -->
-138        <activity
-138-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:110:9-116:56
-139            android:name="com.shoki.launcher.SettingsActivity"
-139-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:111:13-45
-140            android:excludeFromRecents="true"
-140-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:112:13-46
-141            android:exported="false"
-141-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:113:13-37
-142            android:label="@string/title_settings"
-142-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:114:13-51
-143            android:screenOrientation="portrait" />
-143-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:115:13-49
-144
-145        <!-- Hidden Apps Management Screen -->
-146        <activity
-146-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:119:9-125:56
-147            android:name="com.shoki.launcher.HiddenAppsActivity"
-147-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:120:13-47
-148            android:excludeFromRecents="true"
-148-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:121:13-46
-149            android:exported="false"
-149-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:122:13-37
-150            android:label="@string/title_hidden_apps"
-150-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:123:13-54
-151            android:screenOrientation="portrait" />
-151-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:124:13-49
-152
-153        <!--
-154            Duolingo Notification Listener Service (Optional auto-sync).
-155            Reads Duolingo streak notifications to update streak number and completion status automatically.
-156        -->
-157        <service
-157-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:131:9-139:19
-158            android:name="com.shoki.launcher.service.DuolingoNotificationListener"
-158-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:132:13-65
-159            android:exported="true"
-159-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:133:13-36
-160            android:label="Shoki Duolingo Sync"
-160-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:134:13-48
-161            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" >
-161-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:135:13-87
-162            <intent-filter>
-162-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:136:13-138:29
-163                <action android:name="android.service.notification.NotificationListenerService" />
-163-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:137:17-99
-163-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:137:25-96
-164            </intent-filter>
-165        </service>
-166
-167        <!--
-168            App Time-Limit Foreground Monitor Service.
-169            Enforces configured daily app limits across in-app expiry, notifications,
-170            Recents menu, and redirection links.
-171        -->
-172        <service
-172-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:146:9-153:19
-173            android:name="com.shoki.launcher.service.AppLimitMonitorService"
-173-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:147:13-59
-174            android:exported="false"
-174-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:148:13-37
-175            android:foregroundServiceType="specialUse" >
-175-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:149:13-55
-176            <property
-176-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:150:13-152:91
-177                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-177-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:151:17-76
-178                android:value="Digital wellbeing daily app timer and limit enforcement" />
-178-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:152:17-88
-179        </service>
-180
-181        <!-- Resumes active app limit monitoring after device reboot or app update -->
-182        <receiver
-182-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:156:9-163:20
-183            android:name="com.shoki.launcher.service.BootReceiver"
-183-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:157:13-49
-184            android:exported="true" >
-184-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:158:13-36
-185            <intent-filter>
-185-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:159:13-162:29
-186                <action android:name="android.intent.action.BOOT_COMPLETED" />
-186-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:160:17-79
-186-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:160:25-76
-187                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
-187-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:161:17-84
-187-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:161:25-81
-188            </intent-filter>
-189        </receiver>
-190
-191        <meta-data
-191-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:22:9-24:37
-192            android:name="com.google.android.play.billingclient.version"
-192-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:23:13-73
-193            android:value="8.0.0" />
-193-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:24:13-34
-194
-195        <activity
-195-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:26:9-30:75
-196            android:name="com.android.billingclient.api.ProxyBillingActivity"
-196-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:27:13-78
-197            android:configChanges="keyboard|keyboardHidden|screenLayout|screenSize|orientation"
-197-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:28:13-96
-198            android:exported="false"
-198-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:29:13-37
-199            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-199-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:30:13-72
-200        <activity
-200-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:31:9-35:75
-201            android:name="com.android.billingclient.api.ProxyBillingActivityV2"
-201-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:32:13-80
-202            android:configChanges="keyboard|keyboardHidden|screenLayout|screenSize|orientation"
-202-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:33:13-96
-203            android:exported="false"
-203-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:34:13-37
-204            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-204-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:35:13-72
-205        <activity
-205-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\c811ce5e48ef81de7a9a658bc789238c\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:9-173
-206            android:name="com.google.android.gms.common.api.GoogleApiActivity"
-206-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\c811ce5e48ef81de7a9a658bc789238c\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:19-85
-207            android:exported="false"
-207-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\c811ce5e48ef81de7a9a658bc789238c\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:146-170
-208            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-208-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\c811ce5e48ef81de7a9a658bc789238c\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:86-145
-209
-210        <meta-data
-210-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\a44643834fa06bdb7b13b4481bc140c0\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:9-122
-211            android:name="com.google.android.gms.version"
-211-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\a44643834fa06bdb7b13b4481bc140c0\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:20-65
-212            android:value="@integer/google_play_services_version" />
-212-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\a44643834fa06bdb7b13b4481bc140c0\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:66-119
-213
-214        <provider
-214-->[androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
-215            android:name="androidx.startup.InitializationProvider"
-215-->[androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:25:13-67
-216            android:authorities="com.shoki.launcher.androidx-startup"
-216-->[androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:26:13-68
-217            android:exported="false" >
-217-->[androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:27:13-37
-218            <meta-data
-218-->[androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
-219                android:name="androidx.emoji2.text.EmojiCompatInitializer"
-219-->[androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:30:17-75
-220                android:value="androidx.startup" />
-220-->[androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:31:17-49
-221            <meta-data
-221-->[androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\97a8cc32534446c2c79c9d9aed8aaf3a\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:31:13-33:52
-222                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
-222-->[androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\97a8cc32534446c2c79c9d9aed8aaf3a\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:32:17-78
-223                android:value="androidx.startup" />
-223-->[androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\97a8cc32534446c2c79c9d9aed8aaf3a\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:33:17-49
-224        </provider>
-225
-226        <service
-226-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:28:9-34:19
-227            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
-227-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:29:13-103
-228            android:exported="false" >
-228-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:30:13-37
-229            <meta-data
-229-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:31:13-33:39
-230                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
-230-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:32:17-94
-231                android:value="cct" />
-231-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:33:17-36
-232        </service>
-233        <service
-233-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:26:9-30:19
-234            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
-234-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:27:13-117
-235            android:exported="false"
-235-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:28:13-37
-236            android:permission="android.permission.BIND_JOB_SERVICE" >
-236-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:29:13-69
-237        </service>
-238
-239        <receiver
-239-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:32:9-34:40
-240            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
-240-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:33:13-132
-241            android:exported="false" />
-241-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:34:13-37
-242    </application>
-243
-244</manifest>
+26    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+26-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:22:5-77
+26-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:22:22-74
+27    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+27-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:23:5-81
+27-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:23:22-78
+28
+29    <!-- Allows launcher to trigger app uninstallation dialogs on Android 8.0+ / 11+ -->
+30    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+30-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:26:5-82
+30-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:26:22-79
+31
+32    <!--
+33        Android 11+ (API 30+) Package Visibility requirement.
+34        Focused <queries> for LAUNCHER apps, Dialer, Camera, and Calendar across all OEMs
+35        without requesting QUERY_ALL_PACKAGES.
+36    -->
+37    <queries>
+37-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:33:5-56:15
+38        <intent>
+38-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:34:9-37:18
+39            <action android:name="android.intent.action.MAIN" />
+39-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:35:13-65
+39-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:35:21-62
+40
+41            <category android:name="android.intent.category.LAUNCHER" />
+41-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:36:13-73
+41-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:36:23-70
+42        </intent>
+43        <intent>
+43-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:38:9-41:18
+44            <action android:name="android.intent.action.MAIN" />
+44-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:35:13-65
+44-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:35:21-62
+45
+46            <category android:name="android.intent.category.HOME" />
+46-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:40:13-69
+46-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:40:23-66
+47        </intent>
+48        <intent>
+48-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:42:9-44:18
+49            <action android:name="android.intent.action.DIAL" />
+49-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:43:13-65
+49-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:43:21-62
+50        </intent>
+51        <intent>
+51-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:45:9-47:18
+52            <action android:name="android.media.action.STILL_IMAGE_CAMERA" />
+52-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:46:13-78
+52-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:46:21-75
+53        </intent>
+54        <intent>
+54-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:48:9-51:18
+55            <action android:name="android.intent.action.MAIN" />
+55-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:35:13-65
+55-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:35:21-62
+56
+57            <category android:name="android.intent.category.APP_CALENDAR" />
+57-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:50:13-77
+57-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:50:23-74
+58        </intent>
+59        <intent>
+59-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:52:9-55:18
+60            <action android:name="android.intent.action.SENDTO" />
+60-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:53:13-67
+60-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:53:21-64
+61
+62            <data android:scheme="mailto" />
+62-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:54:13-45
+62-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:54:19-42
+63        </intent>
+64        <intent>
+64-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:13:9-15:18
+65            <action android:name="com.android.vending.billing.InAppBillingService.BIND" />
+65-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:14:13-91
+65-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:14:21-88
+66        </intent>
+67        <intent>
+67-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:16:9-18:18
+68            <action android:name="com.google.android.apps.play.billingtestcompanion.BillingOverrideService.BIND" />
+68-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:17:13-116
+68-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:17:21-113
+69        </intent>
+70    </queries>
+71
+72    <uses-permission android:name="com.android.vending.BILLING" />
+72-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:10:5-67
+72-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:10:22-64
+73
+74    <permission
+74-->[androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:22:5-24:47
+75        android:name="com.shoki.launcher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+75-->[androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:23:9-81
+76        android:protectionLevel="signature" />
+76-->[androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:24:9-44
+77
+78    <uses-permission android:name="com.shoki.launcher.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" /> <!-- Although the *SdkVersion is captured in gradle build files, this is required for non gradle builds -->
+78-->[androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:26:5-97
+78-->[androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:26:22-94
+79    <!-- <uses-sdk android:minSdkVersion="14"/> -->
+80    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+80-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:24:5-79
+80-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:24:22-76
+81    <uses-permission android:name="android.permission.INTERNET" />
+81-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:25:5-67
+81-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:25:22-64
+82
+83    <application
+83-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:58:5-166:19
+84        android:name="com.shoki.launcher.ShokiApp"
+84-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:59:9-33
+85        android:allowBackup="true"
+85-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:60:9-35
+86        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+86-->[androidx.core:core:1.12.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\4c6f7a883b0ada972e9a81c895d46003\transformed\core-1.12.0\AndroidManifest.xml:28:18-86
+87        android:dataExtractionRules="@xml/data_extraction_rules"
+87-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:61:9-65
+88        android:extractNativeLibs="false"
+89        android:fullBackupContent="@xml/backup_rules"
+89-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:62:9-54
+90        android:hardwareAccelerated="true"
+90-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:67:9-43
+91        android:icon="@mipmap/ic_launcher"
+91-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:63:9-43
+92        android:label="@string/app_name"
+92-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:65:9-41
+93        android:roundIcon="@mipmap/ic_launcher_round"
+93-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:64:9-54
+94        android:supportsRtl="true"
+94-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:66:9-35
+95        android:theme="@style/Theme.Shoki" >
+95-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:68:9-43
+96
+97        <!-- Main Home Launcher Activity (Registered with HOME + DEFAULT) -->
+98        <activity
+98-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:71:9-87:20
+99            android:name="com.shoki.launcher.MainActivity"
+99-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:72:13-41
+100            android:clearTaskOnLaunch="true"
+100-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:73:13-45
+101            android:configChanges="keyboard|keyboardHidden|mcc|mnc|navigation|orientation|screenSize|screenLayout|smallestScreenSize|uiMode"
+101-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:74:13-141
+102            android:exported="true"
+102-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:75:13-36
+103            android:hardwareAccelerated="true"
+103-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:76:13-47
+104            android:launchMode="singleTask"
+104-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:77:13-44
+105            android:screenOrientation="portrait"
+105-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:78:13-49
+106            android:stateNotNeeded="true"
+106-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:79:13-42
+107            android:windowSoftInputMode="adjustPan" >
+107-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:80:13-52
+108            <intent-filter>
+108-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:82:13-86:29
+109                <action android:name="android.intent.action.MAIN" />
+109-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:35:13-65
+109-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:35:21-62
+110
+111                <category android:name="android.intent.category.HOME" />
+111-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:40:13-69
+111-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:40:23-66
+112                <category android:name="android.intent.category.DEFAULT" />
+112-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:85:17-76
+112-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:85:27-73
+113            </intent-filter>
+114        </activity>
+115
+116        <!--
+117            Normal App Entry Activity (Registered ONLY with LAUNCHER).
+118            This guarantees that stock OEM launchers will display
+119            Shoki with its icon in the device's app drawer and home screen.
+120        -->
+121        <activity
+121-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:94:9-108:20
+122            android:name="com.shoki.launcher.LauncherActivity"
+122-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:95:13-45
+123            android:excludeFromRecents="true"
+123-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:96:13-46
+124            android:exported="true"
+124-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:97:13-36
+125            android:icon="@mipmap/ic_launcher"
+125-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:98:13-47
+126            android:label="@string/app_name"
+126-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:99:13-45
+127            android:noHistory="true"
+127-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:100:13-37
+128            android:roundIcon="@mipmap/ic_launcher_round"
+128-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:101:13-58
+129            android:taskAffinity=""
+129-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:102:13-36
+130            android:theme="@android:style/Theme.Translucent.NoTitleBar" >
+130-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:103:13-72
+131            <intent-filter>
+131-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:104:13-107:29
+132                <action android:name="android.intent.action.MAIN" />
+132-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:35:13-65
+132-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:35:21-62
+133
+134                <category android:name="android.intent.category.LAUNCHER" />
+134-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:36:13-73
+134-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:36:23-70
+135            </intent-filter>
+136        </activity>
+137
+138        <!-- Settings Screen (Text-only, lightweight) -->
+139        <activity
+139-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:111:9-117:56
+140            android:name="com.shoki.launcher.SettingsActivity"
+140-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:112:13-45
+141            android:excludeFromRecents="true"
+141-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:113:13-46
+142            android:exported="false"
+142-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:114:13-37
+143            android:label="@string/title_settings"
+143-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:115:13-51
+144            android:screenOrientation="portrait" />
+144-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:116:13-49
+145
+146        <!-- Hidden Apps Management Screen -->
+147        <activity
+147-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:120:9-126:56
+148            android:name="com.shoki.launcher.HiddenAppsActivity"
+148-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:121:13-47
+149            android:excludeFromRecents="true"
+149-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:122:13-46
+150            android:exported="false"
+150-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:123:13-37
+151            android:label="@string/title_hidden_apps"
+151-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:124:13-54
+152            android:screenOrientation="portrait" />
+152-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:125:13-49
+153
+154        <!--
+155            Duolingo Notification Listener Service (Optional auto-sync).
+156            Reads Duolingo streak notifications to update streak number and completion status automatically.
+157        -->
+158        <service
+158-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:132:9-140:19
+159            android:name="com.shoki.launcher.service.DuolingoNotificationListener"
+159-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:133:13-65
+160            android:exported="true"
+160-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:134:13-36
+161            android:label="Shoki Duolingo Sync"
+161-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:135:13-48
+162            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE" >
+162-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:136:13-87
+163            <intent-filter>
+163-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:137:13-139:29
+164                <action android:name="android.service.notification.NotificationListenerService" />
+164-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:138:17-99
+164-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:138:25-96
+165            </intent-filter>
+166        </service>
+167
+168        <!--
+169            App Time-Limit Foreground Monitor Service.
+170            Enforces configured daily app limits across in-app expiry, notifications,
+171            Recents menu, and redirection links.
+172        -->
+173        <service
+173-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:147:9-154:19
+174            android:name="com.shoki.launcher.service.AppLimitMonitorService"
+174-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:148:13-59
+175            android:exported="false"
+175-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:149:13-37
+176            android:foregroundServiceType="specialUse" >
+176-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:150:13-55
+177            <property
+177-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:151:13-153:91
+178                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+178-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:152:17-76
+179                android:value="Digital wellbeing daily app timer and limit enforcement" />
+179-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:153:17-88
+180        </service>
+181
+182        <!-- Resumes active app limit monitoring after device reboot or app update -->
+183        <receiver
+183-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:157:9-164:20
+184            android:name="com.shoki.launcher.service.BootReceiver"
+184-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:158:13-49
+185            android:exported="true" >
+185-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:159:13-36
+186            <intent-filter>
+186-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:160:13-163:29
+187                <action android:name="android.intent.action.BOOT_COMPLETED" />
+187-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:161:17-79
+187-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:161:25-76
+188                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+188-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:162:17-84
+188-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:162:25-81
+189            </intent-filter>
+190        </receiver>
+191
+192        <meta-data
+192-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:22:9-24:37
+193            android:name="com.google.android.play.billingclient.version"
+193-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:23:13-73
+194            android:value="8.0.0" />
+194-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:24:13-34
+195
+196        <activity
+196-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:26:9-30:75
+197            android:name="com.android.billingclient.api.ProxyBillingActivity"
+197-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:27:13-78
+198            android:configChanges="keyboard|keyboardHidden|screenLayout|screenSize|orientation"
+198-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:28:13-96
+199            android:exported="false"
+199-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:29:13-37
+200            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+200-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:30:13-72
+201        <activity
+201-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:31:9-35:75
+202            android:name="com.android.billingclient.api.ProxyBillingActivityV2"
+202-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:32:13-80
+203            android:configChanges="keyboard|keyboardHidden|screenLayout|screenSize|orientation"
+203-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:33:13-96
+204            android:exported="false"
+204-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:34:13-37
+205            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+205-->[com.android.billingclient:billing:8.0.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\d93e8abac1b187fc8e8eedb730d97651\transformed\billing-8.0.0\AndroidManifest.xml:35:13-72
+206        <activity
+206-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\c811ce5e48ef81de7a9a658bc789238c\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:9-173
+207            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+207-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\c811ce5e48ef81de7a9a658bc789238c\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:19-85
+208            android:exported="false"
+208-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\c811ce5e48ef81de7a9a658bc789238c\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:146-170
+209            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+209-->[com.google.android.gms:play-services-base:18.5.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\c811ce5e48ef81de7a9a658bc789238c\transformed\play-services-base-18.5.0\AndroidManifest.xml:5:86-145
+210
+211        <meta-data
+211-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\a44643834fa06bdb7b13b4481bc140c0\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:9-122
+212            android:name="com.google.android.gms.version"
+212-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\a44643834fa06bdb7b13b4481bc140c0\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:20-65
+213            android:value="@integer/google_play_services_version" />
+213-->[com.google.android.gms:play-services-basement:18.4.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\a44643834fa06bdb7b13b4481bc140c0\transformed\play-services-basement-18.4.0\AndroidManifest.xml:6:66-119
+214
+215        <provider
+215-->[androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:24:9-32:20
+216            android:name="androidx.startup.InitializationProvider"
+216-->[androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:25:13-67
+217            android:authorities="com.shoki.launcher.androidx-startup"
+217-->[androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:26:13-68
+218            android:exported="false" >
+218-->[androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:27:13-37
+219            <meta-data
+219-->[androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:29:13-31:52
+220                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+220-->[androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:30:17-75
+221                android:value="androidx.startup" />
+221-->[androidx.emoji2:emoji2:1.2.0] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\f427ee56f1407a07bf097ea37b65c9d1\transformed\emoji2-1.2.0\AndroidManifest.xml:31:17-49
+222            <meta-data
+222-->[androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\97a8cc32534446c2c79c9d9aed8aaf3a\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:31:13-33:52
+223                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+223-->[androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\97a8cc32534446c2c79c9d9aed8aaf3a\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:32:17-78
+224                android:value="androidx.startup" />
+224-->[androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\97a8cc32534446c2c79c9d9aed8aaf3a\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:33:17-49
+225        </provider>
+226
+227        <service
+227-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:28:9-34:19
+228            android:name="com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+228-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:29:13-103
+229            android:exported="false" >
+229-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:30:13-37
+230            <meta-data
+230-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:31:13-33:39
+231                android:name="backend:com.google.android.datatransport.cct.CctBackendFactory"
+231-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:32:17-94
+232                android:value="cct" />
+232-->[com.google.android.datatransport:transport-backend-cct:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\95ea2e047f48d445bcd3292f64ce403e\transformed\transport-backend-cct-3.1.8\AndroidManifest.xml:33:17-36
+233        </service>
+234        <service
+234-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:26:9-30:19
+235            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService"
+235-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:27:13-117
+236            android:exported="false"
+236-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:28:13-37
+237            android:permission="android.permission.BIND_JOB_SERVICE" >
+237-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:29:13-69
+238        </service>
+239
+240        <receiver
+240-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:32:9-34:40
+241            android:name="com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver"
+241-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:33:13-132
+242            android:exported="false" />
+242-->[com.google.android.datatransport:transport-runtime:3.1.8] C:\Users\PIYUSH\.gradle\caches\8.11.1\transforms\80a8e685f4985ac0298fbe15ad06b876\transformed\transport-runtime-3.1.8\AndroidManifest.xml:34:13-37
+243    </application>
+244
+245</manifest>

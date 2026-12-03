@@ -9673,6 +9673,7 @@ com.shoki.launcher.R$string:
     public static int pref_duolingo_auto_sync
     public static int pref_duolingo_auto_sync_summary
     public static int pref_manage_hidden
+    public static int pref_privacy_policy_summary
     public static int pref_report_bug
     public static int pref_report_bug_summary
     public static int pref_show_calendar
@@ -16362,7 +16363,6 @@ androidx.appcompat.app.AlertDialog$Builder:
     public static androidx.appcompat.app.AlertDialog$Builder setOnKeyListener()
     public static androidx.appcompat.app.AlertDialog$Builder setSingleChoiceItems()
     public static androidx.appcompat.app.AlertDialog$Builder setTitle()
-    public final void setTitle(int)
 androidx.appcompat.app.AlertDialog:
     public static android.widget.ListView getListView()
     public static int getThemeResId(android.view.ContextThemeWrapper,int)
@@ -21923,6 +21923,7 @@ com.shoki.launcher.service.AppLimitMonitorService$showLockoutOverlay$2:
 com.shoki.launcher.service.AppLimitMonitorService:
     public static final com.shoki.launcher.service.AppLimitMonitorService$Companion Companion
     static void <clinit>()
+    public static synthetic android.app.Notification buildGuardNotification$default(com.shoki.launcher.service.AppLimitMonitorService)
     public final void stopPolling()
 com.shoki.launcher.service.DuolingoNotificationListener$Companion
 com.shoki.launcher.service.DuolingoNotificationListener:
@@ -22241,7 +22242,6 @@ kotlin.text.StringsKt
 kotlin.text.StringsKt__StringsJVMKt:
     public static void getCASE_INSENSITIVE_ORDER()
     public static final boolean regionMatches(java.lang.String,java.lang.String,int,int,boolean)
-    public static boolean startsWith$default(java.lang.String,java.lang.String)
 kotlin.text.StringsKt__StringsKt:
     public static synthetic boolean contains$default(java.lang.String,java.lang.String)
     public static final int getLastIndex(java.lang.String)

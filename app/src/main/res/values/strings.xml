@@ -126,5 +126,8 @@
     <string name="bug_report_attach_device_summary">Phone model, Android version, app version, default home status</string>
     <string name="bug_report_send">Send Mail</string>
     <string name="bug_report_empty_error">Please describe the bug before sending</string>
+    <string name="privacy_policy_url" translatable="false">https://piyu5h5.github.io/P-sei/privacy-policy.html</string>
+    <string name="pref_privacy_policy">Privacy Policy</string>
+    <string name="pref_privacy_policy_summary">View how Shoki handles permissions and offline privacy</string>
 </resources>
 

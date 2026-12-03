@@ -84,6 +84,11 @@ class AppLimitMonitorService : Service() {
     private var cachedUsageMillis: Long = 0L
     private var cachedUsageCheckedAt: Long = 0L
 
+    private var notificationManager: NotificationManager? = null
+    private val appLabelCache = HashMap<String, String>()
+    private var lastNotificationKey: String = ""
+    private var lastNotificationAtMs: Long = 0L
+
     // Active full-screen lockout overlay state (UI-thread owned, read safely across threads via @Volatile)
     private var overlayRoot: View? = null
     @Volatile
@@ -133,6 +138,7 @@ class AppLimitMonitorService : Service() {
         usageStatsManager = getSystemService(Context.USAGE_STATS_SERVICE) as? UsageStatsManager
         powerManager = getSystemService(Context.POWER_SERVICE) as? PowerManager
         keyguardManager = getSystemService(Context.KEYGUARD_SERVICE) as? KeyguardManager
+        notificationManager = getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
 
         monitorThread = HandlerThread("ShokiLimitMonitorThread", Process.THREAD_PRIORITY_BACKGROUND).apply {
             start()
@@ -227,7 +233,24 @@ class AppLimitMonitorService : Service() {
 
     private fun startForegroundMinimal() {
         createNotificationChannel()
+        val notification = buildGuardNotification(
+            title = "Shoki Timer Guard",
+            text = "Monitoring daily app limits"
+        )
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+        } else {
+            startForeground(NOTIFICATION_ID, notification)
+        }
+        lastNotificationKey = "idle"
+    }
 
+    private fun buildGuardNotification(
+        title: String,
+        text: String,
+        progressMax: Int = 0,
+        progressCurrent: Int = 0
+    ): Notification {
         val tapIntent = Intent(this, MainActivity::class.java).apply {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP)
         }
@@ -240,30 +263,107 @@ class AppLimitMonitorService : Service() {
 
         val builder = Notification.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_timer_minimal)
-            .setContentTitle("Shoki Timer Guard")
-            .setContentText("Monitoring daily app limits")
+            .setContentTitle(title)
+            .setContentText(text)
             .setContentIntent(pendingIntent)
             .setOngoing(true)
             .setOnlyAlertOnce(true)
 
-        val notification = builder.build()
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            startForeground(NOTIFICATION_ID, notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+        if (progressMax > 0) {
+            builder.setProgress(progressMax, progressCurrent.coerceIn(0, progressMax), false)
+        }
+        return builder.build()
+    }
+
+    private fun updateGuardNotificationIdle() {
+        if (lastNotificationKey == "idle") return
+        lastNotificationKey = "idle"
+        lastNotificationAtMs = System.currentTimeMillis()
+        try {
+            notificationManager?.notify(
+                NOTIFICATION_ID,
+                buildGuardNotification(
+                    title = "Shoki Timer Guard",
+                    text = "Monitoring daily app limits"
+                )
+            )
+        } catch (e: Exception) {
+            // Ignored
+        }
+    }
+
+    private fun updateGuardNotificationForTimedApp(
+        pkg: String,
+        usedMillis: Long,
+        limitMinutes: Int,
+        isSnoozed: Boolean
+    ) {
+        val now = System.currentTimeMillis()
+        val usedSeconds = (usedMillis / 1000L).toInt().coerceAtLeast(0)
+        val key = "$pkg:$usedSeconds:$limitMinutes:$isSnoozed"
+        if (key == lastNotificationKey) return
+        if (lastNotificationKey.startsWith("$pkg:") && (now - lastNotificationAtMs < 900L)) {
+            return
+        }
+        lastNotificationKey = key
+        lastNotificationAtMs = now
+
+        val label = resolveAppLabel(pkg)
+        val usedText = formatDurationCompact(usedMillis)
+        val limitText = "${limitMinutes}m"
+
+        val title: String
+        val text: String
+        val progressMax: Int
+        val progressCurrent: Int
+
+        if (isSnoozed) {
+            title = "$label • Snoozed (+5m)"
+            text = "$usedText used today"
+            progressMax = 0
+            progressCurrent = 0
         } else {
-            startForeground(NOTIFICATION_ID, notification)
+            val limitMillis = limitMinutes * 60_000L
+            val remainingMillis = (limitMillis - usedMillis).coerceAtLeast(0L)
+            val remainingText = formatDurationCompact(remainingMillis)
+            title = "$label • $usedText / $limitText"
+            text = if (remainingMillis > 0L) "$remainingText left today" else "Daily limit reached"
+            progressMax = (limitMinutes * 60).coerceAtLeast(1)
+            progressCurrent = usedSeconds.coerceAtMost(progressMax)
+        }
+
+        try {
+            notificationManager?.notify(
+                NOTIFICATION_ID,
+                buildGuardNotification(title, text, progressMax, progressCurrent)
+            )
+        } catch (e: Exception) {
+            // Ignored
+        }
+    }
+
+    private fun formatDurationCompact(millis: Long): String {
+        val totalSecs = (millis / 1000L).coerceAtLeast(0L)
+        val hours = totalSecs / 3600L
+        val mins = (totalSecs % 3600L) / 60L
+        val secs = totalSecs % 60L
+        return when {
+            hours > 0L -> "${hours}h ${mins}m"
+            mins > 0L -> "${mins}m ${secs}s"
+            else -> "${secs}s"
         }
     }
 
     private fun createNotificationChannel() {
-        val manager = getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager ?: return
+        val manager = notificationManager ?: (getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager) ?: return
         if (manager.getNotificationChannel(CHANNEL_ID) != null) return
 
         val channel = NotificationChannel(
             CHANNEL_ID,
             "App Timer Guard",
-            NotificationManager.IMPORTANCE_MIN
+            NotificationManager.IMPORTANCE_LOW
         ).apply {
-            description = "Keeps daily app time limits active"
+            description = "Shows active app usage timers and enforces daily app limits"
             setShowBadge(false)
             enableLights(false)
             enableVibration(false)
@@ -461,27 +561,25 @@ class AppLimitMonitorService : Service() {
 
         pollDeltaEvents()
 
-        val activePkg = trackedForegroundPkg ?: return computePollDelayMs()
+        val activePkg = trackedForegroundPkg ?: run {
+            updateGuardNotificationIdle()
+            return computePollDelayMs()
+        }
         if (activePkg == packageName || isTransientOverlayPackage(activePkg)) {
             if (activeOverlayPkg != null && dismissOverlayOnHomeResume) {
                 mainHandler.post { removeOverlay() }
             }
+            updateGuardNotificationIdle()
             return POLL_HOME_FOREGROUND_MS
         }
 
-        val limitMinutes = configuredLimits[activePkg] ?: return POLL_IDLE_OTHER_MS
-        if (limitMinutes <= 0) return POLL_IDLE_OTHER_MS
-
-        if (prefs.isAppSnoozed(activePkg)) {
-            if (activeOverlayPkg == activePkg) {
-                mainHandler.post { removeOverlay() }
-            }
+        val limitMinutes = configuredLimits[activePkg] ?: run {
+            updateGuardNotificationIdle()
             return POLL_IDLE_OTHER_MS
         }
-
-        // If our overlay is already blocking this package on screen, keep waiting cleanly
-        if (activeOverlayPkg == activePkg && overlayRoot != null) {
-            return POLL_ACTIVE_LIMITED_MS
+        if (limitMinutes <= 0) {
+            updateGuardNotificationIdle()
+            return POLL_IDLE_OTHER_MS
         }
 
         val now = System.currentTimeMillis()
@@ -500,6 +598,21 @@ class AppLimitMonitorService : Service() {
             exact
         } else {
             cachedUsageMillis + (now - cachedUsageCheckedAt)
+        }
+
+        val isSnoozed = prefs.isAppSnoozed(activePkg)
+        updateGuardNotificationForTimedApp(activePkg, usedMillis, limitMinutes, isSnoozed)
+
+        if (isSnoozed) {
+            if (activeOverlayPkg == activePkg) {
+                mainHandler.post { removeOverlay() }
+            }
+            return POLL_ACTIVE_LIMITED_MS
+        }
+
+        // If our overlay is already blocking this package on screen, keep waiting cleanly
+        if (activeOverlayPkg == activePkg && overlayRoot != null) {
+            return POLL_ACTIVE_LIMITED_MS
         }
 
         if (usedMillis >= limitMillis) {
@@ -745,12 +858,15 @@ class AppLimitMonitorService : Service() {
     }
 
     private fun resolveAppLabel(pkg: String): String {
-        return try {
+        appLabelCache[pkg]?.let { return it }
+        val resolved = try {
             val info = packageManager.getApplicationInfo(pkg, 0)
             packageManager.getApplicationLabel(info).toString()
         } catch (e: Exception) {
             pkg.substringAfterLast('.')
         }
+        appLabelCache[pkg] = resolved
+        return resolved
     }
 
     private fun silentlyPauseMediaAudio() {
@@ -793,7 +909,7 @@ class AppLimitMonitorService : Service() {
     }
 
     companion object {
-        private const val CHANNEL_ID = "app_limits_monitor"
+        private const val CHANNEL_ID = "app_limits_guard_v2"
         private const val NOTIFICATION_ID = 1042
         private const val POLL_ACTIVE_LIMITED_MS = 750L
         private const val POLL_IDLE_OTHER_MS = 1600L

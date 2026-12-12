@@ -55,6 +55,9 @@ public final class ActivityMainBinding implements ViewBinding {
   public final LinearLayout drawerContainer;
 
   @NonNull
+  public final FrameLayout drawerListContainer;
+
+  @NonNull
   public final EditText etSearch;
 
   @NonNull
@@ -119,17 +122,17 @@ public final class ActivityMainBinding implements ViewBinding {
       @NonNull TextView btnBottomRight, @NonNull TextView btnClearSearch,
       @NonNull TextView btnConnectCalendar, @NonNull TextView btnSettings,
       @NonNull LinearLayout clockArea, @NonNull TextClock clockDate, @NonNull TextClock clockTime,
-      @NonNull LinearLayout drawerContainer, @NonNull EditText etSearch,
-      @NonNull LinearLayout homeContainer, @NonNull FrameLayout homeMiddleContainer,
-      @NonNull ImageView ivDuolingoFlame, @NonNull LinearLayout layoutCalendarContainer,
-      @NonNull LinearLayout layoutCalendarEvents, @NonNull LinearLayout layoutDailyIntent,
-      @NonNull LinearLayout layoutDailyIntentEmpty, @NonNull LinearLayout layoutDailyIntentItems,
-      @NonNull LinearLayout layoutDuolingoWidget, @NonNull FrameLayout rootLayout,
-      @NonNull RecyclerView rvAppDrawer, @NonNull LinearLayout searchHeader,
-      @NonNull LinearLayout slotsContainer, @NonNull TextView tvDailyIntentEmptyIcon,
-      @NonNull TextView tvDailyIntentEmptyText, @NonNull TextView tvDuolingoStreak,
-      @NonNull TextView tvEmptyApps, @NonNull TextView tvNoEvents,
-      @NonNull TextView tvScreenTimeGlance) {
+      @NonNull LinearLayout drawerContainer, @NonNull FrameLayout drawerListContainer,
+      @NonNull EditText etSearch, @NonNull LinearLayout homeContainer,
+      @NonNull FrameLayout homeMiddleContainer, @NonNull ImageView ivDuolingoFlame,
+      @NonNull LinearLayout layoutCalendarContainer, @NonNull LinearLayout layoutCalendarEvents,
+      @NonNull LinearLayout layoutDailyIntent, @NonNull LinearLayout layoutDailyIntentEmpty,
+      @NonNull LinearLayout layoutDailyIntentItems, @NonNull LinearLayout layoutDuolingoWidget,
+      @NonNull FrameLayout rootLayout, @NonNull RecyclerView rvAppDrawer,
+      @NonNull LinearLayout searchHeader, @NonNull LinearLayout slotsContainer,
+      @NonNull TextView tvDailyIntentEmptyIcon, @NonNull TextView tvDailyIntentEmptyText,
+      @NonNull TextView tvDuolingoStreak, @NonNull TextView tvEmptyApps,
+      @NonNull TextView tvNoEvents, @NonNull TextView tvScreenTimeGlance) {
     this.rootView = rootView;
     this.bottomShortcutsContainer = bottomShortcutsContainer;
     this.btnBottomLeft = btnBottomLeft;
@@ -141,6 +144,7 @@ public final class ActivityMainBinding implements ViewBinding {
     this.clockDate = clockDate;
     this.clockTime = clockTime;
     this.drawerContainer = drawerContainer;
+    this.drawerListContainer = drawerListContainer;
     this.etSearch = etSearch;
     this.homeContainer = homeContainer;
     this.homeMiddleContainer = homeMiddleContainer;
@@ -247,6 +251,12 @@ public final class ActivityMainBinding implements ViewBinding {
       id = R.id.drawerContainer;
       LinearLayout drawerContainer = ViewBindings.findChildViewById(rootView, id);
       if (drawerContainer == null) {
+        break missingId;
+      }
+
+      id = R.id.drawerListContainer;
+      FrameLayout drawerListContainer = ViewBindings.findChildViewById(rootView, id);
+      if (drawerListContainer == null) {
         break missingId;
       }
 
@@ -368,11 +378,11 @@ public final class ActivityMainBinding implements ViewBinding {
 
       return new ActivityMainBinding((FrameLayout) rootView, bottomShortcutsContainer,
           btnBottomLeft, btnBottomRight, btnClearSearch, btnConnectCalendar, btnSettings, clockArea,
-          clockDate, clockTime, drawerContainer, etSearch, homeContainer, homeMiddleContainer,
-          ivDuolingoFlame, layoutCalendarContainer, layoutCalendarEvents, layoutDailyIntent,
-          layoutDailyIntentEmpty, layoutDailyIntentItems, layoutDuolingoWidget, rootLayout,
-          rvAppDrawer, searchHeader, slotsContainer, tvDailyIntentEmptyIcon, tvDailyIntentEmptyText,
-          tvDuolingoStreak, tvEmptyApps, tvNoEvents, tvScreenTimeGlance);
+          clockDate, clockTime, drawerContainer, drawerListContainer, etSearch, homeContainer,
+          homeMiddleContainer, ivDuolingoFlame, layoutCalendarContainer, layoutCalendarEvents,
+          layoutDailyIntent, layoutDailyIntentEmpty, layoutDailyIntentItems, layoutDuolingoWidget,
+          rootLayout, rvAppDrawer, searchHeader, slotsContainer, tvDailyIntentEmptyIcon,
+          tvDailyIntentEmptyText, tvDuolingoStreak, tvEmptyApps, tvNoEvents, tvScreenTimeGlance);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

@@ -282,6 +282,11 @@ class SettingsActivity : AppCompatActivity() {
             binding.switchScreenTimeGlance.toggle()
         }
 
+        // Search Bar Position
+        binding.rowSearchBarPosition.setOnClickListener {
+            showSearchBarPositionDialog()
+        }
+
         // Auto Open Keyboard
         binding.switchAutoKeyboard.setOnCheckedChangeListener { _, isChecked ->
             if (isBindingUiState) return@setOnCheckedChangeListener
@@ -508,6 +513,12 @@ class SettingsActivity : AppCompatActivity() {
                 else -> "Left (Default)"
             }
             binding.switchHideStatusBar.isChecked = prefs.hideStatusBar
+
+            binding.tvSearchBarPositionSummary.text = if (prefs.searchBarPosition == Prefs.SEARCH_POSITION_TOP) {
+                getString(R.string.pref_search_bar_top)
+            } else {
+                getString(R.string.pref_search_bar_bottom)
+            }
 
             binding.switchAutoKeyboard.isChecked = prefs.autoOpenKeyboard
             binding.switchAutoLaunch.isChecked = prefs.isProUser && prefs.autoLaunchSingleResult
@@ -915,6 +926,28 @@ class SettingsActivity : AppCompatActivity() {
                     else -> Prefs.ALIGNMENT_LEFT
                 }
                 prefs.appAlignment = newAlignment
+                updateUiState()
+                dialog.dismiss()
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .create().also { InsetsUtils.showDialogPreservingStatusBar(it, prefs.hideStatusBar) }
+    }
+
+    private fun showSearchBarPositionDialog() {
+        val options = arrayOf(
+            getString(R.string.pref_search_bar_bottom),
+            getString(R.string.pref_search_bar_top)
+        )
+        val currentIndex = if (prefs.searchBarPosition == Prefs.SEARCH_POSITION_TOP) 1 else 0
+
+        AlertDialog.Builder(this)
+            .setTitle(R.string.pref_search_bar_position)
+            .setSingleChoiceItems(options, currentIndex) { dialog, which ->
+                prefs.searchBarPosition = if (which == 1) {
+                    Prefs.SEARCH_POSITION_TOP
+                } else {
+                    Prefs.SEARCH_POSITION_BOTTOM
+                }
                 updateUiState()
                 dialog.dismiss()
             }

@@ -87,6 +87,9 @@ public final class ActivitySettingsBinding implements ViewBinding {
   public final LinearLayout rowScreenTimeGlance;
 
   @NonNull
+  public final LinearLayout rowSearchBarPosition;
+
+  @NonNull
   public final LinearLayout rowShortcutBottomLeft;
 
   @NonNull
@@ -177,6 +180,9 @@ public final class ActivitySettingsBinding implements ViewBinding {
   public final TextView tvProSubtitle;
 
   @NonNull
+  public final TextView tvSearchBarPositionSummary;
+
+  @NonNull
   public final TextView tvSettingsTitle;
 
   @NonNull
@@ -208,22 +214,23 @@ public final class ActivitySettingsBinding implements ViewBinding {
       @NonNull LinearLayout rowHomeSlotsCount, @NonNull LinearLayout rowMindfulApps,
       @NonNull LinearLayout rowMindfulDelay, @NonNull LinearLayout rowMindfulDuration,
       @NonNull LinearLayout rowPrivacyPolicy, @NonNull LinearLayout rowReportBug,
-      @NonNull LinearLayout rowScreenTimeGlance, @NonNull LinearLayout rowShortcutBottomLeft,
-      @NonNull LinearLayout rowShortcutBottomRight, @NonNull LinearLayout rowShortcutSwipeLeft,
-      @NonNull LinearLayout rowShortcutSwipeRight, @NonNull LinearLayout rowStabilityHelp,
-      @NonNull LinearLayout rowTextSize, @NonNull LinearLayout rowTheme,
-      @NonNull LinearLayout settingsContent, @NonNull LinearLayout settingsHeader,
-      @NonNull LinearLayout settingsRoot, @NonNull SwitchCompat switchAutoKeyboard,
-      @NonNull SwitchCompat switchAutoLaunch, @NonNull SwitchCompat switchBiometricLock,
-      @NonNull SwitchCompat switchCalendarWidget, @NonNull SwitchCompat switchDailyIntent,
-      @NonNull SwitchCompat switchDuolingoWidget, @NonNull SwitchCompat switchHideStatusBar,
-      @NonNull SwitchCompat switchMindfulDelay, @NonNull SwitchCompat switchScreenTimeGlance,
-      @NonNull TextView tvAppAlignmentSummary, @NonNull TextView tvAppLimitsSummary,
-      @NonNull TextView tvAppVersionFooter, @NonNull TextView tvDefaultLauncherSummary,
-      @NonNull TextView tvDuolingoStreakSummary, @NonNull TextView tvHiddenAppsSummary,
-      @NonNull TextView tvHomeSlotsSummary, @NonNull TextView tvMindfulAppsSummary,
-      @NonNull TextView tvMindfulDurationSummary, @NonNull TextView tvProBadge,
-      @NonNull TextView tvProSubtitle, @NonNull TextView tvSettingsTitle,
+      @NonNull LinearLayout rowScreenTimeGlance, @NonNull LinearLayout rowSearchBarPosition,
+      @NonNull LinearLayout rowShortcutBottomLeft, @NonNull LinearLayout rowShortcutBottomRight,
+      @NonNull LinearLayout rowShortcutSwipeLeft, @NonNull LinearLayout rowShortcutSwipeRight,
+      @NonNull LinearLayout rowStabilityHelp, @NonNull LinearLayout rowTextSize,
+      @NonNull LinearLayout rowTheme, @NonNull LinearLayout settingsContent,
+      @NonNull LinearLayout settingsHeader, @NonNull LinearLayout settingsRoot,
+      @NonNull SwitchCompat switchAutoKeyboard, @NonNull SwitchCompat switchAutoLaunch,
+      @NonNull SwitchCompat switchBiometricLock, @NonNull SwitchCompat switchCalendarWidget,
+      @NonNull SwitchCompat switchDailyIntent, @NonNull SwitchCompat switchDuolingoWidget,
+      @NonNull SwitchCompat switchHideStatusBar, @NonNull SwitchCompat switchMindfulDelay,
+      @NonNull SwitchCompat switchScreenTimeGlance, @NonNull TextView tvAppAlignmentSummary,
+      @NonNull TextView tvAppLimitsSummary, @NonNull TextView tvAppVersionFooter,
+      @NonNull TextView tvDefaultLauncherSummary, @NonNull TextView tvDuolingoStreakSummary,
+      @NonNull TextView tvHiddenAppsSummary, @NonNull TextView tvHomeSlotsSummary,
+      @NonNull TextView tvMindfulAppsSummary, @NonNull TextView tvMindfulDurationSummary,
+      @NonNull TextView tvProBadge, @NonNull TextView tvProSubtitle,
+      @NonNull TextView tvSearchBarPositionSummary, @NonNull TextView tvSettingsTitle,
       @NonNull TextView tvShortcutBottomLeft, @NonNull TextView tvShortcutBottomRight,
       @NonNull TextView tvShortcutSwipeLeft, @NonNull TextView tvShortcutSwipeRight,
       @NonNull TextView tvTextSizeSummary, @NonNull TextView tvThemeSummary) {
@@ -250,6 +257,7 @@ public final class ActivitySettingsBinding implements ViewBinding {
     this.rowPrivacyPolicy = rowPrivacyPolicy;
     this.rowReportBug = rowReportBug;
     this.rowScreenTimeGlance = rowScreenTimeGlance;
+    this.rowSearchBarPosition = rowSearchBarPosition;
     this.rowShortcutBottomLeft = rowShortcutBottomLeft;
     this.rowShortcutBottomRight = rowShortcutBottomRight;
     this.rowShortcutSwipeLeft = rowShortcutSwipeLeft;
@@ -280,6 +288,7 @@ public final class ActivitySettingsBinding implements ViewBinding {
     this.tvMindfulDurationSummary = tvMindfulDurationSummary;
     this.tvProBadge = tvProBadge;
     this.tvProSubtitle = tvProSubtitle;
+    this.tvSearchBarPositionSummary = tvSearchBarPositionSummary;
     this.tvSettingsTitle = tvSettingsTitle;
     this.tvShortcutBottomLeft = tvShortcutBottomLeft;
     this.tvShortcutBottomRight = tvShortcutBottomRight;
@@ -445,6 +454,12 @@ public final class ActivitySettingsBinding implements ViewBinding {
       id = R.id.rowScreenTimeGlance;
       LinearLayout rowScreenTimeGlance = ViewBindings.findChildViewById(rootView, id);
       if (rowScreenTimeGlance == null) {
+        break missingId;
+      }
+
+      id = R.id.rowSearchBarPosition;
+      LinearLayout rowSearchBarPosition = ViewBindings.findChildViewById(rootView, id);
+      if (rowSearchBarPosition == null) {
         break missingId;
       }
 
@@ -624,6 +639,12 @@ public final class ActivitySettingsBinding implements ViewBinding {
         break missingId;
       }
 
+      id = R.id.tvSearchBarPositionSummary;
+      TextView tvSearchBarPositionSummary = ViewBindings.findChildViewById(rootView, id);
+      if (tvSearchBarPositionSummary == null) {
+        break missingId;
+      }
+
       id = R.id.tvSettingsTitle;
       TextView tvSettingsTitle = ViewBindings.findChildViewById(rootView, id);
       if (tvSettingsTitle == null) {
@@ -671,15 +692,16 @@ public final class ActivitySettingsBinding implements ViewBinding {
           rowCalendarWidget, rowDailyIntent, rowDefaultLauncher, rowDuolingoAutoSync,
           rowDuolingoStreak, rowDuolingoWidget, rowHiddenApps, rowHideStatusBar, rowHomeSlotsCount,
           rowMindfulApps, rowMindfulDelay, rowMindfulDuration, rowPrivacyPolicy, rowReportBug,
-          rowScreenTimeGlance, rowShortcutBottomLeft, rowShortcutBottomRight, rowShortcutSwipeLeft,
-          rowShortcutSwipeRight, rowStabilityHelp, rowTextSize, rowTheme, settingsContent,
-          settingsHeader, settingsRoot, switchAutoKeyboard, switchAutoLaunch, switchBiometricLock,
-          switchCalendarWidget, switchDailyIntent, switchDuolingoWidget, switchHideStatusBar,
-          switchMindfulDelay, switchScreenTimeGlance, tvAppAlignmentSummary, tvAppLimitsSummary,
-          tvAppVersionFooter, tvDefaultLauncherSummary, tvDuolingoStreakSummary,
+          rowScreenTimeGlance, rowSearchBarPosition, rowShortcutBottomLeft, rowShortcutBottomRight,
+          rowShortcutSwipeLeft, rowShortcutSwipeRight, rowStabilityHelp, rowTextSize, rowTheme,
+          settingsContent, settingsHeader, settingsRoot, switchAutoKeyboard, switchAutoLaunch,
+          switchBiometricLock, switchCalendarWidget, switchDailyIntent, switchDuolingoWidget,
+          switchHideStatusBar, switchMindfulDelay, switchScreenTimeGlance, tvAppAlignmentSummary,
+          tvAppLimitsSummary, tvAppVersionFooter, tvDefaultLauncherSummary, tvDuolingoStreakSummary,
           tvHiddenAppsSummary, tvHomeSlotsSummary, tvMindfulAppsSummary, tvMindfulDurationSummary,
-          tvProBadge, tvProSubtitle, tvSettingsTitle, tvShortcutBottomLeft, tvShortcutBottomRight,
-          tvShortcutSwipeLeft, tvShortcutSwipeRight, tvTextSizeSummary, tvThemeSummary);
+          tvProBadge, tvProSubtitle, tvSearchBarPositionSummary, tvSettingsTitle,
+          tvShortcutBottomLeft, tvShortcutBottomRight, tvShortcutSwipeLeft, tvShortcutSwipeRight,
+          tvTextSizeSummary, tvThemeSummary);
     }
     String missingId = rootView.getResources().getResourceName(id);
     throw new NullPointerException("Missing required view with ID: ".concat(missingId));

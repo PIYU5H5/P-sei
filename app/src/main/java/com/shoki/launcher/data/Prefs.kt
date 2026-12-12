@@ -33,6 +33,9 @@ class Prefs private constructor(context: Context) {
         const val ALIGNMENT_CENTER = "center"
         const val ALIGNMENT_RIGHT = "right"
 
+        const val SEARCH_POSITION_BOTTOM = "bottom"
+        const val SEARCH_POSITION_TOP = "top"
+
         private const val KEY_IS_PRO_USER = "pref_is_pro_user"
 
         private const val KEY_THEME = "pref_theme"
@@ -75,6 +78,8 @@ class Prefs private constructor(context: Context) {
         private const val KEY_APP_SNOOZE_PREFIX = "pref_app_snooze_"
         private const val KEY_APP_SNOOZE_DATE_PREFIX = "pref_app_snooze_date_"
         private const val KEY_PROMPTED_DEFAULT_HOME = "pref_prompted_default_home"
+        private const val KEY_SEARCH_BAR_POSITION = "pref_search_bar_position"
+        private const val KEY_COMPLETED_TOUR = "pref_completed_tour"
 
         const val SPECIAL_SHORTCUT_PHONE = "__DEFAULT_PHONE__"
         const val SPECIAL_SHORTCUT_CAMERA = "__DEFAULT_CAMERA__"
@@ -407,6 +412,14 @@ class Prefs private constructor(context: Context) {
     var hasPromptedDefaultHome: Boolean
         get() = sp.getBoolean(KEY_PROMPTED_DEFAULT_HOME, false)
         set(value) = sp.edit().putBoolean(KEY_PROMPTED_DEFAULT_HOME, value).apply()
+
+    var searchBarPosition: String
+        get() = sp.getString(KEY_SEARCH_BAR_POSITION, SEARCH_POSITION_BOTTOM) ?: SEARCH_POSITION_BOTTOM
+        set(value) = sp.edit().putString(KEY_SEARCH_BAR_POSITION, value).apply()
+
+    var hasCompletedTour: Boolean
+        get() = sp.getBoolean(KEY_COMPLETED_TOUR, false)
+        set(value) = sp.edit().putBoolean(KEY_COMPLETED_TOUR, value).apply()
 
     @Volatile
     private var cachedConfiguredLimits: Map<String, Int>? = null

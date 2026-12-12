@@ -1,0 +1,206 @@
+[
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\mipmap-anydpi-v26\\ic_launcher.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\drawable_ic_flame.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\drawable\\ic_flame.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\drawable_bg_search_light.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\drawable\\bg_search_light.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\drawable_ic_launcher_background.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\drawable\\ic_launcher_background.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\mipmap-hdpi_ic_launcher.png.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\mipmap-hdpi\\ic_launcher.png"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\drawable_ic_flame_grey.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\drawable\\ic_flame_grey.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\layout_item_daily_focus.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\layout\\item_daily_focus.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\layout_item_hidden_app.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\layout\\item_hidden_app.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\layout_dialog_rename.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\layout\\dialog_rename.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\drawable_bg_warning_card.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\drawable\\bg_warning_card.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\mipmap-xhdpi_ic_launcher_round.png.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\mipmap-xhdpi\\ic_launcher_round.png"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\mipmap-mdpi_ic_launcher.png.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\mipmap-mdpi\\ic_launcher.png"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\layout_activity_main.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\drawable_bg_plan_option_highlight.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\drawable\\bg_plan_option_highlight.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\mipmap-anydpi-v26\\ic_launcher_round.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\drawable_bg_search_forest.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\drawable\\bg_search_forest.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\mipmap-xxxhdpi_ic_launcher_round.png.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\mipmap-xxxhdpi\\ic_launcher_round.png"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\layout_dialog_gentle_lockout.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\layout\\dialog_gentle_lockout.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\layout_dialog_shoki_pro.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\layout\\dialog_shoki_pro.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\drawable_bg_plan_option.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\drawable\\bg_plan_option.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\drawable_bg_search_charcoal.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\drawable\\bg_search_charcoal.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\drawable_ic_timer_minimal.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\drawable\\ic_timer_minimal.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\xml_data_extraction_rules.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\xml\\data_extraction_rules.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\layout_dialog_duolingo_edit.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\layout\\dialog_duolingo_edit.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\mipmap-hdpi_ic_launcher_round.png.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\mipmap-hdpi\\ic_launcher_round.png"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\layout_dialog_app_picker.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\layout\\dialog_app_picker.xml"
+    },
+    {
+        "merged": "com.shoki.launcher.app-debug-25:/layout_activity_settings.xml.flat",
+        "source": "com.shoki.launcher.app-main-27:/layout/activity_settings.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\layout_dialog_bug_report.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\layout\\dialog_bug_report.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\drawable_bg_pro_card.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\drawable\\bg_pro_card.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\layout_item_app.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\layout\\item_app.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\drawable_bg_search_dark.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\drawable\\bg_search_dark.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\drawable_bg_pro_badge.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\drawable\\bg_pro_badge.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\layout_dialog_secret_vip.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\layout\\dialog_secret_vip.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\drawable_bg_lockout_button.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\drawable\\bg_lockout_button.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\layout_dialog_app_actions.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\layout\\dialog_app_actions.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\mipmap-xxhdpi_ic_launcher_round.png.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\mipmap-xxhdpi\\ic_launcher_round.png"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\xml_backup_rules.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\xml\\backup_rules.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\layout_item_calendar_event.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\layout\\item_calendar_event.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\drawable_ic_launcher_foreground.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\drawable\\ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\layout_dialog_daily_intent.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\layout\\dialog_daily_intent.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\mipmap-xxhdpi_ic_launcher.png.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\mipmap-xxhdpi\\ic_launcher.png"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\drawable_bg_search_cyber.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\drawable\\bg_search_cyber.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\layout_activity_settings.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\layout\\activity_settings.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\layout_dialog_mindful_delay.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\layout\\dialog_mindful_delay.xml"
+    },
+    {
+        "merged": "com.shoki.launcher.app-debug-25:/layout_activity_main.xml.flat",
+        "source": "com.shoki.launcher.app-main-27:/layout/activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\mipmap-xxxhdpi_ic_launcher.png.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\mipmap-xxxhdpi\\ic_launcher.png"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\layout_item_home_slot.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\layout\\item_home_slot.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\mipmap-xhdpi_ic_launcher.png.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\mipmap-xhdpi\\ic_launcher.png"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\drawable_bg_search_sepia.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\drawable\\bg_search_sepia.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\layout_activity_hidden_apps.xml.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\layout\\activity_hidden_apps.xml"
+    },
+    {
+        "merged": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-debug-25:\\mipmap-mdpi_ic_launcher_round.png.flat",
+        "source": "C:\\Users\\PIYUSH\\.gradle\\daemon\\8.11.1\\com.shoki.launcher.app-main-27:\\mipmap-mdpi\\ic_launcher_round.png"
+    }
+]

@@ -431,6 +431,9 @@
     <string name="pref_privacy_policy_summary">View how Shoki handles permissions and offline privacy</string>
     <string name="pref_report_bug">Report a Bug</string>
     <string name="pref_report_bug_summary">Fill out an issue report and send it via email</string>
+    <string name="pref_search_bar_bottom">Bottom (Default)</string>
+    <string name="pref_search_bar_position">Search Bar Position</string>
+    <string name="pref_search_bar_top">Top</string>
     <string name="pref_shortcut_bottom_left">Bottom-Left Shortcut</string>
     <string name="pref_shortcut_bottom_right">Bottom-Right Shortcut</string>
     <string name="pref_shortcut_swipe_left">Swipe Left Shortcut</string>

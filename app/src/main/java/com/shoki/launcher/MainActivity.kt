@@ -45,6 +45,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
@@ -120,6 +121,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
     private var lastAppliedSlotCount: Int = -1
     private var lastAppliedTextSize: String? = null
     private var lastAppliedAlignment: String? = null
+    private var lastAppliedSearchPosition: String? = null
     private var lastAppliedShortcutLeft: String? = null
     private var lastAppliedShortcutRight: String? = null
     private var lastAppliedShowDuolingo: Boolean? = null
@@ -260,6 +262,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         InsetsUtils.attachStatusBarGuard(window) { prefs.hideStatusBar }
         setupRecyclerView()
         setupSearch()
+        applySearchBarPosition()
         setupGestures()
         setupShortcuts()
         setupCalendarWidget()
@@ -291,7 +294,84 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         }
 
         handleLockoutIntent(intent)
-        maybePromptDefaultHomeOnFirstLaunch()
+        if (!prefs.hasCompletedTour) {
+            maybeShowQuickTourOnFirstLaunch()
+        } else {
+            maybePromptDefaultHomeOnFirstLaunch()
+        }
+    }
+
+    private fun maybeShowQuickTourOnFirstLaunch() {
+        if (prefs.hasCompletedTour) return
+        binding.rootLayout.post {
+            if (isFinishing || isDestroyed || activeDialog?.isShowing == true) return@post
+            showQuickTourStep(0)
+        }
+    }
+
+    private fun showQuickTourStep(step: Int) {
+        val steps = listOf(
+            "Welcome to Shoki (1/4)" to
+                "A calm, distraction-free home screen.\n\n" +
+                "• Tap any favorite app slot in the center to open it.\n" +
+                "• Long-press a slot to assign, change, or clear it.",
+            "App Drawer & Search (2/4)" to
+                "Swipe up anywhere (or tap the clock) to open your full app list.\n\n" +
+                "• The search bar sits at the bottom for easy thumb reach.\n" +
+                "• Prefer it at the top? Change it anytime in Settings.",
+            "Gestures & Shortcuts (3/4)" to
+                "Navigate faster with simple gestures:\n\n" +
+                "• Swipe down to expand notifications.\n" +
+                "• Swipe left or right for custom app shortcuts.\n" +
+                "• Tap the bottom corners for quick Phone & Camera access.",
+            "Daily Focus & Settings (4/4)" to
+                "Stay intentional every day:\n\n" +
+                "• Tap \"+ Set today's focus…\" below the date to pin up to 3 daily goals.\n" +
+                "• Tap ••• at the bottom center to open Settings for themes, alignment, and widgets."
+        )
+
+        val (title, message) = steps[step]
+        val isLast = step == steps.lastIndex
+
+        val builder = AlertDialog.Builder(this)
+            .setTitle(title)
+            .setMessage(message)
+            .setPositiveButton(if (isLast) "Get Started" else "Next") { _, _ ->
+                if (isLast) {
+                    prefs.hasCompletedTour = true
+                    maybePromptDefaultHomeOnFirstLaunch()
+                } else {
+                    showQuickTourStep(step + 1)
+                }
+            }
+
+        if (step > 0) {
+            builder.setNegativeButton("Back") { _, _ ->
+                showQuickTourStep(step - 1)
+            }
+            builder.setNeutralButton("Skip") { _, _ ->
+                prefs.hasCompletedTour = true
+                maybePromptDefaultHomeOnFirstLaunch()
+            }
+        } else {
+            builder.setNegativeButton("Skip") { _, _ ->
+                prefs.hasCompletedTour = true
+                maybePromptDefaultHomeOnFirstLaunch()
+            }
+        }
+
+        val dialog = builder.create()
+        dialog.setOnCancelListener {
+            prefs.hasCompletedTour = true
+            maybePromptDefaultHomeOnFirstLaunch()
+        }
+        activeDialog = dialog
+        dialog.setOnDismissListener {
+            if (activeDialog == dialog) {
+                activeDialog = null
+            }
+        }
+        InsetsUtils.showDialogPreservingStatusBar(dialog, prefs.hideStatusBar)
     }
 
     private fun maybePromptDefaultHomeOnFirstLaunch() {
@@ -354,7 +434,9 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
             recreate()
             return
         }
-        InsetsUtils.applyStatusBarBehavior(window, prefs.hideStatusBar, getThemeColor(R.attr.launcherBackground))
+        if (hasWindowFocus()) {
+            InsetsUtils.applyStatusBarBehavior(window, prefs.hideStatusBar, getThemeColor(R.attr.launcherBackground))
+        }
 
         // Check if returning from Duolingo session
         if (duolingoLaunchTime > 0L) {
@@ -383,6 +465,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         val currentDailyFocusHash = prefs.getDailyFocusItems().hashCode()
         val currentShowScreenTime = prefs.showScreenTimeGlance
         val currentAlignment = prefs.appAlignment
+        val currentSearchPosition = prefs.searchBarPosition
 
         val wasAppsStale = needsAppsRefreshOnResume
         needsAppsRefreshOnResume = false
@@ -392,6 +475,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         val slotsChanged = (currentSlotCount != lastAppliedSlotCount)
         val textChanged = (currentTextSize != lastAppliedTextSize)
         val alignmentChanged = (currentAlignment != lastAppliedAlignment)
+        val searchPositionChanged = (currentSearchPosition != lastAppliedSearchPosition)
         val shortcutsChanged = (currentShortcutLeft != lastAppliedShortcutLeft) || (currentShortcutRight != lastAppliedShortcutRight)
         val duolingoChanged = (currentShowDuolingo != lastAppliedShowDuolingo) ||
                 (currentIsPro != lastAppliedIsPro) ||
@@ -415,6 +499,10 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
             renderHomeSlots()
             updateTextSizes()
             applyAppAlignment()
+        }
+
+        if (searchPositionChanged) {
+            applySearchBarPosition()
         }
 
         if (wasAppsStale || shortcutsChanged) {
@@ -516,11 +604,57 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
             bottomView = binding.bottomShortcutsContainer
         )
 
-        // Also pad drawer search header and app list
-        InsetsUtils.applySystemWindowInsets(
-            topView = binding.searchHeader,
-            bottomView = binding.rvAppDrawer
-        )
+        // Pad drawer search header and app list dynamically based on search bar position
+        ViewCompat.setOnApplyWindowInsetsListener(binding.drawerContainer) { _, windowInsets ->
+            val stableStatusInsets = windowInsets.getInsetsIgnoringVisibility(WindowInsetsCompat.Type.statusBars())
+            val cutoutInsets = windowInsets.getInsets(WindowInsetsCompat.Type.displayCutout())
+            val navInsets = windowInsets.getInsets(
+                WindowInsetsCompat.Type.navigationBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            val resolvedTop = maxOf(stableStatusInsets.top, cutoutInsets.top)
+            val pad16 = (16 * resources.displayMetrics.density).toInt()
+            val pad12 = (12 * resources.displayMetrics.density).toInt()
+
+            if (prefs.searchBarPosition == Prefs.SEARCH_POSITION_BOTTOM) {
+                binding.rvAppDrawer.setPadding(
+                    binding.rvAppDrawer.paddingLeft,
+                    resolvedTop,
+                    binding.rvAppDrawer.paddingRight,
+                    0
+                )
+                binding.searchHeader.setPadding(
+                    binding.searchHeader.paddingLeft,
+                    pad12,
+                    binding.searchHeader.paddingRight,
+                    navInsets.bottom + pad16
+                )
+            } else {
+                binding.searchHeader.setPadding(
+                    binding.searchHeader.paddingLeft,
+                    resolvedTop,
+                    binding.searchHeader.paddingRight,
+                    pad12
+                )
+                binding.rvAppDrawer.setPadding(
+                    binding.rvAppDrawer.paddingLeft,
+                    0,
+                    binding.rvAppDrawer.paddingRight,
+                    navInsets.bottom
+                )
+            }
+            windowInsets
+        }
+    }
+
+    private fun applySearchBarPosition() {
+        val position = prefs.searchBarPosition
+        lastAppliedSearchPosition = position
+        val targetIndex = if (position == Prefs.SEARCH_POSITION_BOTTOM) 1 else 0
+        if (binding.drawerContainer.indexOfChild(binding.searchHeader) != targetIndex) {
+            binding.drawerContainer.removeView(binding.searchHeader)
+            binding.drawerContainer.addView(binding.searchHeader, targetIndex)
+        }
+        ViewCompat.requestApplyInsets(binding.drawerContainer)
     }
 
     private fun setupRecyclerView() {
@@ -1450,7 +1584,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         }
 
         val now = System.currentTimeMillis()
-        if (!force && (now - lastScreenTimeQueryTime < 15_000L)) {
+        if (!force && (now - lastScreenTimeQueryTime < 60_000L)) {
             // Soft debounce prevents redundant UsageStats IPC calls across rapid app switching
             return
         }

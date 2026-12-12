@@ -108,7 +108,18 @@ class AppLimitMonitorService : Service() {
                     // Keep Lockscreen clear while phone is locked
                     removeOverlay()
                 }
-                Intent.ACTION_SCREEN_ON, Intent.ACTION_USER_PRESENT -> {
+                Intent.ACTION_SCREEN_ON -> {
+                    val interactive = powerManager?.isInteractive != false
+                    val locked = keyguardManager?.isKeyguardLocked == true
+                    isScreenInteractive = interactive && !locked
+                    if (isScreenInteractive) {
+                        monitorHandler.post {
+                            resyncForegroundFromRecentEvents()
+                            scheduleNextPoll(200L)
+                        }
+                    }
+                }
+                Intent.ACTION_USER_PRESENT -> {
                     isScreenInteractive = true
                     monitorHandler.post {
                         resyncForegroundFromRecentEvents()
@@ -299,17 +310,24 @@ class AppLimitMonitorService : Service() {
         isSnoozed: Boolean
     ) {
         val now = System.currentTimeMillis()
-        val usedSeconds = (usedMillis / 1000L).toInt().coerceAtLeast(0)
-        val key = "$pkg:$usedSeconds:$limitMinutes:$isSnoozed"
+        val limitMillis = limitMinutes * 60_000L
+        val remainingMillis = (limitMillis - usedMillis).coerceAtLeast(0L)
+        val minIntervalMs = when {
+            isSnoozed || remainingMillis > 60_000L -> 15_000L
+            remainingMillis > 10_000L -> 5_000L
+            else -> 1_000L
+        }
+        val bucket = (usedMillis / minIntervalMs).toInt().coerceAtLeast(0)
+        val key = "$pkg:$bucket:$limitMinutes:$isSnoozed"
         if (key == lastNotificationKey) return
-        if (lastNotificationKey.startsWith("$pkg:") && (now - lastNotificationAtMs < 900L)) {
+        if (lastNotificationKey.startsWith("$pkg:") && (now - lastNotificationAtMs < minIntervalMs - 100L)) {
             return
         }
         lastNotificationKey = key
         lastNotificationAtMs = now
 
         val label = resolveAppLabel(pkg)
-        val usedText = formatDurationCompact(usedMillis)
+        val usedText = formatDurationCompact(usedMillis, includeSeconds = !isSnoozed && remainingMillis <= 60_000L)
         val limitText = "${limitMinutes}m"
 
         val title: String
@@ -323,13 +341,11 @@ class AppLimitMonitorService : Service() {
             progressMax = 0
             progressCurrent = 0
         } else {
-            val limitMillis = limitMinutes * 60_000L
-            val remainingMillis = (limitMillis - usedMillis).coerceAtLeast(0L)
-            val remainingText = formatDurationCompact(remainingMillis)
+            val remainingText = formatDurationCompact(remainingMillis, includeSeconds = remainingMillis <= 60_000L)
             title = "$label • $usedText / $limitText"
             text = if (remainingMillis > 0L) "$remainingText left today" else "Daily limit reached"
             progressMax = (limitMinutes * 60).coerceAtLeast(1)
-            progressCurrent = usedSeconds.coerceAtMost(progressMax)
+            progressCurrent = (usedMillis / 1000L).toInt().coerceIn(0, progressMax)
         }
 
         try {
@@ -342,15 +358,17 @@ class AppLimitMonitorService : Service() {
         }
     }
 
-    private fun formatDurationCompact(millis: Long): String {
+    private fun formatDurationCompact(millis: Long, includeSeconds: Boolean = true): String {
         val totalSecs = (millis / 1000L).coerceAtLeast(0L)
         val hours = totalSecs / 3600L
         val mins = (totalSecs % 3600L) / 60L
         val secs = totalSecs % 60L
         return when {
             hours > 0L -> "${hours}h ${mins}m"
-            mins > 0L -> "${mins}m ${secs}s"
-            else -> "${secs}s"
+            includeSeconds && mins > 0L -> "${mins}m ${secs}s"
+            mins > 0L -> "${mins}m"
+            includeSeconds -> "${secs}s"
+            else -> "<1m"
         }
     }
 
@@ -556,7 +574,9 @@ class AppLimitMonitorService : Service() {
         }
 
         if (powerManager?.isInteractive == false || keyguardManager?.isKeyguardLocked == true) {
-            return POLL_IDLE_OTHER_MS
+            isScreenInteractive = false
+            updateGuardNotificationIdle()
+            return 0L
         }
 
         pollDeltaEvents()
@@ -585,10 +605,10 @@ class AppLimitMonitorService : Service() {
         val now = System.currentTimeMillis()
         val limitMillis = limitMinutes * 60_000L
 
-        // Fast local estimation while inside the same session; full UsageEvents verification on enter, every 5s, and on crossing
+        // Fast local estimation while inside the same session; full UsageEvents verification on enter, every 30s, and near crossing
         val needExactQuery = cachedUsagePkg != activePkg ||
-            (now - cachedUsageCheckedAt >= 5_000L) ||
-            (cachedUsageMillis + (now - cachedUsageCheckedAt) >= limitMillis - 1_500L)
+            (now - cachedUsageCheckedAt >= EXACT_USAGE_RESYNC_MS) ||
+            (cachedUsageMillis + (now - cachedUsageCheckedAt) >= limitMillis - 2_000L)
 
         val usedMillis = if (needExactQuery) {
             val exact = UsageHelper.getTodayUsageMillis(this, activePkg)
@@ -612,7 +632,7 @@ class AppLimitMonitorService : Service() {
 
         // If our overlay is already blocking this package on screen, keep waiting cleanly
         if (activeOverlayPkg == activePkg && overlayRoot != null) {
-            return POLL_ACTIVE_LIMITED_MS
+            return POLL_LOCKOUT_OVERLAY_MS
         }
 
         if (usedMillis >= limitMillis) {
@@ -622,7 +642,8 @@ class AppLimitMonitorService : Service() {
                 }
             }
         }
-        return POLL_ACTIVE_LIMITED_MS
+        val remainingMillis = (limitMillis - usedMillis).coerceAtLeast(0L)
+        return if (remainingMillis <= 15_000L) POLL_ACTIVE_IMMINENT_MS else POLL_ACTIVE_LIMITED_MS
     }
 
     private fun enforceLockout(pkg: String, usedMillis: Long, limitMinutes: Int) {
@@ -911,9 +932,12 @@ class AppLimitMonitorService : Service() {
     companion object {
         private const val CHANNEL_ID = "app_limits_guard_v2"
         private const val NOTIFICATION_ID = 1042
-        private const val POLL_ACTIVE_LIMITED_MS = 750L
-        private const val POLL_IDLE_OTHER_MS = 1600L
-        private const val POLL_HOME_FOREGROUND_MS = 2500L
+        private const val POLL_ACTIVE_IMMINENT_MS = 750L
+        private const val POLL_ACTIVE_LIMITED_MS = 2000L
+        private const val POLL_LOCKOUT_OVERLAY_MS = 2500L
+        private const val POLL_IDLE_OTHER_MS = 3500L
+        private const val POLL_HOME_FOREGROUND_MS = 5000L
+        private const val EXACT_USAGE_RESYNC_MS = 30_000L
 
         private const val ACTION_SYNC = "com.shoki.launcher.action.SYNC_LIMITS"
         private const val ACTION_LAUNCHER_RESUMED = "com.shoki.launcher.action.LAUNCHER_RESUMED"

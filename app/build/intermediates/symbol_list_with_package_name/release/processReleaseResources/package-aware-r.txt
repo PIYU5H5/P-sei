@@ -865,6 +865,7 @@ id default_activity_button
 id dialog_button
 id disableHome
 id drawerContainer
+id drawerListContainer
 id edit_query
 id edit_text_id
 id end
@@ -965,6 +966,7 @@ id rowPracticedToday
 id rowPrivacyPolicy
 id rowReportBug
 id rowScreenTimeGlance
+id rowSearchBarPosition
 id rowShortcutBottomLeft
 id rowShortcutBottomRight
 id rowShortcutSwipeLeft
@@ -1086,6 +1088,7 @@ id tvProBadge
 id tvProSubtitle
 id tvRenameDialogTitle
 id tvScreenTimeGlance
+id tvSearchBarPositionSummary
 id tvSettingsTitle
 id tvShortcutBottomLeft
 id tvShortcutBottomRight
@@ -1307,6 +1310,9 @@ string pref_privacy_policy
 string pref_privacy_policy_summary
 string pref_report_bug
 string pref_report_bug_summary
+string pref_search_bar_bottom
+string pref_search_bar_position
+string pref_search_bar_top
 string pref_shortcut_bottom_left
 string pref_shortcut_bottom_right
 string pref_shortcut_swipe_left

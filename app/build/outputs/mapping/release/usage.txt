@@ -1314,7 +1314,6 @@ androidx.appcompat.app.AlertDialog$Builder:
     public androidx.appcompat.app.AlertDialog$Builder setMultiChoiceItems(android.database.Cursor,java.lang.String,java.lang.String,android.content.DialogInterface$OnMultiChoiceClickListener)
     public androidx.appcompat.app.AlertDialog$Builder setNegativeButtonIcon(android.graphics.drawable.Drawable)
     public androidx.appcompat.app.AlertDialog$Builder setNeutralButton(int,android.content.DialogInterface$OnClickListener)
-    public androidx.appcompat.app.AlertDialog$Builder setNeutralButton(java.lang.CharSequence,android.content.DialogInterface$OnClickListener)
     public androidx.appcompat.app.AlertDialog$Builder setNeutralButtonIcon(android.graphics.drawable.Drawable)
     public androidx.appcompat.app.AlertDialog$Builder setOnCancelListener(android.content.DialogInterface$OnCancelListener)
     public androidx.appcompat.app.AlertDialog$Builder setOnDismissListener(android.content.DialogInterface$OnDismissListener)
@@ -9751,12 +9750,16 @@ com.shoki.launcher.service.AppLimitMonitorService:
     private static final java.lang.String ACTION_LAUNCHER_RESUMED
     private static final java.lang.String ACTION_SYNC
     private static final java.lang.String CHANNEL_ID
+    private static final long EXACT_USAGE_RESYNC_MS
     private static final java.lang.String EXTRA_PACKAGE_NAME
     private static final int NOTIFICATION_ID
+    private static final long POLL_ACTIVE_IMMINENT_MS
     private static final long POLL_ACTIVE_LIMITED_MS
     private static final long POLL_HOME_FOREGROUND_MS
     private static final long POLL_IDLE_OTHER_MS
+    private static final long POLL_LOCKOUT_OVERLAY_MS
     public static final synthetic boolean access$isTransientOverlayPackage(com.shoki.launcher.service.AppLimitMonitorService,java.lang.String)
+    static synthetic java.lang.String formatDurationCompact$default(com.shoki.launcher.service.AppLimitMonitorService,long,boolean,int,java.lang.Object)
 com.shoki.launcher.service.DuolingoNotificationListener:
     public static final java.lang.String ACTION_DUOLINGO_UPDATED
     private static final java.lang.String DUOLINGO_PACKAGE
@@ -16303,8 +16306,6 @@ androidx.appcompat.app.AlertController$AlertParams:
     public java.lang.String mLabelColumn
     public android.graphics.drawable.Drawable mNegativeButtonIcon
     public android.graphics.drawable.Drawable mNeutralButtonIcon
-    public android.content.DialogInterface$OnClickListener mNeutralButtonListener
-    public java.lang.CharSequence mNeutralButtonText
     public android.content.DialogInterface$OnCancelListener mOnCancelListener
     public android.content.DialogInterface$OnDismissListener mOnDismissListener
     public android.widget.AdapterView$OnItemSelectedListener mOnItemSelectedListener
@@ -16359,7 +16360,8 @@ androidx.appcompat.app.AlertDialog$Builder:
     public static androidx.appcompat.app.AlertDialog$Builder setItems()
     public static androidx.appcompat.app.AlertDialog$Builder setMessage()
     public static androidx.appcompat.app.AlertDialog$Builder setMultiChoiceItems()
-    public final void setNegativeButton(java.lang.String,com.shoki.launcher.ui.AppLimitDialogHelper$$InternalSyntheticLambda$2$e271f34c8e31c8473ce40cbcccc5d24430370c53f576534bf0bbe1a74dd6c5be$1)
+    public final void setNegativeButton(java.lang.String,android.content.DialogInterface$OnClickListener)
+    public static androidx.appcompat.app.AlertDialog$Builder setNeutralButton()
     public static androidx.appcompat.app.AlertDialog$Builder setOnKeyListener()
     public static androidx.appcompat.app.AlertDialog$Builder setSingleChoiceItems()
     public static androidx.appcompat.app.AlertDialog$Builder setTitle()
@@ -21846,9 +21848,9 @@ com.shoki.launcher.SettingsActivity$openShortcutPicker$pickerAdapter$1:
     public final void invoke()
 com.shoki.launcher.SettingsActivity$openSwipeShortcutPicker$pickerAdapter$1:
     public final void invoke()
-com.shoki.launcher.SettingsActivity$setupListeners$31$1:
+com.shoki.launcher.SettingsActivity$setupListeners$32$1:
     public final void invoke$1()
-com.shoki.launcher.SettingsActivity$setupListeners$37$1:
+com.shoki.launcher.SettingsActivity$setupListeners$38$1:
     public final void invoke$1()
 com.shoki.launcher.SettingsActivity$showAppLimitsManagerDialog$pickerAdapter$1$1:
     public final void invoke$1()
@@ -21868,6 +21870,7 @@ com.shoki.launcher.databinding.ActivityHiddenAppsBinding:
     public static android.widget.LinearLayout getRoot()
 com.shoki.launcher.databinding.ActivityMainBinding:
     public final android.widget.TextClock clockTime
+    public final android.widget.FrameLayout drawerListContainer
     public final android.widget.TextView tvDailyIntentEmptyIcon
     public final android.widget.TextView tvDailyIntentEmptyText
     public static android.widget.FrameLayout getRoot()
@@ -22031,6 +22034,7 @@ kotlin.collections.CollectionsKt:
     public static final java.util.List toMutableList(java.lang.Iterable)
 kotlin.collections.CollectionsKt__CollectionsKt:
     public static java.util.List emptyList()
+    public static int getLastIndex(java.util.List)
     public static final java.util.List optimizeReadOnlyList(java.util.List)
 kotlin.collections.CollectionsKt__MutableCollectionsJVMKt:
     public static void sortWith(java.util.List,java.util.Comparator)

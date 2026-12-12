@@ -192,8 +192,8 @@
 107-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:79:13-49
 108            android:stateNotNeeded="true"
 108-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:80:13-42
-109            android:windowSoftInputMode="adjustPan" >
-109-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:81:13-52
+109            android:windowSoftInputMode="adjustResize" >
+109-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:81:13-55
 110            <intent-filter>
 110-->E:\Coding\Launcher\app\src\main\AndroidManifest.xml:83:13-87:29
 111                <action android:name="android.intent.action.MAIN" />

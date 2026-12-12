@@ -18,6 +18,7 @@ import android.os.Bundle
 import android.os.SystemClock
 import android.os.VibrationEffect
 import android.os.Vibrator
+import android.provider.AlarmClock
 import android.provider.CalendarContract
 import android.provider.MediaStore
 import android.provider.Settings
@@ -106,6 +107,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
     private lateinit var prefs: Prefs
     private lateinit var appRepo: AppRepository
     private lateinit var drawerAdapter: AppListAdapter
+    private lateinit var drawerLayoutManager: LinearLayoutManager
 
     private var activeDialog: Dialog? = null
     private var duolingoLaunchTime: Long = 0L
@@ -604,16 +606,18 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
             bottomView = binding.bottomShortcutsContainer
         )
 
-        // Pad drawer search header and app list dynamically based on search bar position
+        // Pad drawer search header and app list dynamically based on search bar position and IME
         ViewCompat.setOnApplyWindowInsetsListener(binding.drawerContainer) { _, windowInsets ->
             val stableStatusInsets = windowInsets.getInsetsIgnoringVisibility(WindowInsetsCompat.Type.statusBars())
             val cutoutInsets = windowInsets.getInsets(WindowInsetsCompat.Type.displayCutout())
             val navInsets = windowInsets.getInsets(
                 WindowInsetsCompat.Type.navigationBars() or WindowInsetsCompat.Type.displayCutout()
             )
+            val imeInsets = windowInsets.getInsets(WindowInsetsCompat.Type.ime())
             val resolvedTop = maxOf(stableStatusInsets.top, cutoutInsets.top)
             val pad16 = (16 * resources.displayMetrics.density).toInt()
             val pad12 = (12 * resources.displayMetrics.density).toInt()
+            val bottomInset = maxOf(navInsets.bottom, imeInsets.bottom)
 
             if (prefs.searchBarPosition == Prefs.SEARCH_POSITION_BOTTOM) {
                 binding.rvAppDrawer.setPadding(
@@ -626,7 +630,11 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
                     binding.searchHeader.paddingLeft,
                     pad12,
                     binding.searchHeader.paddingRight,
-                    navInsets.bottom + pad16
+                    if (imeInsets.bottom > navInsets.bottom) {
+                        imeInsets.bottom + pad12
+                    } else {
+                        navInsets.bottom + pad16
+                    }
                 )
             } else {
                 binding.searchHeader.setPadding(
@@ -639,7 +647,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
                     binding.rvAppDrawer.paddingLeft,
                     0,
                     binding.rvAppDrawer.paddingRight,
-                    navInsets.bottom
+                    bottomInset
                 )
             }
             windowInsets
@@ -654,7 +662,19 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
             binding.drawerContainer.removeView(binding.searchHeader)
             binding.drawerContainer.addView(binding.searchHeader, targetIndex)
         }
+        if (::drawerLayoutManager.isInitialized) {
+            updateDrawerLayoutDirection(binding.etSearch.text?.toString().orEmpty())
+        }
         ViewCompat.requestApplyInsets(binding.drawerContainer)
+    }
+
+    private fun updateDrawerLayoutDirection(query: String) {
+        val shouldReverse = prefs.searchBarPosition == Prefs.SEARCH_POSITION_BOTTOM &&
+            query.trim().isNotEmpty()
+        if (drawerLayoutManager.reverseLayout != shouldReverse) {
+            drawerLayoutManager.reverseLayout = shouldReverse
+            binding.rvAppDrawer.scrollToPosition(0)
+        }
     }
 
     private fun setupRecyclerView() {
@@ -668,8 +688,9 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
             }
         )
 
+        drawerLayoutManager = LinearLayoutManager(this@MainActivity)
         binding.rvAppDrawer.apply {
-            layoutManager = LinearLayoutManager(this@MainActivity)
+            layoutManager = drawerLayoutManager
             adapter = drawerAdapter
             setHasFixedSize(true)
             itemAnimator = null // Disable animations for instant rendering
@@ -693,10 +714,14 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
             override fun afterTextChanged(s: Editable?) {
                 val query = s?.toString().orEmpty()
                 binding.btnClearSearch.isVisible = query.isNotEmpty()
+                updateDrawerLayoutDirection(query)
                 drawerAdapter.filter(query)
 
                 val displayed = drawerAdapter.getDisplayedApps()
                 binding.tvEmptyApps.isVisible = displayed.isEmpty()
+                if (query.trim().isNotEmpty() && displayed.isNotEmpty()) {
+                    binding.rvAppDrawer.scrollToPosition(0)
+                }
 
                 // Auto-launch single search result if enabled (Pro)
                 if (prefs.isProUser && prefs.autoLaunchSingleResult && displayed.size == 1 && query.isNotEmpty()) {
@@ -733,7 +758,10 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         gestureHandler = GestureHandler(this, gestureCallbacks)
         binding.homeContainer.setOnTouchListener(gestureHandler)
 
-        // Tapping the clock/date area also opens the app drawer
+        // Tapping the clock opens the Clock app; tapping empty space in clockArea opens the app drawer
+        binding.clockTime.setOnClickListener {
+            openClockApp()
+        }
         binding.clockArea.setOnClickListener {
             openDrawer()
         }
@@ -1156,6 +1184,36 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
                     Toast.makeText(this, "Could not open Calendar", Toast.LENGTH_SHORT).show()
                 }
             }
+        }
+    }
+
+    private fun openClockApp() {
+        try {
+            val intent = Intent(AlarmClock.ACTION_SHOW_ALARMS).apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            startActivity(intent)
+        } catch (e: Exception) {
+            val clockPackages = listOf(
+                "com.google.android.deskclock",
+                "com.sec.android.app.clockpackage",
+                "com.android.deskclock",
+                "com.oneplus.deskclock",
+                "com.coloros.alarmclock",
+                "com.vivo.alarmclock",
+                "com.bbk.alarmclock"
+            )
+            for (pkg in clockPackages) {
+                val launchIntent = packageManager.getLaunchIntentForPackage(pkg)
+                if (launchIntent != null) {
+                    try {
+                        startActivity(launchIntent)
+                        return
+                    } catch (_: Exception) {
+                    }
+                }
+            }
+            Toast.makeText(this, "Could not open Clock", Toast.LENGTH_SHORT).show()
         }
     }
 

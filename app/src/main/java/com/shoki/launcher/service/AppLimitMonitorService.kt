@@ -42,6 +42,7 @@ import com.shoki.launcher.data.Prefs
 import com.shoki.launcher.data.UsageHelper
 import com.shoki.launcher.databinding.DialogGentleLockoutBinding
 import com.shoki.launcher.ui.AppLimitDialogHelper
+import com.shoki.launcher.ui.ThemeUtils
 import java.lang.ref.WeakReference
 
 /**
@@ -867,15 +868,7 @@ class AppLimitMonitorService : Service() {
     }
 
     private fun resolveOverlayThemeRes(): Int {
-        val themeKey = if (!prefs.isProUser) Prefs.THEME_DARK else prefs.theme
-        return when (themeKey) {
-            Prefs.THEME_SEPIA -> R.style.Theme_Shoki_Sepia
-            Prefs.THEME_FOREST -> R.style.Theme_Shoki_Forest
-            Prefs.THEME_CHARCOAL -> R.style.Theme_Shoki_Charcoal
-            Prefs.THEME_CYBER -> R.style.Theme_Shoki_Cyber
-            Prefs.THEME_LIGHT -> R.style.Theme_Shoki_Light
-            else -> R.style.Theme_Shoki_Dark
-        }
+        return ThemeUtils.resolveThemeResId(this, prefs)
     }
 
     private fun resolveAppLabel(pkg: String): String {

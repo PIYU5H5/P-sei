@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="home_padding_horizontal">44dp</dimen>
+    <dimen name="home_padding_top">44dp</dimen>
+    <dimen name="home_bottom_padding_bottom">32dp</dimen>
+    <dimen name="clock_time_text_size">72sp</dimen>
+    <dimen name="clock_date_text_size">21sp</dimen>
+    <dimen name="bottom_shortcut_text_size">20sp</dimen>
+
+    <dimen name="drawer_padding_horizontal">40dp</dimen>
+    <dimen name="drawer_item_padding_horizontal">20dp</dimen>
+    <dimen name="drawer_item_padding_vertical">16dp</dimen>
+
+    <dimen name="slot_padding_horizontal">32dp</dimen>
+
+    <integer name="drawer_span_count">2</integer>
+</resources>

@@ -7,10 +7,10 @@
     android:ellipsize="end"
     android:gravity="center_vertical"
     android:maxLines="1"
-    android:paddingStart="24dp"
-    android:paddingTop="14dp"
-    android:paddingEnd="24dp"
-    android:paddingBottom="14dp"
+    android:paddingStart="@dimen/drawer_item_padding_horizontal"
+    android:paddingTop="@dimen/drawer_item_padding_vertical"
+    android:paddingEnd="@dimen/drawer_item_padding_horizontal"
+    android:paddingBottom="@dimen/drawer_item_padding_vertical"
     android:textColor="?attr/primaryTextColor"
     android:textSize="20sp" />
 

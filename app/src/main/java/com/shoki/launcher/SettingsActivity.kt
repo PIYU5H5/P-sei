@@ -44,6 +44,8 @@ import com.shoki.launcher.ui.AppListAdapter
 import com.shoki.launcher.ui.BugReportHelper
 import com.shoki.launcher.ui.HomeRoleHelper
 import com.shoki.launcher.ui.InsetsUtils
+import com.shoki.launcher.ui.ScreenUtils
+import com.shoki.launcher.ui.ThemeUtils
 
 /**
  * Text-only minimalist settings screen.
@@ -94,18 +96,11 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     private fun applyCustomTheme() {
-        val themeToApply = if (!prefs.isProUser) Prefs.THEME_DARK else prefs.theme
-        when (themeToApply) {
-            Prefs.THEME_SEPIA -> setTheme(R.style.Theme_Shoki_Sepia)
-            Prefs.THEME_FOREST -> setTheme(R.style.Theme_Shoki_Forest)
-            Prefs.THEME_CHARCOAL -> setTheme(R.style.Theme_Shoki_Charcoal)
-            Prefs.THEME_CYBER -> setTheme(R.style.Theme_Shoki_Cyber)
-            Prefs.THEME_LIGHT -> setTheme(R.style.Theme_Shoki_Light)
-            else -> setTheme(R.style.Theme_Shoki_Dark)
-        }
+        setTheme(ThemeUtils.resolveThemeResId(this, prefs))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        ScreenUtils.applyOrientationPolicy(this)
         prefs = Prefs.getInstance(this)
         currentAppliedTheme = prefs.theme
         applyCustomTheme()
@@ -116,6 +111,8 @@ class SettingsActivity : AppCompatActivity() {
 
         binding = ActivitySettingsBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        ScreenUtils.applyResponsiveMaxWidth(binding.settingsHeader, 720)
+        ScreenUtils.applyResponsiveMaxWidth(binding.settingsContent, 720)
 
         setupInsets()
         InsetsUtils.applyStatusBarBehavior(window, prefs.hideStatusBar)
@@ -678,11 +675,7 @@ class SettingsActivity : AppCompatActivity() {
                     else -> Prefs.THEME_DARK
                 }
                 prefs.theme = newTheme
-                when (newTheme) {
-                    Prefs.THEME_LIGHT -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
-                    Prefs.THEME_SYSTEM -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
-                    else -> AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-                }
+                ThemeUtils.applyNightMode(prefs)
                 updateUiState()
                 dialog.dismiss()
                 recreate()
@@ -750,7 +743,7 @@ class SettingsActivity : AppCompatActivity() {
         dialog.setContentView(dialogBinding.root)
         dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         dialog.window?.setLayout(
-            ViewGroup.LayoutParams.MATCH_PARENT,
+            ScreenUtils.getDialogWidth(this, 540),
             ViewGroup.LayoutParams.WRAP_CONTENT
         )
 
@@ -842,6 +835,7 @@ class SettingsActivity : AppCompatActivity() {
         val dialog = Dialog(this, android.R.style.Theme_NoTitleBar)
         val pickerBinding = DialogAppPickerBinding.inflate(layoutInflater)
         dialog.setContentView(pickerBinding.root)
+        ScreenUtils.applyPickerDialogWindowSize(dialog, this)
 
         pickerBinding.tvPickerTitle.text = "App Screen-Time Limits"
         pickerBinding.btnClearOption.isVisible = false
@@ -961,7 +955,7 @@ class SettingsActivity : AppCompatActivity() {
         dialog.setContentView(dialogBinding.root)
         dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         dialog.window?.setLayout(
-            ViewGroup.LayoutParams.MATCH_PARENT,
+            ScreenUtils.getDialogWidth(this, 480),
             ViewGroup.LayoutParams.WRAP_CONTENT
         )
 
@@ -1015,6 +1009,7 @@ class SettingsActivity : AppCompatActivity() {
         val dialog = Dialog(this, android.R.style.Theme_NoTitleBar)
         val pickerBinding = DialogAppPickerBinding.inflate(layoutInflater)
         dialog.setContentView(pickerBinding.root)
+        ScreenUtils.applyPickerDialogWindowSize(dialog, this)
 
         pickerBinding.tvPickerTitle.text = if (isBottomLeft) {
             getString(R.string.pref_shortcut_bottom_left)
@@ -1069,6 +1064,7 @@ class SettingsActivity : AppCompatActivity() {
         val dialog = Dialog(this, android.R.style.Theme_NoTitleBar)
         val pickerBinding = DialogAppPickerBinding.inflate(layoutInflater)
         dialog.setContentView(pickerBinding.root)
+        ScreenUtils.applyPickerDialogWindowSize(dialog, this)
 
         pickerBinding.tvPickerTitle.text = if (isSwipeLeft) {
             getString(R.string.pref_shortcut_swipe_left)

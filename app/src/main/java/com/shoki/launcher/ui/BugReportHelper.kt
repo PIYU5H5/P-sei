@@ -81,7 +81,7 @@ object BugReportHelper {
         dialog.setContentView(dialogBinding.root)
         dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         dialog.window?.setLayout(
-            ViewGroup.LayoutParams.MATCH_PARENT,
+            ScreenUtils.getDialogWidth(context, 520),
             ViewGroup.LayoutParams.WRAP_CONTENT
         )
 

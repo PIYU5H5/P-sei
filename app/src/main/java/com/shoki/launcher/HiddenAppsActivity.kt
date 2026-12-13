@@ -11,6 +11,8 @@ import com.shoki.launcher.data.Prefs
 import com.shoki.launcher.databinding.ActivityHiddenAppsBinding
 import com.shoki.launcher.ui.HiddenAppsAdapter
 import com.shoki.launcher.ui.InsetsUtils
+import com.shoki.launcher.ui.ScreenUtils
+import com.shoki.launcher.ui.ThemeUtils
 
 /**
  * Activity for viewing and restoring hidden apps.
@@ -23,17 +25,11 @@ class HiddenAppsActivity : AppCompatActivity() {
     private lateinit var adapter: HiddenAppsAdapter
 
     private fun applyCustomTheme() {
-        when (prefs.theme) {
-            Prefs.THEME_SEPIA -> setTheme(R.style.Theme_Shoki_Sepia)
-            Prefs.THEME_FOREST -> setTheme(R.style.Theme_Shoki_Forest)
-            Prefs.THEME_CHARCOAL -> setTheme(R.style.Theme_Shoki_Charcoal)
-            Prefs.THEME_CYBER -> setTheme(R.style.Theme_Shoki_Cyber)
-            Prefs.THEME_LIGHT -> setTheme(R.style.Theme_Shoki_Light)
-            else -> setTheme(R.style.Theme_Shoki_Dark)
-        }
+        setTheme(ThemeUtils.resolveThemeResId(this, prefs))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        ScreenUtils.applyOrientationPolicy(this)
         prefs = Prefs.getInstance(this)
         applyCustomTheme()
         super.onCreate(savedInstanceState)
@@ -43,6 +39,8 @@ class HiddenAppsActivity : AppCompatActivity() {
 
         binding = ActivityHiddenAppsBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        ScreenUtils.applyResponsiveMaxWidth(binding.hiddenHeader, 720)
+        ScreenUtils.applyResponsiveMaxWidth(binding.rvHiddenApps, 720)
 
         setupInsets()
         InsetsUtils.applyStatusBarBehavior(window, prefs.hideStatusBar)

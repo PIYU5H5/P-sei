@@ -14,15 +14,23 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <!-- Top Clock, Date, Duolingo Streak, Calendar Events, and Daily Focus -->
+        <LinearLayout
+            android:id="@+id/homeContentRow"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:baselineAligned="false"
+            android:orientation="vertical">
+
+            <!-- Top Clock, Date, Duolingo Streak, Calendar Events, and Daily Focus -->
         <LinearLayout
             android:id="@+id/clockArea"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
-            android:paddingStart="24dp"
-            android:paddingTop="32dp"
-            android:paddingEnd="24dp"
+            android:paddingStart="@dimen/home_padding_horizontal"
+            android:paddingTop="@dimen/home_padding_top"
+            android:paddingEnd="@dimen/home_padding_horizontal"
             android:paddingBottom="12dp">
 
             <TextClock
@@ -32,7 +40,7 @@
                 android:format12Hour="h:mm"
                 android:format24Hour="HH:mm"
                 android:textColor="?attr/primaryTextColor"
-                android:textSize="56sp"
+                android:textSize="@dimen/clock_time_text_size"
                 android:textStyle="bold"
                 tools:text="10:42" />
 
@@ -52,7 +60,7 @@
                     android:format12Hour="EEEE, MMMM d"
                     android:format24Hour="EEEE, MMMM d"
                     android:textColor="?attr/secondaryTextColor"
-                    android:textSize="18sp"
+                    android:textSize="@dimen/clock_date_text_size"
                     tools:text="Friday, November 6" />
 
                 <!-- Duolingo Streak Widget -->
@@ -213,6 +221,8 @@
                 android:paddingEnd="8dp" />
         </FrameLayout>
 
+        </LinearLayout>
+
         <!-- Bottom Row: Bottom-Left Shortcut, Quick Settings Dot, Bottom-Right Shortcut -->
         <LinearLayout
             android:id="@+id/bottomShortcutsContainer"
@@ -220,10 +230,10 @@
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingStart="24dp"
+            android:paddingStart="@dimen/home_padding_horizontal"
             android:paddingTop="16dp"
-            android:paddingEnd="24dp"
-            android:paddingBottom="24dp">
+            android:paddingEnd="@dimen/home_padding_horizontal"
+            android:paddingBottom="@dimen/home_bottom_padding_bottom">
 
             <TextView
                 android:id="@+id/btnBottomLeft"
@@ -238,7 +248,7 @@
                 android:paddingBottom="8dp"
                 android:text="@string/default_phone_name"
                 android:textColor="?attr/secondaryTextColor"
-                android:textSize="18sp" />
+                android:textSize="@dimen/bottom_shortcut_text_size" />
 
             <TextView
                 android:id="@+id/btnSettings"
@@ -251,7 +261,7 @@
                 android:paddingBottom="8dp"
                 android:text="•••"
                 android:textColor="?attr/secondaryTextColor"
-                android:textSize="18sp"
+                android:textSize="@dimen/bottom_shortcut_text_size"
                 android:textStyle="bold" />
 
             <TextView
@@ -267,7 +277,7 @@
                 android:paddingBottom="8dp"
                 android:text="@string/default_camera_name"
                 android:textColor="?attr/secondaryTextColor"
-                android:textSize="18sp" />
+                android:textSize="@dimen/bottom_shortcut_text_size" />
         </LinearLayout>
 
     </LinearLayout>
@@ -293,9 +303,9 @@
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingStart="16dp"
+            android:paddingStart="@dimen/drawer_padding_horizontal"
             android:paddingTop="16dp"
-            android:paddingEnd="16dp"
+            android:paddingEnd="@dimen/drawer_padding_horizontal"
             android:paddingBottom="12dp">
 
             <EditText

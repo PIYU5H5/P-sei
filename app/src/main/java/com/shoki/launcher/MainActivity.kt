@@ -9,6 +9,7 @@ import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.LauncherApps
 import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.drawable.ColorDrawable
@@ -51,6 +52,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.core.view.isVisible
+import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.shoki.launcher.billing.BillingManager
 import com.shoki.launcher.data.AppModel
@@ -80,6 +82,8 @@ import com.shoki.launcher.ui.AppListAdapter
 import com.shoki.launcher.ui.GestureHandler
 import com.shoki.launcher.ui.HomeRoleHelper
 import com.shoki.launcher.ui.InsetsUtils
+import com.shoki.launcher.ui.ScreenUtils
+import com.shoki.launcher.ui.ThemeUtils
 import java.lang.reflect.Method
 
 /**
@@ -222,20 +226,17 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
     }
 
     private var currentAppliedTheme: String = ""
+    private var lastOrientation: Int = Configuration.ORIENTATION_UNDEFINED
+    private var lastNightModeMask: Int = Configuration.UI_MODE_NIGHT_UNDEFINED
 
     private fun applyCustomTheme() {
-        val themeToApply = if (!prefs.isProUser) Prefs.THEME_DARK else prefs.theme
-        when (themeToApply) {
-            Prefs.THEME_SEPIA -> setTheme(R.style.Theme_Shoki_Sepia)
-            Prefs.THEME_FOREST -> setTheme(R.style.Theme_Shoki_Forest)
-            Prefs.THEME_CHARCOAL -> setTheme(R.style.Theme_Shoki_Charcoal)
-            Prefs.THEME_CYBER -> setTheme(R.style.Theme_Shoki_Cyber)
-            Prefs.THEME_LIGHT -> setTheme(R.style.Theme_Shoki_Light)
-            else -> setTheme(R.style.Theme_Shoki_Dark)
-        }
+        setTheme(ThemeUtils.resolveThemeResId(this, prefs))
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        ScreenUtils.applyOrientationPolicy(this)
+        lastOrientation = resources.configuration.orientation
+        lastNightModeMask = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
         prefs = Prefs.getInstance(this)
         currentAppliedTheme = prefs.theme
         applyCustomTheme()
@@ -255,6 +256,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
 
         setupInsets()
         setupHomeLayoutAutoFit()
+        applyResponsiveHomeLayout()
         val bgColor = getThemeColor(R.attr.launcherBackground)
         window.setBackgroundDrawable(ColorDrawable(bgColor))
         binding.rootLayout.background = null
@@ -301,6 +303,125 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         } else {
             maybePromptDefaultHomeOnFirstLaunch()
         }
+    }
+
+    private fun isTwoPaneLandscape(): Boolean {
+        return ScreenUtils.isTablet(this) &&
+            resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+    }
+
+    private fun applyResponsiveHomeLayout() {
+        val twoPane = isTwoPaneLandscape()
+        val homePadH = resources.getDimensionPixelSize(R.dimen.home_padding_horizontal)
+        val homePadTop = resources.getDimensionPixelSize(R.dimen.home_padding_top)
+        val bottomPadBottom = resources.getDimensionPixelSize(R.dimen.home_bottom_padding_bottom)
+        val drawerPadH = resources.getDimensionPixelSize(R.dimen.drawer_padding_horizontal)
+        val density = resources.displayMetrics.density
+        val pad12 = (12 * density).toInt()
+        val pad16 = (16 * density).toInt()
+        val pad24 = (24 * density).toInt()
+
+        if (twoPane) {
+            binding.homeContentRow.orientation = android.widget.LinearLayout.HORIZONTAL
+            binding.clockArea.layoutParams = android.widget.LinearLayout.LayoutParams(
+                0,
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                0.46f
+            )
+            binding.clockArea.gravity = Gravity.CENTER_VERTICAL
+            binding.clockArea.setPadding(homePadH, pad16, pad24, pad16)
+
+            binding.homeMiddleContainer.layoutParams = android.widget.LinearLayout.LayoutParams(
+                0,
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                0.54f
+            )
+            binding.homeMiddleContainer.setPadding(0, 0, homePadH, 0)
+        } else {
+            binding.homeContentRow.orientation = android.widget.LinearLayout.VERTICAL
+            binding.clockArea.layoutParams = android.widget.LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
+            binding.clockArea.gravity = Gravity.TOP
+            binding.clockArea.setPadding(
+                homePadH,
+                binding.clockArea.paddingTop.coerceAtLeast(homePadTop),
+                homePadH,
+                pad12
+            )
+
+            binding.homeMiddleContainer.layoutParams = android.widget.LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                0,
+                1f
+            )
+            binding.homeMiddleContainer.setPadding(0, 0, 0, 0)
+        }
+
+        binding.clockTime.setTextSize(
+            TypedValue.COMPLEX_UNIT_PX,
+            resources.getDimension(R.dimen.clock_time_text_size)
+        )
+        binding.clockDate.setTextSize(
+            TypedValue.COMPLEX_UNIT_PX,
+            resources.getDimension(R.dimen.clock_date_text_size)
+        )
+        val shortcutSizePx = resources.getDimension(R.dimen.bottom_shortcut_text_size)
+        binding.btnBottomLeft.setTextSize(TypedValue.COMPLEX_UNIT_PX, shortcutSizePx)
+        binding.btnSettings.setTextSize(TypedValue.COMPLEX_UNIT_PX, shortcutSizePx)
+        binding.btnBottomRight.setTextSize(TypedValue.COMPLEX_UNIT_PX, shortcutSizePx)
+        binding.bottomShortcutsContainer.setPadding(
+            homePadH,
+            pad16,
+            homePadH,
+            binding.bottomShortcutsContainer.paddingBottom.coerceAtLeast(bottomPadBottom)
+        )
+
+        binding.searchHeader.setPadding(
+            drawerPadH,
+            binding.searchHeader.paddingTop,
+            drawerPadH,
+            binding.searchHeader.paddingBottom
+        )
+        val drawerListPadH = if (ScreenUtils.isTablet(this)) drawerPadH else 0
+        binding.rvAppDrawer.setPadding(
+            drawerListPadH,
+            binding.rvAppDrawer.paddingTop,
+            drawerListPadH,
+            binding.rvAppDrawer.paddingBottom
+        )
+    }
+
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        val newNightMask = newConfig.uiMode and Configuration.UI_MODE_NIGHT_MASK
+        if (prefs.isProUser && prefs.theme == Prefs.THEME_SYSTEM && newNightMask != lastNightModeMask) {
+            lastNightModeMask = newNightMask
+            recreate()
+            return
+        }
+        lastNightModeMask = newNightMask
+        ScreenUtils.applyOrientationPolicy(this)
+        lastOrientation = newConfig.orientation
+        applyResponsiveHomeLayout()
+
+        val lm = drawerLayoutManager
+        if (lm is GridLayoutManager) {
+            val targetSpan = resources.getInteger(R.integer.drawer_span_count).coerceAtLeast(1)
+            if (lm.spanCount != targetSpan) {
+                lm.spanCount = targetSpan
+            }
+        }
+        slotsNeedResize = true
+        applySlotSizing()
+        ViewCompat.requestApplyInsets(binding.rootLayout)
+        InsetsUtils.applyStatusBarBehavior(
+            window,
+            prefs.hideStatusBar,
+            getThemeColor(R.attr.launcherBackground),
+            force = true
+        )
     }
 
     private fun maybeShowQuickTourOnFirstLaunch() {
@@ -601,10 +722,45 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
      * do not overlap text views.
      */
     private fun setupInsets() {
-        InsetsUtils.applySystemWindowInsets(
-            topView = binding.clockArea,
-            bottomView = binding.bottomShortcutsContainer
-        )
+        ViewCompat.setOnApplyWindowInsetsListener(binding.homeContainer) { _, windowInsets ->
+            val stableStatusInsets = windowInsets.getInsetsIgnoringVisibility(WindowInsetsCompat.Type.statusBars())
+            val cutoutInsets = windowInsets.getInsets(WindowInsetsCompat.Type.displayCutout())
+            val navInsets = windowInsets.getInsets(
+                WindowInsetsCompat.Type.navigationBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            val resolvedTop = maxOf(stableStatusInsets.top, cutoutInsets.top)
+            val bottomPad = maxOf(
+                navInsets.bottom,
+                resources.getDimensionPixelSize(R.dimen.home_bottom_padding_bottom)
+            )
+
+            if (isTwoPaneLandscape()) {
+                val pad16 = (16 * resources.displayMetrics.density).toInt()
+                binding.homeContainer.setPadding(navInsets.left, resolvedTop, navInsets.right, 0)
+                binding.clockArea.setPadding(
+                    binding.clockArea.paddingLeft,
+                    pad16,
+                    binding.clockArea.paddingRight,
+                    binding.clockArea.paddingBottom
+                )
+            } else {
+                binding.homeContainer.setPadding(navInsets.left, 0, navInsets.right, 0)
+                binding.clockArea.setPadding(
+                    binding.clockArea.paddingLeft,
+                    resolvedTop,
+                    binding.clockArea.paddingRight,
+                    binding.clockArea.paddingBottom
+                )
+            }
+
+            binding.bottomShortcutsContainer.setPadding(
+                binding.bottomShortcutsContainer.paddingLeft,
+                binding.bottomShortcutsContainer.paddingTop,
+                binding.bottomShortcutsContainer.paddingRight,
+                bottomPad
+            )
+            windowInsets
+        }
 
         // Pad drawer search header and app list dynamically based on search bar position and IME
         ViewCompat.setOnApplyWindowInsetsListener(binding.drawerContainer) { _, windowInsets ->
@@ -618,6 +774,13 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
             val pad16 = (16 * resources.displayMetrics.density).toInt()
             val pad12 = (12 * resources.displayMetrics.density).toInt()
             val bottomInset = maxOf(navInsets.bottom, imeInsets.bottom)
+
+            binding.drawerContainer.setPadding(
+                navInsets.left,
+                0,
+                navInsets.right,
+                0
+            )
 
             if (prefs.searchBarPosition == Prefs.SEARCH_POSITION_BOTTOM) {
                 binding.rvAppDrawer.setPadding(
@@ -688,7 +851,8 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
             }
         )
 
-        drawerLayoutManager = LinearLayoutManager(this@MainActivity)
+        val spanCount = resources.getInteger(R.integer.drawer_span_count).coerceAtLeast(1)
+        drawerLayoutManager = GridLayoutManager(this@MainActivity, spanCount)
         binding.rvAppDrawer.apply {
             layoutManager = drawerLayoutManager
             adapter = drawerAdapter
@@ -889,10 +1053,11 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
 
     private fun updateTextSizes() {
         lastAppliedTextSize = prefs.textSize
+        val tabletBoost = if (ScreenUtils.isTablet(this)) 2f else 0f
         val drawerSize = when (prefs.textSize) {
-            Prefs.TEXT_SIZE_SMALL -> 17f
-            Prefs.TEXT_SIZE_LARGE -> 23f
-            else -> 20f
+            Prefs.TEXT_SIZE_SMALL -> 17f + tabletBoost
+            Prefs.TEXT_SIZE_LARGE -> 23f + tabletBoost
+            else -> 20f + tabletBoost
         }
 
         drawerAdapter.setTextSizeSp(drawerSize)
@@ -942,10 +1107,11 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
             ?: (container.getChildAt(0) as? TextView)
             ?: return
 
+        val tabletBoost = if (ScreenUtils.isTablet(this)) 2f else 0f
         val baseTextSizeSp = when (prefs.textSize) {
-            Prefs.TEXT_SIZE_SMALL -> 22f
-            Prefs.TEXT_SIZE_LARGE -> 30f
-            else -> 26f
+            Prefs.TEXT_SIZE_SMALL -> 22f + tabletBoost
+            Prefs.TEXT_SIZE_LARGE -> 30f + tabletBoost
+            else -> 26f + tabletBoost
         }
         val baseVerticalPaddingDp = when {
             slotCount > 7 -> 6
@@ -954,7 +1120,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         }
 
         val density = resources.displayMetrics.density
-        val horizPadPx = (24 * density).toInt()
+        val horizPadPx = resources.getDimensionPixelSize(R.dimen.slot_padding_horizontal)
         val basePadPx = (baseVerticalPaddingDp * density).toInt()
         val minPadPx = (2 * density).toInt()
 
@@ -1291,7 +1457,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         dialog.setContentView(dialogBinding.root)
         dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         dialog.window?.setLayout(
-            ViewGroup.LayoutParams.MATCH_PARENT,
+            ScreenUtils.getDialogWidth(this, 480),
             ViewGroup.LayoutParams.WRAP_CONTENT
         )
 
@@ -1412,7 +1578,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         dialog.setContentView(dialogBinding.root)
         dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         dialog.window?.setLayout(
-            ViewGroup.LayoutParams.MATCH_PARENT,
+            ScreenUtils.getDialogWidth(this, 520),
             ViewGroup.LayoutParams.WRAP_CONTENT
         )
 
@@ -1883,6 +2049,8 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         val dialogBinding = DialogGentleLockoutBinding.inflate(layoutInflater)
         dialog.setContentView(dialogBinding.root)
         AppLimitDialogHelper.configureFullscreenDialog(dialog)
+        ScreenUtils.applyResponsiveMaxWidth(dialogBinding.centerLockoutContainer, 520)
+        ScreenUtils.applyResponsiveMaxWidth(dialogBinding.bottomControlsContainer, 520)
         AppLimitDialogHelper.applyBottomSystemBarInsets(dialogBinding.bottomControlsContainer)
         AppLimitDialogHelper.attachBreathingGuidance(dialogBinding.breathingBackdrop, dialogBinding.tvBreathPhase)
 
@@ -1959,6 +2127,8 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         val dialogBinding = DialogMindfulDelayBinding.inflate(layoutInflater)
         dialog.setContentView(dialogBinding.root)
         AppLimitDialogHelper.configureFullscreenDialog(dialog)
+        ScreenUtils.applyResponsiveMaxWidth(dialogBinding.centerPromptContainer, 520)
+        ScreenUtils.applyResponsiveMaxWidth(dialogBinding.bottomControlsContainer, 520)
         AppLimitDialogHelper.applyBottomSystemBarInsets(dialogBinding.bottomControlsContainer)
 
         fun crossfadeText(
@@ -2127,7 +2297,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         dialog.setContentView(dialogBinding.root)
         dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         dialog.window?.setLayout(
-            ViewGroup.LayoutParams.MATCH_PARENT,
+            ScreenUtils.getDialogWidth(this, 540),
             ViewGroup.LayoutParams.WRAP_CONTENT
         )
 
@@ -2284,7 +2454,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         dialog.setContentView(dialogBinding.root)
         dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         dialog.window?.setLayout(
-            ViewGroup.LayoutParams.MATCH_PARENT,
+            ScreenUtils.getDialogWidth(this, 460),
             ViewGroup.LayoutParams.WRAP_CONTENT
         )
 
@@ -2410,7 +2580,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         dialog.setContentView(dialogBinding.root)
         dialog.window?.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
         dialog.window?.setLayout(
-            ViewGroup.LayoutParams.MATCH_PARENT,
+            ScreenUtils.getDialogWidth(this, 460),
             ViewGroup.LayoutParams.WRAP_CONTENT
         )
         dialog.window?.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE)
@@ -2469,6 +2639,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         val dialog = Dialog(this, android.R.style.Theme_NoTitleBar)
         val pickerBinding = DialogAppPickerBinding.inflate(layoutInflater)
         dialog.setContentView(pickerBinding.root)
+        ScreenUtils.applyPickerDialogWindowSize(dialog, this)
 
         pickerBinding.tvPickerTitle.text = getString(R.string.reassign_slot) + " " + (slotIndex + 1)
         pickerBinding.btnClearOption.isVisible = true
@@ -2511,6 +2682,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         val dialog = Dialog(this, android.R.style.Theme_NoTitleBar)
         val pickerBinding = DialogAppPickerBinding.inflate(layoutInflater)
         dialog.setContentView(pickerBinding.root)
+        ScreenUtils.applyPickerDialogWindowSize(dialog, this)
 
         pickerBinding.tvPickerTitle.text = if (isBottomLeft) {
             getString(R.string.pref_shortcut_bottom_left)

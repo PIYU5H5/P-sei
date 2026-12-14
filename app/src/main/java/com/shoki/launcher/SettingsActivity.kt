@@ -404,14 +404,9 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
 
-        // Bottom Left Shortcut
-        binding.rowShortcutBottomLeft.setOnClickListener {
-            openShortcutPicker(isBottomLeft = true)
-        }
-
-        // Bottom Right Shortcut
-        binding.rowShortcutBottomRight.setOnClickListener {
-            openShortcutPicker(isBottomLeft = false)
+        // Widget Section Swipe Direction
+        binding.rowWidgetSwipeDirection.setOnClickListener {
+            showWidgetSwipeDirectionDialog()
         }
 
         // Swipe Left Shortcut
@@ -560,18 +555,10 @@ class SettingsActivity : AppCompatActivity() {
             binding.switchBiometricLock.isChecked = prefs.isProUser && prefs.isBiometricLockEnabled
 
             // Shortcuts
-            val leftKey = prefs.shortcutBottomLeft
-            binding.tvShortcutBottomLeft.text = if (leftKey == Prefs.SPECIAL_SHORTCUT_PHONE) {
-                getString(R.string.default_phone_name)
-            } else {
-                appRepo.findApp(leftKey)?.label ?: getString(R.string.default_phone_name)
-            }
-
-            val rightKey = prefs.shortcutBottomRight
-            binding.tvShortcutBottomRight.text = if (rightKey == Prefs.SPECIAL_SHORTCUT_CAMERA) {
-                getString(R.string.default_camera_name)
-            } else {
-                appRepo.findApp(rightKey)?.label ?: getString(R.string.default_camera_name)
+            binding.tvWidgetSwipeDirection.text = when (prefs.widgetSwipeDirection) {
+                Prefs.WIDGET_SWIPE_LEFT -> getString(R.string.widget_swipe_left)
+                Prefs.WIDGET_SWIPE_BOTH -> getString(R.string.widget_swipe_both)
+                else -> getString(R.string.widget_swipe_right)
             }
 
             val swipeLeftKey = prefs.shortcutSwipeLeft
@@ -1005,58 +992,28 @@ class SettingsActivity : AppCompatActivity() {
         InsetsUtils.showDialogPreservingStatusBar(dialog, prefs.hideStatusBar)
     }
 
-    private fun openShortcutPicker(isBottomLeft: Boolean) {
-        val dialog = Dialog(this, android.R.style.Theme_NoTitleBar)
-        val pickerBinding = DialogAppPickerBinding.inflate(layoutInflater)
-        dialog.setContentView(pickerBinding.root)
-        ScreenUtils.applyPickerDialogWindowSize(dialog, this)
-
-        pickerBinding.tvPickerTitle.text = if (isBottomLeft) {
-            getString(R.string.pref_shortcut_bottom_left)
-        } else {
-            getString(R.string.pref_shortcut_bottom_right)
-        }
-
-        pickerBinding.btnClearOption.text = getString(R.string.reset_default)
-        pickerBinding.btnClearOption.setOnClickListener {
-            if (isBottomLeft) {
-                prefs.shortcutBottomLeft = Prefs.SPECIAL_SHORTCUT_PHONE
-            } else {
-                prefs.shortcutBottomRight = Prefs.SPECIAL_SHORTCUT_CAMERA
-            }
-            updateUiState()
-            dialog.dismiss()
-        }
-
-        val pickerAdapter = AppListAdapter(
-            onAppClick = { chosenApp ->
-                if (isBottomLeft) {
-                    prefs.shortcutBottomLeft = chosenApp.componentKey
-                } else {
-                    prefs.shortcutBottomRight = chosenApp.componentKey
-                }
-                updateUiState()
-                dialog.dismiss()
-            }
+    private fun showWidgetSwipeDirectionDialog() {
+        val options = arrayOf(
+            getString(R.string.widget_swipe_right),
+            getString(R.string.widget_swipe_left),
+            getString(R.string.widget_swipe_both)
         )
+        val values = arrayOf(
+            Prefs.WIDGET_SWIPE_RIGHT,
+            Prefs.WIDGET_SWIPE_LEFT,
+            Prefs.WIDGET_SWIPE_BOTH
+        )
+        val currentIdx = values.indexOf(prefs.widgetSwipeDirection).coerceAtLeast(0)
 
-        pickerBinding.rvPickerApps.apply {
-            layoutManager = LinearLayoutManager(this@SettingsActivity)
-            adapter = pickerAdapter
-            setHasFixedSize(true)
-        }
-
-        val allApps = appRepo.getCachedApps().filterNot { prefs.isAppHidden(it.componentKey) }
-        pickerAdapter.submitList(allApps)
-
-        pickerBinding.etPickerSearch.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
-            override fun afterTextChanged(s: Editable?) {
-                pickerAdapter.filter(s?.toString().orEmpty())
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(R.string.pref_widget_swipe_direction)
+            .setSingleChoiceItems(options, currentIdx) { d, which ->
+                prefs.widgetSwipeDirection = values[which]
+                updateUiState()
+                d.dismiss()
             }
-        })
-
+            .setNegativeButton(R.string.cancel, null)
+            .create()
         InsetsUtils.showDialogPreservingStatusBar(dialog, prefs.hideStatusBar)
     }
 

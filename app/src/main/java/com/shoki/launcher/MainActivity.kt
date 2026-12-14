@@ -84,6 +84,7 @@ import com.shoki.launcher.ui.HomeRoleHelper
 import com.shoki.launcher.ui.InsetsUtils
 import com.shoki.launcher.ui.ScreenUtils
 import com.shoki.launcher.ui.ThemeUtils
+import com.shoki.launcher.ui.WidgetShelfController
 import java.lang.reflect.Method
 
 /**
@@ -122,14 +123,13 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
     private var touchStartY = 0f
     private var isInterceptingSwipe = false
     private var gestureHandler: GestureHandler? = null
+    private lateinit var widgetShelfController: WidgetShelfController
 
     // UI state trackers to prevent unnecessary layout passes and IPC churn on gesture transitions
     private var lastAppliedSlotCount: Int = -1
     private var lastAppliedTextSize: String? = null
     private var lastAppliedAlignment: String? = null
     private var lastAppliedSearchPosition: String? = null
-    private var lastAppliedShortcutLeft: String? = null
-    private var lastAppliedShortcutRight: String? = null
     private var lastAppliedShowDuolingo: Boolean? = null
     private var lastAppliedDuolingoStreak: Int = -1
     private var lastAppliedDuolingoPracticed: Boolean? = null
@@ -159,6 +159,14 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
     ) { granted ->
         if (granted) {
             AppLimitMonitorService.syncMonitoringState(this)
+        }
+    }
+
+    private val widgetBindLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (::widgetShelfController.isInitialized) {
+            widgetShelfController.handleBindResult(result.resultCode)
         }
     }
 
@@ -221,6 +229,10 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
                 closeDrawer()
                 return
             }
+            if (binding.widgetsContainer.isVisible) {
+                closeWidgetsSection()
+                return
+            }
             // Intentionally consume back press on home screen without finishing activity
         }
     }
@@ -228,6 +240,9 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
     private var currentAppliedTheme: String = ""
     private var lastOrientation: Int = Configuration.ORIENTATION_UNDEFINED
     private var lastNightModeMask: Int = Configuration.UI_MODE_NIGHT_UNDEFINED
+    private var lastScreenWidthDp: Int = Configuration.SCREEN_WIDTH_DP_UNDEFINED
+    private var lastScreenHeightDp: Int = Configuration.SCREEN_HEIGHT_DP_UNDEFINED
+    private var lastSmallestScreenWidthDp: Int = Configuration.SMALLEST_SCREEN_WIDTH_DP_UNDEFINED
 
     private fun applyCustomTheme() {
         setTheme(ThemeUtils.resolveThemeResId(this, prefs))
@@ -237,6 +252,9 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         ScreenUtils.applyOrientationPolicy(this)
         lastOrientation = resources.configuration.orientation
         lastNightModeMask = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
+        lastScreenWidthDp = resources.configuration.screenWidthDp
+        lastScreenHeightDp = resources.configuration.screenHeightDp
+        lastSmallestScreenWidthDp = resources.configuration.smallestScreenWidthDp
         prefs = Prefs.getInstance(this)
         currentAppliedTheme = prefs.theme
         applyCustomTheme()
@@ -255,11 +273,13 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         onBackPressedDispatcher.addCallback(this, onBackPressedCallback)
 
         setupInsets()
+        setupWidgetsSection()
         setupHomeLayoutAutoFit()
         applyResponsiveHomeLayout()
         val bgColor = getThemeColor(R.attr.launcherBackground)
+        window.clearFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER)
         window.setBackgroundDrawable(ColorDrawable(bgColor))
-        binding.rootLayout.background = null
+        binding.rootLayout.setBackgroundColor(bgColor)
         binding.homeContainer.background = null
         binding.drawerContainer.setBackgroundColor(bgColor)
         InsetsUtils.applyStatusBarBehavior(window, prefs.hideStatusBar, bgColor, force = true)
@@ -368,9 +388,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
             resources.getDimension(R.dimen.clock_date_text_size)
         )
         val shortcutSizePx = resources.getDimension(R.dimen.bottom_shortcut_text_size)
-        binding.btnBottomLeft.setTextSize(TypedValue.COMPLEX_UNIT_PX, shortcutSizePx)
         binding.btnSettings.setTextSize(TypedValue.COMPLEX_UNIT_PX, shortcutSizePx)
-        binding.btnBottomRight.setTextSize(TypedValue.COMPLEX_UNIT_PX, shortcutSizePx)
         binding.bottomShortcutsContainer.setPadding(
             homePadH,
             pad16,
@@ -402,8 +420,23 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
             return
         }
         lastNightModeMask = newNightMask
-        ScreenUtils.applyOrientationPolicy(this)
+
+        val layoutConfigChanged = newConfig.orientation != lastOrientation ||
+            newConfig.screenWidthDp != lastScreenWidthDp ||
+            newConfig.screenHeightDp != lastScreenHeightDp ||
+            newConfig.smallestScreenWidthDp != lastSmallestScreenWidthDp
+
+        // Ignore keyboard/navigation-only config changes (common on tablets during notification
+        // RemoteInput replies or floating keyboard transitions) so we don't thrash layout or SystemUI.
+        if (!layoutConfigChanged) {
+            return
+        }
+
         lastOrientation = newConfig.orientation
+        lastScreenWidthDp = newConfig.screenWidthDp
+        lastScreenHeightDp = newConfig.screenHeightDp
+        lastSmallestScreenWidthDp = newConfig.smallestScreenWidthDp
+        ScreenUtils.applyOrientationPolicy(this)
         applyResponsiveHomeLayout()
 
         val lm = drawerLayoutManager
@@ -415,13 +448,18 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         }
         slotsNeedResize = true
         applySlotSizing()
+        if (binding.widgetsContainer.isVisible && ::widgetShelfController.isInitialized) {
+            widgetShelfController.renderWidgets()
+        }
         ViewCompat.requestApplyInsets(binding.rootLayout)
-        InsetsUtils.applyStatusBarBehavior(
-            window,
-            prefs.hideStatusBar,
-            getThemeColor(R.attr.launcherBackground),
-            force = true
-        )
+        if (hasWindowFocus()) {
+            InsetsUtils.applyStatusBarBehavior(
+                window,
+                prefs.hideStatusBar,
+                getThemeColor(R.attr.launcherBackground),
+                force = true
+            )
+        }
     }
 
     private fun maybeShowQuickTourOnFirstLaunch() {
@@ -531,10 +569,26 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         super.onStart()
         // AppRepository listener is kept alive across Activity lifecycle (onCreate/onDestroy)
         // to completely eliminate DiffUtil and layout passes during recent apps gesture transitions.
+        if (::widgetShelfController.isInitialized) {
+            widgetShelfController.onStart()
+        }
     }
 
     override fun onStop() {
+        if (::widgetShelfController.isInitialized) {
+            widgetShelfController.onStop()
+        }
         super.onStop()
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        if (::widgetShelfController.isInitialized &&
+            widgetShelfController.handleConfigureResult(requestCode, resultCode, data)
+        ) {
+            return
+        }
+        super.onActivityResult(requestCode, resultCode, data)
     }
 
     override fun onResume() {
@@ -578,8 +632,6 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         // preventing main-thread layout thrashing during gesture navigation.
         val currentSlotCount = prefs.homeSlotsCount
         val currentTextSize = prefs.textSize
-        val currentShortcutLeft = prefs.shortcutBottomLeft
-        val currentShortcutRight = prefs.shortcutBottomRight
         val currentShowDuolingo = prefs.showDuolingoWidget
         val currentShowCalendar = prefs.showCalendarWidget
         val currentIsPro = prefs.isProUser
@@ -599,7 +651,6 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         val textChanged = (currentTextSize != lastAppliedTextSize)
         val alignmentChanged = (currentAlignment != lastAppliedAlignment)
         val searchPositionChanged = (currentSearchPosition != lastAppliedSearchPosition)
-        val shortcutsChanged = (currentShortcutLeft != lastAppliedShortcutLeft) || (currentShortcutRight != lastAppliedShortcutRight)
         val duolingoChanged = (currentShowDuolingo != lastAppliedShowDuolingo) ||
                 (currentIsPro != lastAppliedIsPro) ||
                 (prefs.duolingoStreak != lastAppliedDuolingoStreak) ||
@@ -626,10 +677,6 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
 
         if (searchPositionChanged) {
             applySearchBarPosition()
-        }
-
-        if (wasAppsStale || shortcutsChanged) {
-            updateShortcutsText()
         }
 
         if (duolingoChanged) {
@@ -678,10 +725,24 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         binding.rootLayout.postDelayed(runnable, 220L)
     }
 
+    private fun updateSoftInputMode(forceNothing: Boolean = false) {
+        val desiredAdjust = if (!forceNothing && binding.drawerContainer.isVisible && hasWindowFocus()) {
+            WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
+        } else {
+            WindowManager.LayoutParams.SOFT_INPUT_ADJUST_NOTHING
+        }
+        val currentAdjust = window.attributes.softInputMode and WindowManager.LayoutParams.SOFT_INPUT_MASK_ADJUST
+        if (currentAdjust != desiredAdjust) {
+            window.setSoftInputMode(desiredAdjust)
+        }
+    }
+
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
+        updateSoftInputMode()
         if (hasFocus) {
             InsetsUtils.applyStatusBarBehavior(window, prefs.hideStatusBar, getThemeColor(R.attr.launcherBackground))
+            ViewCompat.requestApplyInsets(binding.rootLayout)
         }
         // Intentionally no-op on focus loss to ensure system Power Menu (Restart/Power off),
         // incoming calls, and in-app emergency exit dialogs are NEVER forcibly dismissed.
@@ -690,6 +751,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
     override fun onPause() {
         isForeground = false
         isLaunchingApp = false
+        updateSoftInputMode(forceNothing = true)
         deferredResumeRunnable?.let { binding.rootLayout.removeCallbacks(it) }
         deferredResumeRunnable = null
         super.onPause()
@@ -702,6 +764,9 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         activeDialog = null
         if (binding.drawerContainer.isVisible) {
             closeDrawer()
+        }
+        if (binding.widgetsContainer.isVisible) {
+            closeWidgetsSection()
         }
         handleLockoutIntent(intent)
     }
@@ -723,6 +788,11 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
      */
     private fun setupInsets() {
         ViewCompat.setOnApplyWindowInsetsListener(binding.homeContainer) { _, windowInsets ->
+            // When SystemUI / notification RemoteInput opens the IME while launcher lacks focus
+            // (especially on tablets where the shade is floating), skip home inset relayouts.
+            if (!hasWindowFocus() && windowInsets.isVisible(WindowInsetsCompat.Type.ime())) {
+                return@setOnApplyWindowInsetsListener windowInsets
+            }
             val stableStatusInsets = windowInsets.getInsetsIgnoringVisibility(WindowInsetsCompat.Type.statusBars())
             val cutoutInsets = windowInsets.getInsets(WindowInsetsCompat.Type.displayCutout())
             val navInsets = windowInsets.getInsets(
@@ -764,6 +834,9 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
 
         // Pad drawer search header and app list dynamically based on search bar position and IME
         ViewCompat.setOnApplyWindowInsetsListener(binding.drawerContainer) { _, windowInsets ->
+            if (!binding.drawerContainer.isVisible || !hasWindowFocus()) {
+                return@setOnApplyWindowInsetsListener windowInsets
+            }
             val stableStatusInsets = windowInsets.getInsetsIgnoringVisibility(WindowInsetsCompat.Type.statusBars())
             val cutoutInsets = windowInsets.getInsets(WindowInsetsCompat.Type.displayCutout())
             val navInsets = windowInsets.getInsets(
@@ -813,6 +886,28 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
                     bottomInset
                 )
             }
+            windowInsets
+        }
+
+        ViewCompat.setOnApplyWindowInsetsListener(binding.widgetsContainer) { _, windowInsets ->
+            val stableStatusInsets = windowInsets.getInsetsIgnoringVisibility(WindowInsetsCompat.Type.statusBars())
+            val cutoutInsets = windowInsets.getInsets(WindowInsetsCompat.Type.displayCutout())
+            val navInsets = windowInsets.getInsets(
+                WindowInsetsCompat.Type.navigationBars() or WindowInsetsCompat.Type.displayCutout()
+            )
+            val resolvedTop = maxOf(stableStatusInsets.top, cutoutInsets.top)
+            val pad12 = (12 * resources.displayMetrics.density).toInt()
+            val pad24 = (24 * resources.displayMetrics.density).toInt()
+            val homePadH = resources.getDimensionPixelSize(R.dimen.home_padding_horizontal)
+
+            binding.widgetsContainer.setPadding(navInsets.left, 0, navInsets.right, 0)
+            binding.widgetsHeader.setPadding(homePadH, resolvedTop + pad12, homePadH, pad12)
+            binding.widgetsListContainer.setPadding(
+                homePadH,
+                binding.widgetsListContainer.paddingTop,
+                homePadH,
+                navInsets.bottom + pad24
+            )
             windowInsets
         }
     }
@@ -911,11 +1006,21 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
             }
 
             override fun onSwipeLeft() {
-                handleCustomShortcut(prefs.shortcutSwipeLeft)
+                val dir = prefs.widgetSwipeDirection
+                if (dir == Prefs.WIDGET_SWIPE_LEFT || dir == Prefs.WIDGET_SWIPE_BOTH) {
+                    openWidgetsSection()
+                } else {
+                    handleCustomShortcut(prefs.shortcutSwipeLeft)
+                }
             }
 
             override fun onSwipeRight() {
-                handleCustomShortcut(prefs.shortcutSwipeRight)
+                val dir = prefs.widgetSwipeDirection
+                if (dir == Prefs.WIDGET_SWIPE_RIGHT || dir == Prefs.WIDGET_SWIPE_BOTH) {
+                    openWidgetsSection()
+                } else {
+                    handleCustomShortcut(prefs.shortcutSwipeRight)
+                }
             }
         }
 
@@ -932,8 +1037,8 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
     }
 
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
-        // When app drawer is open or an in-launcher dialog is showing, let native dispatch handle it
-        if (binding.drawerContainer.isVisible || activeDialog != null) {
+        // When app drawer or widgets section is open or an in-launcher dialog is showing, let native dispatch handle it
+        if (binding.drawerContainer.isVisible || binding.widgetsContainer.isVisible || activeDialog != null) {
             return super.dispatchTouchEvent(ev)
         }
 
@@ -988,52 +1093,8 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
     }
 
     private fun setupShortcuts() {
-        binding.btnBottomLeft.setOnClickListener {
-            handleBottomShortcut(prefs.shortcutBottomLeft, isPhone = true)
-        }
-        binding.btnBottomLeft.setOnLongClickListener {
-            openAppPickerForShortcut(isBottomLeft = true)
-            true
-        }
-
-        binding.btnBottomRight.setOnClickListener {
-            handleBottomShortcut(prefs.shortcutBottomRight, isPhone = false)
-        }
-        binding.btnBottomRight.setOnLongClickListener {
-            openAppPickerForShortcut(isBottomLeft = false)
-            true
-        }
-
         binding.btnSettings.setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
-        }
-
-        updateShortcutsText()
-    }
-
-    private fun updateShortcutsText() {
-        lastAppliedShortcutLeft = prefs.shortcutBottomLeft
-        lastAppliedShortcutRight = prefs.shortcutBottomRight
-        // Bottom-left
-        val leftKey = prefs.shortcutBottomLeft
-        binding.btnBottomLeft.text = if (leftKey == Prefs.SPECIAL_SHORTCUT_PHONE) {
-            getString(R.string.default_phone_name)
-        } else {
-            appRepo.findApp(leftKey)?.label
-                ?: prefs.getCustomAppName(leftKey)
-                ?: leftKey?.substringAfterLast('.')?.substringAfter('/')
-                ?: getString(R.string.default_phone_name)
-        }
-
-        // Bottom-right
-        val rightKey = prefs.shortcutBottomRight
-        binding.btnBottomRight.text = if (rightKey == Prefs.SPECIAL_SHORTCUT_CAMERA) {
-            getString(R.string.default_camera_name)
-        } else {
-            appRepo.findApp(rightKey)?.label
-                ?: prefs.getCustomAppName(rightKey)
-                ?: rightKey?.substringAfterLast('.')?.substringAfter('/')
-                ?: getString(R.string.default_camera_name)
         }
     }
 
@@ -1925,7 +1986,60 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
 
         drawerAdapter.submitList(visibleApps, binding.etSearch.text?.toString().orEmpty())
         renderHomeSlots()
-        updateShortcutsText()
+    }
+
+    private fun setupWidgetsSection() {
+        widgetShelfController = WidgetShelfController(
+            activity = this,
+            prefs = prefs,
+            appRepo = appRepo,
+            widgetsListContainer = binding.widgetsListContainer,
+            tvEmptyWidgets = binding.tvEmptyWidgets,
+            btnEditWidgets = binding.btnEditWidgets,
+            bindLauncher = widgetBindLauncher,
+            onDialogChanged = { dialog -> activeDialog = dialog }
+        )
+
+        binding.btnCloseWidgets.setOnClickListener {
+            closeWidgetsSection()
+        }
+        binding.btnEditWidgets.setOnClickListener {
+            widgetShelfController.toggleEditMode()
+        }
+        binding.btnAddWidget.setOnClickListener {
+            widgetShelfController.openWidgetPicker()
+        }
+
+        widgetShelfController.renderWidgets()
+    }
+
+    fun openWidgetsSection() {
+        if (binding.widgetsContainer.isVisible) return
+
+        widgetShelfController.renderWidgets()
+        binding.widgetsContainer.animate().cancel()
+        binding.widgetsContainer.alpha = 0f
+        binding.widgetsContainer.visibility = View.VISIBLE
+        ViewCompat.requestApplyInsets(binding.widgetsContainer)
+        binding.widgetsContainer.animate()
+            .alpha(1f)
+            .setDuration(120)
+            .withLayer()
+            .start()
+    }
+
+    fun closeWidgetsSection() {
+        if (!binding.widgetsContainer.isVisible) return
+
+        widgetShelfController.exitEditModeIfActive()
+        binding.widgetsContainer.animate()
+            .alpha(0f)
+            .setDuration(100)
+            .withLayer()
+            .withEndAction {
+                binding.widgetsContainer.visibility = View.GONE
+            }
+            .start()
     }
 
     fun openDrawer() {
@@ -1934,6 +2048,8 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         binding.drawerContainer.animate().cancel()
         binding.drawerContainer.alpha = 0f
         binding.drawerContainer.visibility = View.VISIBLE
+        updateSoftInputMode()
+        ViewCompat.requestApplyInsets(binding.drawerContainer)
         binding.drawerContainer.animate()
             .alpha(1f)
             .setDuration(100)
@@ -1955,6 +2071,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
     fun closeDrawer() {
         if (!binding.drawerContainer.isVisible) return
 
+        updateSoftInputMode(forceNothing = true)
         // Hide keyboard
         val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
         imm?.hideSoftInputFromWindow(binding.etSearch.windowToken, 0)
@@ -2391,33 +2508,6 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         InsetsUtils.showDialogPreservingStatusBar(dialog, prefs.hideStatusBar)
     }
 
-    private fun handleBottomShortcut(shortcutKey: String, isPhone: Boolean) {
-        if (isPhone && shortcutKey == Prefs.SPECIAL_SHORTCUT_PHONE) {
-            try {
-                startActivity(Intent(Intent.ACTION_DIAL))
-            } catch (e: Exception) {
-                Toast.makeText(this, "No dialer app found", Toast.LENGTH_SHORT).show()
-            }
-            return
-        }
-
-        if (!isPhone && shortcutKey == Prefs.SPECIAL_SHORTCUT_CAMERA) {
-            try {
-                startActivity(Intent(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA))
-            } catch (e: Exception) {
-                Toast.makeText(this, "No camera app found", Toast.LENGTH_SHORT).show()
-            }
-            return
-        }
-
-        val app = appRepo.findApp(shortcutKey)
-        if (app != null) {
-            launchApp(app)
-        } else {
-            Toast.makeText(this, getString(R.string.none_assigned), Toast.LENGTH_SHORT).show()
-        }
-    }
-
     private fun handleCustomShortcut(shortcutKey: String?) {
         if (shortcutKey.isNullOrBlank()) return
         val app = appRepo.findApp(shortcutKey)
@@ -2498,7 +2588,6 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
             val visibleApps = appRepo.getCachedApps().filterNot { hiddenKeys.contains(it.componentKey) }
             drawerAdapter.submitList(visibleApps, binding.etSearch.text?.toString().orEmpty())
             renderHomeSlots()
-            updateShortcutsText()
             appRepo.reloadAppsAsync()
             Toast.makeText(this, R.string.app_hidden_toast, Toast.LENGTH_SHORT).show()
         }
@@ -2603,7 +2692,6 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
             val visibleApps = appRepo.getCachedApps().filterNot { hiddenKeys.contains(it.componentKey) }
             drawerAdapter.submitList(visibleApps, "")
             renderHomeSlots()
-            updateShortcutsText()
 
             val msg = if (finalName != null) "Renamed to \"$finalName\"" else "Reset to default name"
             Toast.makeText(this, msg, Toast.LENGTH_SHORT).show()
@@ -2653,62 +2741,6 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
             onAppClick = { chosenApp ->
                 prefs.setHomeSlot(slotIndex, chosenApp.componentKey)
                 renderHomeSlots()
-                dialog.dismiss()
-            }
-        )
-
-        pickerBinding.rvPickerApps.apply {
-            layoutManager = LinearLayoutManager(this@MainActivity)
-            adapter = pickerAdapter
-            setHasFixedSize(true)
-        }
-
-        val allApps = appRepo.getCachedApps().filterNot { prefs.isAppHidden(it.componentKey) }
-        pickerAdapter.submitList(allApps)
-
-        pickerBinding.etPickerSearch.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
-            override fun afterTextChanged(s: Editable?) {
-                pickerAdapter.filter(s?.toString().orEmpty())
-            }
-        })
-
-        activeDialog = dialog
-        InsetsUtils.showDialogPreservingStatusBar(dialog, prefs.hideStatusBar)
-    }
-
-    private fun openAppPickerForShortcut(isBottomLeft: Boolean) {
-        val dialog = Dialog(this, android.R.style.Theme_NoTitleBar)
-        val pickerBinding = DialogAppPickerBinding.inflate(layoutInflater)
-        dialog.setContentView(pickerBinding.root)
-        ScreenUtils.applyPickerDialogWindowSize(dialog, this)
-
-        pickerBinding.tvPickerTitle.text = if (isBottomLeft) {
-            getString(R.string.pref_shortcut_bottom_left)
-        } else {
-            getString(R.string.pref_shortcut_bottom_right)
-        }
-
-        pickerBinding.btnClearOption.text = getString(R.string.reset_default)
-        pickerBinding.btnClearOption.setOnClickListener {
-            if (isBottomLeft) {
-                prefs.shortcutBottomLeft = Prefs.SPECIAL_SHORTCUT_PHONE
-            } else {
-                prefs.shortcutBottomRight = Prefs.SPECIAL_SHORTCUT_CAMERA
-            }
-            updateShortcutsText()
-            dialog.dismiss()
-        }
-
-        val pickerAdapter = AppListAdapter(
-            onAppClick = { chosenApp ->
-                if (isBottomLeft) {
-                    prefs.shortcutBottomLeft = chosenApp.componentKey
-                } else {
-                    prefs.shortcutBottomRight = chosenApp.componentKey
-                }
-                updateShortcutsText()
                 dialog.dismiss()
             }
         )

@@ -171,6 +171,14 @@ object InsetsUtils {
 
         decorView.setOnApplyWindowInsetsListener { view, insets ->
             val result = view.onApplyWindowInsets(insets)
+            if (!view.hasWindowFocus()) {
+                // Do not track external IME sessions (e.g. notification RemoteInput replies)
+                // or fight SystemUI while the notification shade / another window holds focus.
+                state.rehideRunnable?.let { decorView.removeCallbacks(it) }
+                state.wasImeVisible = false
+                return@setOnApplyWindowInsetsListener result
+            }
+
             val compat = WindowInsetsCompat.toWindowInsetsCompat(insets, view)
             val imeVisible = compat.isVisible(WindowInsetsCompat.Type.ime())
             val imeJustClosed = state.wasImeVisible && !imeVisible
@@ -178,7 +186,6 @@ object InsetsUtils {
 
             if (state.shouldHideStatusBar() &&
                 !imeVisible &&
-                view.hasWindowFocus() &&
                 SystemClock.elapsedRealtime() >= state.allowTemporaryUntilMs
             ) {
                 val statusVisible = compat.isVisible(WindowInsetsCompat.Type.statusBars())

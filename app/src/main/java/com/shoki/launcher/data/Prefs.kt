@@ -36,6 +36,14 @@ class Prefs private constructor(context: Context) {
         const val SEARCH_POSITION_BOTTOM = "bottom"
         const val SEARCH_POSITION_TOP = "top"
 
+        const val WIDGET_SWIPE_RIGHT = "right"
+        const val WIDGET_SWIPE_LEFT = "left"
+        const val WIDGET_SWIPE_BOTH = "both"
+
+        const val WIDGET_HEIGHT_SMALL = "small"
+        const val WIDGET_HEIGHT_MEDIUM = "medium"
+        const val WIDGET_HEIGHT_TALL = "tall"
+
         private const val KEY_IS_PRO_USER = "pref_is_pro_user"
 
         private const val KEY_THEME = "pref_theme"
@@ -80,6 +88,8 @@ class Prefs private constructor(context: Context) {
         private const val KEY_PROMPTED_DEFAULT_HOME = "pref_prompted_default_home"
         private const val KEY_SEARCH_BAR_POSITION = "pref_search_bar_position"
         private const val KEY_COMPLETED_TOUR = "pref_completed_tour"
+        private const val KEY_WIDGET_SWIPE_DIRECTION = "pref_widget_swipe_direction"
+        private const val KEY_HOSTED_WIDGETS = "pref_hosted_widgets_json"
 
         const val SPECIAL_SHORTCUT_PHONE = "__DEFAULT_PHONE__"
         const val SPECIAL_SHORTCUT_CAMERA = "__DEFAULT_CAMERA__"
@@ -420,6 +430,44 @@ class Prefs private constructor(context: Context) {
     var hasCompletedTour: Boolean
         get() = sp.getBoolean(KEY_COMPLETED_TOUR, false)
         set(value) = sp.edit().putBoolean(KEY_COMPLETED_TOUR, value).apply()
+
+    var widgetSwipeDirection: String
+        get() = sp.getString(KEY_WIDGET_SWIPE_DIRECTION, WIDGET_SWIPE_RIGHT) ?: WIDGET_SWIPE_RIGHT
+        set(value) = sp.edit().putString(KEY_WIDGET_SWIPE_DIRECTION, value).apply()
+
+    data class HostedWidgetItem(
+        val appWidgetId: Int,
+        val heightMode: String = WIDGET_HEIGHT_MEDIUM
+    )
+
+    fun getHostedWidgets(): List<HostedWidgetItem> {
+        val raw = sp.getString(KEY_HOSTED_WIDGETS, null) ?: return emptyList()
+        return try {
+            val arr = JSONArray(raw)
+            val list = ArrayList<HostedWidgetItem>(arr.length())
+            for (i in 0 until arr.length()) {
+                val obj = arr.optJSONObject(i) ?: continue
+                val id = obj.optInt("id", -1)
+                if (id < 0) continue
+                val height = obj.optString("height", WIDGET_HEIGHT_MEDIUM)
+                list.add(HostedWidgetItem(id, height))
+            }
+            list
+        } catch (e: Exception) {
+            emptyList()
+        }
+    }
+
+    fun saveHostedWidgets(items: List<HostedWidgetItem>) {
+        val arr = JSONArray()
+        for (item in items) {
+            val obj = JSONObject()
+            obj.put("id", item.appWidgetId)
+            obj.put("height", item.heightMode)
+            arr.put(obj)
+        }
+        sp.edit().putString(KEY_HOSTED_WIDGETS, arr.toString()).apply()
+    }
 
     @Volatile
     private var cachedConfiguredLimits: Map<String, Int>? = null

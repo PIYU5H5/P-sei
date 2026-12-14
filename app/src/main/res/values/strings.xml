@@ -60,6 +60,17 @@
     <string name="pref_shortcut_bottom_right">Bottom-Right Shortcut</string>
     <string name="pref_shortcut_swipe_left">Swipe Left Shortcut</string>
     <string name="pref_shortcut_swipe_right">Swipe Right Shortcut</string>
+    <string name="pref_widget_swipe_direction">Widget Section Swipe Direction</string>
+    <string name="widget_swipe_right">Left to Right (Swipe Right)</string>
+    <string name="widget_swipe_left">Right to Left (Swipe Left)</string>
+    <string name="widget_swipe_both">Both Directions</string>
+    <string name="title_widgets">Widgets</string>
+    <string name="add_widget">+ Add Widget</string>
+    <string name="edit_widgets">Edit</string>
+    <string name="done_editing">Done</string>
+    <string name="no_widgets_added">No widgets added yet.\nTap + Add Widget to pin system or app widgets.</string>
+    <string name="search_widgets_hint">Search widgets…</string>
+    <string name="no_widgets_found">No widgets found</string>
     
     <string name="pref_category_system">Device &amp; Battery Stability</string>
     <string name="pref_stability_help">Keep Shoki Running Smoothly</string>

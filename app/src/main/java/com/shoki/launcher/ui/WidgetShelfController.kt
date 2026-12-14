@@ -458,6 +458,9 @@ class WidgetShelfController(
             val touchWrapper = object : FrameLayout(activity) {
                 override fun onInterceptTouchEvent(ev: MotionEvent): Boolean {
                     longPressDetector.onTouchEvent(ev)
+                    if (ev.actionMasked == MotionEvent.ACTION_DOWN && hasScrollableDescendant(hostView)) {
+                        parent?.requestDisallowInterceptTouchEvent(true)
+                    }
                     return false
                 }
             }
@@ -706,8 +709,24 @@ class WidgetShelfController(
         }
     }
 
+    private fun hasScrollableDescendant(view: View): Boolean {
+        if (view.canScrollVertically(1) || view.canScrollVertically(-1)) {
+            return true
+        }
+        if (view is ViewGroup) {
+            for (i in 0 until view.childCount) {
+                if (hasScrollableDescendant(view.getChildAt(i))) {
+                    return true
+                }
+            }
+        }
+        return false
+    }
+
     private fun launchConfigureOrFinalize(appWidgetId: Int, provider: AppWidgetProviderInfo) {
-        if (provider.configure != null) {
+        val isOptionalConfig = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S &&
+            (provider.widgetFeatures and AppWidgetProviderInfo.WIDGET_FEATURE_CONFIGURATION_OPTIONAL) != 0
+        if (provider.configure != null && !isOptionalConfig) {
             try {
                 appWidgetHost.startAppWidgetConfigureActivityForResult(
                     activity,
@@ -993,7 +1012,7 @@ class WidgetShelfController(
                         )
                     )
                     renderedLayout = true
-                } catch (e: Exception) {
+                } catch (t: Throwable) {
                     renderedLayout = false
                 }
             }

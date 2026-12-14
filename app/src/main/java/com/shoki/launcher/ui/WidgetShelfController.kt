@@ -18,7 +18,6 @@ import android.text.TextWatcher
 import android.util.Log
 import android.util.SizeF
 import android.util.TypedValue
-import android.view.GestureDetector
 import android.view.Gravity
 import android.view.KeyEvent
 import android.view.LayoutInflater
@@ -447,19 +446,8 @@ class WidgetShelfController(
         }
 
         if (hostView != null) {
-            val longPressDetector = GestureDetector(
-                activity,
-                object : GestureDetector.SimpleOnGestureListener() {
-                    override fun onLongPress(e: MotionEvent) {
-                        if (!isEditMode) {
-                            toggleEditMode()
-                        }
-                    }
-                }
-            )
             val touchWrapper = object : FrameLayout(activity) {
                 override fun onInterceptTouchEvent(ev: MotionEvent): Boolean {
-                    longPressDetector.onTouchEvent(ev)
                     if (ev.actionMasked == MotionEvent.ACTION_DOWN && hasScrollableDescendant(hostView)) {
                         parent?.requestDisallowInterceptTouchEvent(true)
                     }

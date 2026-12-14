@@ -1194,14 +1194,14 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
             return super.dispatchTouchEvent(ev)
         }
 
-        // Handle interactive 1:1 pull-down to close Drawer (when scrolled to top)
-        if (binding.drawerContainer.isVisible) {
-            return dispatchDrawerTouchEvent(ev)
-        }
-
-        // Handle interactive 1:1 horizontal swipe to close Widgets section
-        if (binding.widgetsContainer.isVisible) {
-            return dispatchWidgetsTouchEvent(ev)
+        // Continue active home-originated open drags even after the target overlay becomes visible
+        if (dragMode != DragMode.OPEN_DRAWER && dragMode != DragMode.OPEN_WIDGETS) {
+            if (binding.drawerContainer.isVisible) {
+                return dispatchDrawerTouchEvent(ev)
+            }
+            if (binding.widgetsContainer.isVisible) {
+                return dispatchWidgetsTouchEvent(ev)
+            }
         }
 
         val handler = gestureHandler ?: return super.dispatchTouchEvent(ev)
@@ -1404,16 +1404,12 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
                     abs(dx) > slop * 1.5f &&
                     abs(dx) > abs(dy) * 1.35f
                 ) {
-                    val closingMatchesSide = if (prefs.widgetSwipeDirection == Prefs.WIDGET_SWIPE_BOTH) {
-                        true
-                    } else {
-                        (widgetSlideSign < 0f && dx < 0f) || (widgetSlideSign > 0f && dx > 0f)
-                    }
+                    val closingMatchesSide = dx < 0f ||
+                        prefs.widgetSwipeDirection == Prefs.WIDGET_SWIPE_BOTH ||
+                        (widgetSlideSign > 0f && dx > 0f)
                     if (closingMatchesSide) {
                         dragMode = DragMode.CLOSE_WIDGETS
-                        if (prefs.widgetSwipeDirection == Prefs.WIDGET_SWIPE_BOTH) {
-                            widgetSlideSign = if (dx < 0f) -1f else 1f
-                        }
+                        widgetSlideSign = if (dx < 0f) -1f else 1f
                         val cancel = MotionEvent.obtain(ev).apply { action = MotionEvent.ACTION_CANCEL }
                         super.dispatchTouchEvent(cancel)
                         cancel.recycle()

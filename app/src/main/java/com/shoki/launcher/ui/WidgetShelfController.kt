@@ -113,6 +113,8 @@ class WidgetShelfController(
         }
     }
 
+    fun isInEditMode(): Boolean = isEditMode
+
     fun toggleEditMode() {
         isEditMode = !isEditMode
         btnEditWidgets.text = activity.getString(

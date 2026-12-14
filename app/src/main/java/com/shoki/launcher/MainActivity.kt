@@ -32,6 +32,7 @@ import android.view.Gravity
 import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.MotionEvent
+import android.view.VelocityTracker
 import android.view.View
 import android.view.ViewConfiguration
 import android.view.ViewGroup
@@ -52,6 +53,7 @@ import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.core.view.isVisible
+import androidx.interpolator.view.animation.FastOutSlowInInterpolator
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.shoki.launcher.billing.BillingManager
@@ -119,9 +121,21 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
     private var lastCalendarQueryTime: Long = 0L
     private var calendarObserver: android.database.ContentObserver? = null
 
+    private enum class DragMode {
+        NONE,
+        OPEN_DRAWER,
+        CLOSE_DRAWER,
+        OPEN_WIDGETS,
+        CLOSE_WIDGETS
+    }
+
     private var touchStartX = 0f
     private var touchStartY = 0f
     private var isInterceptingSwipe = false
+    private var dragMode = DragMode.NONE
+    private var widgetSlideSign = -1f // -1f = enters from left edge, +1f = enters from right edge
+    private var velocityTracker: VelocityTracker? = null
+    private val smoothInterpolator = FastOutSlowInInterpolator()
     private var gestureHandler: GestureHandler? = null
     private lateinit var widgetShelfController: WidgetShelfController
 
@@ -1043,10 +1057,151 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         }
     }
 
+    private fun isWidgetSwipeDirection(isSwipeRight: Boolean): Boolean {
+        if (!prefs.isWidgetsSectionEnabled) return false
+        val dir = prefs.widgetSwipeDirection
+        return if (isSwipeRight) {
+            dir == Prefs.WIDGET_SWIPE_RIGHT || dir == Prefs.WIDGET_SWIPE_BOTH
+        } else {
+            dir == Prefs.WIDGET_SWIPE_LEFT || dir == Prefs.WIDGET_SWIPE_BOTH
+        }
+    }
+
+    private fun prepareDrawerForTransition(initialTranslationY: Float) {
+        binding.drawerContainer.animate().cancel()
+        binding.homeContainer.animate().cancel()
+        binding.drawerContainer.alpha = 1f
+        binding.drawerContainer.translationY = initialTranslationY
+        binding.drawerContainer.visibility = View.VISIBLE
+        updateSoftInputMode()
+        ViewCompat.requestApplyInsets(binding.drawerContainer)
+    }
+
+    private fun prepareWidgetsForTransition(initialTranslationX: Float) {
+        widgetShelfController.onStart()
+        if (binding.widgetsListContainer.childCount == 0 && prefs.getHostedWidgets().isNotEmpty()) {
+            widgetShelfController.renderWidgets()
+        }
+        binding.widgetsContainer.animate().cancel()
+        binding.homeContainer.animate().cancel()
+        binding.widgetsContainer.alpha = 1f
+        binding.widgetsContainer.translationX = initialTranslationX
+        binding.widgetsContainer.visibility = View.VISIBLE
+        ViewCompat.requestApplyInsets(binding.widgetsContainer)
+    }
+
+    private fun settleDrawer(open: Boolean, velocityY: Float = 0f) {
+        val rootHeight = binding.rootLayout.height.takeIf { it > 0 }?.toFloat()
+            ?: resources.displayMetrics.heightPixels.toFloat()
+        val targetY = if (open) 0f else rootHeight
+        val distance = abs(targetY - binding.drawerContainer.translationY)
+        val duration = if (abs(velocityY) > 1200f) {
+            135L
+        } else {
+            ((distance / rootHeight) * 200f).toLong().coerceIn(110L, 210L)
+        }
+
+        if (!open) {
+            updateSoftInputMode(forceNothing = true)
+            val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
+            imm?.hideSoftInputFromWindow(binding.etSearch.windowToken, 0)
+            binding.etSearch.text?.clear()
+            binding.etSearch.clearFocus()
+            if (prefs.hideStatusBar) {
+                InsetsUtils.applyStatusBarBehavior(window, true)
+                binding.rootLayout.postDelayed({
+                    if (!isFinishing && !isDestroyed && prefs.hideStatusBar && hasWindowFocus()) {
+                        InsetsUtils.applyStatusBarBehavior(window, true)
+                    }
+                }, 160L)
+            }
+        }
+
+        binding.homeContainer.animate()
+            .alpha(if (open) 0.65f else 1f)
+            .setDuration(duration)
+            .setInterpolator(smoothInterpolator)
+            .start()
+
+        binding.drawerContainer.animate()
+            .translationY(targetY)
+            .setDuration(duration)
+            .setInterpolator(smoothInterpolator)
+            .withLayer()
+            .withEndAction {
+                if (open) {
+                    if (prefs.autoOpenKeyboard &&
+                        binding.drawerContainer.isVisible &&
+                        !isFinishing &&
+                        !isDestroyed
+                    ) {
+                        binding.etSearch.requestFocus()
+                        val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
+                        imm?.showSoftInput(binding.etSearch, InputMethodManager.SHOW_IMPLICIT)
+                    }
+                } else {
+                    binding.drawerContainer.visibility = View.GONE
+                    binding.drawerContainer.translationY = 0f
+                    binding.homeContainer.alpha = 1f
+                }
+            }
+            .start()
+    }
+
+    private fun settleWidgets(open: Boolean, slideSign: Float, velocityX: Float = 0f) {
+        val rootWidth = binding.rootLayout.width.takeIf { it > 0 }?.toFloat()
+            ?: resources.displayMetrics.widthPixels.toFloat()
+        val targetX = if (open) 0f else slideSign * rootWidth
+        val distance = abs(targetX - binding.widgetsContainer.translationX)
+        val duration = if (abs(velocityX) > 1200f) {
+            140L
+        } else {
+            ((distance / rootWidth) * 210f).toLong().coerceIn(115L, 220L)
+        }
+
+        if (!open) {
+            widgetShelfController.exitEditModeIfActive()
+        }
+
+        binding.homeContainer.animate()
+            .alpha(if (open) 0.65f else 1f)
+            .setDuration(duration)
+            .setInterpolator(smoothInterpolator)
+            .start()
+
+        binding.widgetsContainer.animate()
+            .translationX(targetX)
+            .setDuration(duration)
+            .setInterpolator(smoothInterpolator)
+            .withLayer()
+            .withEndAction {
+                if (!open) {
+                    binding.widgetsContainer.visibility = View.GONE
+                    binding.widgetsContainer.translationX = 0f
+                    binding.homeContainer.alpha = 1f
+                }
+            }
+            .start()
+    }
+
+    private fun recycleVelocityTracker() {
+        velocityTracker?.recycle()
+        velocityTracker = null
+    }
+
     override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
-        // When app drawer or widgets section is open or an in-launcher dialog is showing, let native dispatch handle it
-        if (binding.drawerContainer.isVisible || binding.widgetsContainer.isVisible || activeDialog != null) {
+        if (activeDialog != null) {
             return super.dispatchTouchEvent(ev)
+        }
+
+        // Handle interactive 1:1 pull-down to close Drawer (when scrolled to top)
+        if (binding.drawerContainer.isVisible) {
+            return dispatchDrawerTouchEvent(ev)
+        }
+
+        // Handle interactive 1:1 horizontal swipe to close Widgets section
+        if (binding.widgetsContainer.isVisible) {
+            return dispatchWidgetsTouchEvent(ev)
         }
 
         val handler = gestureHandler ?: return super.dispatchTouchEvent(ev)
@@ -1057,45 +1212,247 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
                 touchStartX = ev.x
                 touchStartY = ev.y
                 isInterceptingSwipe = false
+                dragMode = DragMode.NONE
+                recycleVelocityTracker()
+                velocityTracker = VelocityTracker.obtain().apply { addMovement(ev) }
                 handler.onTouch(binding.homeContainer, ev)
                 return super.dispatchTouchEvent(ev)
             }
             MotionEvent.ACTION_MOVE -> {
+                velocityTracker?.addMovement(ev)
                 val dx = ev.x - touchStartX
                 val dy = ev.y - touchStartY
+
                 if (!isInterceptingSwipe && (abs(dx) > slop * 1.5f || abs(dy) > slop * 1.5f)) {
                     isInterceptingSwipe = true
-                    // Cancel child views' click/ripple/long-click state so swiping never accidentally launches apps
                     val cancel = MotionEvent.obtain(ev).apply { action = MotionEvent.ACTION_CANCEL }
                     super.dispatchTouchEvent(cancel)
                     cancel.recycle()
+
+                    if (abs(dy) >= abs(dx) && dy < 0f) {
+                        dragMode = DragMode.OPEN_DRAWER
+                        val rootH = binding.rootLayout.height.takeIf { it > 0 }?.toFloat()
+                            ?: resources.displayMetrics.heightPixels.toFloat()
+                        prepareDrawerForTransition(rootH)
+                    } else if (abs(dx) > abs(dy) && isWidgetSwipeDirection(isSwipeRight = dx > 0f)) {
+                        dragMode = DragMode.OPEN_WIDGETS
+                        widgetSlideSign = if (dx > 0f) -1f else 1f
+                        val rootW = binding.rootLayout.width.takeIf { it > 0 }?.toFloat()
+                            ?: resources.displayMetrics.widthPixels.toFloat()
+                        prepareWidgetsForTransition(widgetSlideSign * rootW)
+                    }
                 }
 
-                if (isInterceptingSwipe) {
-                    handler.onTouch(binding.homeContainer, ev)
-                    return true
-                } else {
-                    handler.onTouch(binding.homeContainer, ev)
-                    return super.dispatchTouchEvent(ev)
+                when (dragMode) {
+                    DragMode.OPEN_DRAWER -> {
+                        val rootH = binding.rootLayout.height.takeIf { it > 0 }?.toFloat()
+                            ?: resources.displayMetrics.heightPixels.toFloat()
+                        val ty = (rootH + dy).coerceIn(0f, rootH)
+                        binding.drawerContainer.translationY = ty
+                        val progress = 1f - (ty / rootH)
+                        binding.homeContainer.alpha = 1f - (0.35f * progress)
+                        return true
+                    }
+                    DragMode.OPEN_WIDGETS -> {
+                        val rootW = binding.rootLayout.width.takeIf { it > 0 }?.toFloat()
+                            ?: resources.displayMetrics.widthPixels.toFloat()
+                        val tx = if (widgetSlideSign < 0f) {
+                            (-rootW + dx).coerceIn(-rootW, 0f)
+                        } else {
+                            (rootW + dx).coerceIn(0f, rootW)
+                        }
+                        binding.widgetsContainer.translationX = tx
+                        val progress = 1f - (abs(tx) / rootW)
+                        binding.homeContainer.alpha = 1f - (0.35f * progress)
+                        return true
+                    }
+                    else -> {
+                        if (isInterceptingSwipe) {
+                            handler.onTouch(binding.homeContainer, ev)
+                            return true
+                        }
+                        handler.onTouch(binding.homeContainer, ev)
+                        return super.dispatchTouchEvent(ev)
+                    }
                 }
             }
-            MotionEvent.ACTION_UP -> {
-                handler.onTouch(binding.homeContainer, ev)
-                if (isInterceptingSwipe) {
-                    isInterceptingSwipe = false
-                    return true
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                velocityTracker?.addMovement(ev)
+                velocityTracker?.computeCurrentVelocity(1000)
+                val vx = velocityTracker?.xVelocity ?: 0f
+                val vy = velocityTracker?.yVelocity ?: 0f
+                recycleVelocityTracker()
+
+                when (dragMode) {
+                    DragMode.OPEN_DRAWER -> {
+                        val rootH = binding.rootLayout.height.takeIf { it > 0 }?.toFloat()
+                            ?: resources.displayMetrics.heightPixels.toFloat()
+                        val shouldOpen = ev.actionMasked == MotionEvent.ACTION_UP &&
+                            (vy < -550f || (vy <= 350f && binding.drawerContainer.translationY < rootH * 0.78f))
+                        settleDrawer(shouldOpen, vy)
+                        dragMode = DragMode.NONE
+                        isInterceptingSwipe = false
+                        return true
+                    }
+                    DragMode.OPEN_WIDGETS -> {
+                        val rootW = binding.rootLayout.width.takeIf { it > 0 }?.toFloat()
+                            ?: resources.displayMetrics.widthPixels.toFloat()
+                        val towardCenterVel = vx * -widgetSlideSign
+                        val shouldOpen = ev.actionMasked == MotionEvent.ACTION_UP &&
+                            (towardCenterVel > 550f ||
+                                (towardCenterVel >= -350f && abs(binding.widgetsContainer.translationX) < rootW * 0.78f))
+                        settleWidgets(shouldOpen, widgetSlideSign, vx)
+                        dragMode = DragMode.NONE
+                        isInterceptingSwipe = false
+                        return true
+                    }
+                    else -> {
+                        handler.onTouch(binding.homeContainer, ev)
+                        val wasIntercepting = isInterceptingSwipe
+                        isInterceptingSwipe = false
+                        if (wasIntercepting && ev.actionMasked == MotionEvent.ACTION_UP) {
+                            return true
+                        }
+                        return super.dispatchTouchEvent(ev)
+                    }
                 }
-                return super.dispatchTouchEvent(ev)
-            }
-            MotionEvent.ACTION_CANCEL -> {
-                isInterceptingSwipe = false
-                handler.onTouch(binding.homeContainer, ev)
-                return super.dispatchTouchEvent(ev)
             }
             else -> {
                 handler.onTouch(binding.homeContainer, ev)
                 return super.dispatchTouchEvent(ev)
             }
+        }
+    }
+
+    private fun dispatchDrawerTouchEvent(ev: MotionEvent): Boolean {
+        val slop = ViewConfiguration.get(this).scaledTouchSlop.toFloat()
+        when (ev.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                touchStartX = ev.x
+                touchStartY = ev.y
+                dragMode = DragMode.NONE
+                recycleVelocityTracker()
+                velocityTracker = VelocityTracker.obtain().apply { addMovement(ev) }
+                return super.dispatchTouchEvent(ev)
+            }
+            MotionEvent.ACTION_MOVE -> {
+                velocityTracker?.addMovement(ev)
+                val dx = ev.x - touchStartX
+                val dy = ev.y - touchStartY
+                if (dragMode == DragMode.NONE &&
+                    dy > slop * 1.5f &&
+                    abs(dy) > abs(dx) * 1.2f &&
+                    !binding.rvAppDrawer.canScrollVertically(-1)
+                ) {
+                    dragMode = DragMode.CLOSE_DRAWER
+                    val cancel = MotionEvent.obtain(ev).apply { action = MotionEvent.ACTION_CANCEL }
+                    super.dispatchTouchEvent(cancel)
+                    cancel.recycle()
+                    val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
+                    imm?.hideSoftInputFromWindow(binding.etSearch.windowToken, 0)
+                }
+                if (dragMode == DragMode.CLOSE_DRAWER) {
+                    val rootH = binding.rootLayout.height.takeIf { it > 0 }?.toFloat()
+                        ?: resources.displayMetrics.heightPixels.toFloat()
+                    val ty = dy.coerceAtLeast(0f)
+                    binding.drawerContainer.translationY = ty
+                    binding.homeContainer.alpha = 0.65f + (0.35f * (ty / rootH).coerceIn(0f, 1f))
+                    return true
+                }
+                return super.dispatchTouchEvent(ev)
+            }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                if (dragMode == DragMode.CLOSE_DRAWER) {
+                    velocityTracker?.addMovement(ev)
+                    velocityTracker?.computeCurrentVelocity(1000)
+                    val vy = velocityTracker?.yVelocity ?: 0f
+                    recycleVelocityTracker()
+                    val rootH = binding.rootLayout.height.takeIf { it > 0 }?.toFloat()
+                        ?: resources.displayMetrics.heightPixels.toFloat()
+                    val shouldClose = ev.actionMasked == MotionEvent.ACTION_UP &&
+                        (vy > 550f || (vy >= -350f && binding.drawerContainer.translationY > rootH * 0.22f))
+                    settleDrawer(!shouldClose, vy)
+                    dragMode = DragMode.NONE
+                    return true
+                }
+                recycleVelocityTracker()
+                return super.dispatchTouchEvent(ev)
+            }
+            else -> return super.dispatchTouchEvent(ev)
+        }
+    }
+
+    private fun dispatchWidgetsTouchEvent(ev: MotionEvent): Boolean {
+        if (widgetShelfController.isInEditMode()) {
+            return super.dispatchTouchEvent(ev)
+        }
+        val slop = ViewConfiguration.get(this).scaledTouchSlop.toFloat()
+        when (ev.actionMasked) {
+            MotionEvent.ACTION_DOWN -> {
+                touchStartX = ev.x
+                touchStartY = ev.y
+                dragMode = DragMode.NONE
+                recycleVelocityTracker()
+                velocityTracker = VelocityTracker.obtain().apply { addMovement(ev) }
+                return super.dispatchTouchEvent(ev)
+            }
+            MotionEvent.ACTION_MOVE -> {
+                velocityTracker?.addMovement(ev)
+                val dx = ev.x - touchStartX
+                val dy = ev.y - touchStartY
+                if (dragMode == DragMode.NONE &&
+                    abs(dx) > slop * 1.5f &&
+                    abs(dx) > abs(dy) * 1.35f
+                ) {
+                    val closingMatchesSide = if (prefs.widgetSwipeDirection == Prefs.WIDGET_SWIPE_BOTH) {
+                        true
+                    } else {
+                        (widgetSlideSign < 0f && dx < 0f) || (widgetSlideSign > 0f && dx > 0f)
+                    }
+                    if (closingMatchesSide) {
+                        dragMode = DragMode.CLOSE_WIDGETS
+                        if (prefs.widgetSwipeDirection == Prefs.WIDGET_SWIPE_BOTH) {
+                            widgetSlideSign = if (dx < 0f) -1f else 1f
+                        }
+                        val cancel = MotionEvent.obtain(ev).apply { action = MotionEvent.ACTION_CANCEL }
+                        super.dispatchTouchEvent(cancel)
+                        cancel.recycle()
+                    }
+                }
+                if (dragMode == DragMode.CLOSE_WIDGETS) {
+                    val rootW = binding.rootLayout.width.takeIf { it > 0 }?.toFloat()
+                        ?: resources.displayMetrics.widthPixels.toFloat()
+                    val tx = if (widgetSlideSign < 0f) {
+                        dx.coerceIn(-rootW, 0f)
+                    } else {
+                        dx.coerceIn(0f, rootW)
+                    }
+                    binding.widgetsContainer.translationX = tx
+                    binding.homeContainer.alpha = 0.65f + (0.35f * (abs(tx) / rootW).coerceIn(0f, 1f))
+                    return true
+                }
+                return super.dispatchTouchEvent(ev)
+            }
+            MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                if (dragMode == DragMode.CLOSE_WIDGETS) {
+                    velocityTracker?.addMovement(ev)
+                    velocityTracker?.computeCurrentVelocity(1000)
+                    val vx = velocityTracker?.xVelocity ?: 0f
+                    recycleVelocityTracker()
+                    val rootW = binding.rootLayout.width.takeIf { it > 0 }?.toFloat()
+                        ?: resources.displayMetrics.widthPixels.toFloat()
+                    val towardEdgeVel = vx * widgetSlideSign
+                    val shouldClose = ev.actionMasked == MotionEvent.ACTION_UP &&
+                        (towardEdgeVel > 550f ||
+                            (towardEdgeVel >= -350f && abs(binding.widgetsContainer.translationX) > rootW * 0.22f))
+                    settleWidgets(!shouldClose, widgetSlideSign, vx)
+                    dragMode = DragMode.NONE
+                    return true
+                }
+                recycleVelocityTracker()
+                return super.dispatchTouchEvent(ev)
+            }
+            else -> return super.dispatchTouchEvent(ev)
         }
     }
 
@@ -2023,92 +2380,35 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
     fun openWidgetsSection() {
         if (!prefs.isWidgetsSectionEnabled || binding.widgetsContainer.isVisible) return
 
-        widgetShelfController.onStart()
-        if (binding.widgetsListContainer.childCount == 0 && prefs.getHostedWidgets().isNotEmpty()) {
-            widgetShelfController.renderWidgets()
-        }
-        binding.widgetsContainer.animate().cancel()
-        binding.widgetsContainer.alpha = 0f
-        binding.widgetsContainer.visibility = View.VISIBLE
-        ViewCompat.requestApplyInsets(binding.widgetsContainer)
-        binding.widgetsContainer.animate()
-            .alpha(1f)
-            .setDuration(120)
-            .withLayer()
-            .start()
+        widgetSlideSign = if (prefs.widgetSwipeDirection == Prefs.WIDGET_SWIPE_LEFT) 1f else -1f
+        val rootW = binding.rootLayout.width.takeIf { it > 0 }?.toFloat()
+            ?: resources.displayMetrics.widthPixels.toFloat()
+        prepareWidgetsForTransition(widgetSlideSign * rootW)
+        settleWidgets(open = true, slideSign = widgetSlideSign)
     }
 
     fun closeWidgetsSection() {
         if (!binding.widgetsContainer.isVisible) return
-
-        widgetShelfController.exitEditModeIfActive()
-        binding.widgetsContainer.animate()
-            .alpha(0f)
-            .setDuration(100)
-            .withLayer()
-            .withEndAction {
-                binding.widgetsContainer.visibility = View.GONE
-            }
-            .start()
+        settleWidgets(open = false, slideSign = widgetSlideSign)
     }
 
     fun openDrawer() {
         if (binding.drawerContainer.isVisible) return
 
-        binding.drawerContainer.animate().cancel()
-        binding.drawerContainer.alpha = 0f
-        binding.drawerContainer.visibility = View.VISIBLE
-        updateSoftInputMode()
-        ViewCompat.requestApplyInsets(binding.drawerContainer)
-        binding.drawerContainer.animate()
-            .alpha(1f)
-            .setDuration(100)
-            .withLayer()
-            .withEndAction {
-                if (prefs.autoOpenKeyboard &&
-                    binding.drawerContainer.isVisible &&
-                    !isFinishing &&
-                    !isDestroyed
-                ) {
-                    binding.etSearch.requestFocus()
-                    val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
-                    imm?.showSoftInput(binding.etSearch, InputMethodManager.SHOW_IMPLICIT)
-                }
-            }
-            .start()
+        val rootH = binding.rootLayout.height.takeIf { it > 0 }?.toFloat()
+            ?: resources.displayMetrics.heightPixels.toFloat()
+        prepareDrawerForTransition(rootH)
+        settleDrawer(open = true)
     }
 
     fun closeDrawer() {
         if (!binding.drawerContainer.isVisible) return
-
-        updateSoftInputMode(forceNothing = true)
-        // Hide keyboard
-        val imm = getSystemService(Context.INPUT_METHOD_SERVICE) as? InputMethodManager
-        imm?.hideSoftInputFromWindow(binding.etSearch.windowToken, 0)
-        binding.etSearch.text?.clear()
-        binding.etSearch.clearFocus()
-
-        if (prefs.hideStatusBar) {
-            InsetsUtils.applyStatusBarBehavior(window, true)
-            binding.rootLayout.postDelayed({
-                if (!isFinishing && !isDestroyed && prefs.hideStatusBar && hasWindowFocus()) {
-                    InsetsUtils.applyStatusBarBehavior(window, true)
-                }
-            }, 160L)
-        }
-
-        binding.drawerContainer.animate()
-            .alpha(0f)
-            .setDuration(100)
-            .withLayer()
-            .withEndAction {
-                binding.drawerContainer.visibility = View.GONE
-            }
-            .start()
+        settleDrawer(open = false)
     }
 
     override fun onDestroy() {
         super.onDestroy()
+        recycleVelocityTracker()
         deferredResumeRunnable?.let { binding.rootLayout.removeCallbacks(it) }
         deferredResumeRunnable = null
         activeDialog?.dismiss()

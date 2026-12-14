@@ -19,6 +19,8 @@ import android.util.SizeF
 import android.util.TypedValue
 import android.view.GestureDetector
 import android.view.Gravity
+import android.view.KeyEvent
+import android.view.LayoutInflater
 import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
@@ -40,8 +42,10 @@ import com.shoki.launcher.databinding.DialogAppPickerBinding
 
 /**
  * Manages the dedicated Widgets section using Android's AppWidgetHost & AppWidgetManager.
- * Supports system and third-party app widgets, live visual previews in the picker,
- * binding, configuration, interactive drag-to-resize handles, reordering, and removal.
+ * Supports:
+ * - Two-step widget picker (App list -> visual widget previews for the selected app)
+ * - Side-by-side multi-widget rows when widgets are resized to fit together
+ * - Interactive drag-to-resize handles on both left/right sides, bottom, and bottom corners
  */
 class WidgetShelfController(
     private val activity: AppCompatActivity,
@@ -57,9 +61,10 @@ class WidgetShelfController(
     companion object {
         const val APPWIDGET_HOST_ID = 1024
         const val REQUEST_CONFIGURE_WIDGET = 4012
-        private const val MIN_WIDGET_WIDTH_DP = 110
+        private const val MIN_WIDGET_WIDTH_DP = 100
         private const val MIN_WIDGET_HEIGHT_DP = 72
         private const val MAX_WIDGET_HEIGHT_DP = 560
+        private const val ROW_GAP_DP = 12
     }
 
     private val appWidgetManager: AppWidgetManager = AppWidgetManager.getInstance(activity)
@@ -146,18 +151,42 @@ class WidgetShelfController(
         dialog.setContentView(pickerBinding.root)
         ScreenUtils.applyPickerDialogWindowSize(dialog, activity)
 
-        pickerBinding.tvPickerTitle.text = activity.getString(R.string.title_widgets)
-        pickerBinding.btnClearOption.isVisible = false
-        pickerBinding.etPickerSearch.hint = activity.getString(R.string.search_widgets_hint)
+        var selectedGroup: WidgetAppGroup? = null
+        var allGroups: List<WidgetAppGroup> = emptyList()
 
-        val adapter = WidgetProviderAdapter(activity) { entry ->
-            dialog.dismiss()
-            startAddWidgetFlow(entry.info)
+        val appAdapter = WidgetAppGroupAdapter { group ->
+            selectedGroup = group
+            pickerBinding.tvPickerTitle.text = group.appName
+            pickerBinding.btnClearOption.isVisible = true
+            pickerBinding.btnClearOption.text = activity.getString(R.string.back_to_apps)
+            pickerBinding.etPickerSearch.setText("")
+            pickerBinding.etPickerSearch.hint = activity.getString(R.string.search_widgets_hint)
+
+            val previewAdapter = WidgetProviderAdapter(activity) { entry ->
+                dialog.dismiss()
+                startAddWidgetFlow(entry.info)
+            }
+            previewAdapter.submitList(group.widgets)
+            pickerBinding.rvPickerApps.adapter = previewAdapter
+        }
+
+        fun showAppsList() {
+            selectedGroup = null
+            pickerBinding.tvPickerTitle.text = activity.getString(R.string.title_widgets)
+            pickerBinding.btnClearOption.isVisible = false
+            pickerBinding.etPickerSearch.setText("")
+            pickerBinding.etPickerSearch.hint = activity.getString(R.string.search_hint)
+            appAdapter.submitList(allGroups)
+            pickerBinding.rvPickerApps.adapter = appAdapter
+        }
+
+        pickerBinding.btnClearOption.setOnClickListener {
+            showAppsList()
         }
 
         pickerBinding.rvPickerApps.apply {
             layoutManager = LinearLayoutManager(activity)
-            this.adapter = adapter
+            adapter = appAdapter
             setHasFixedSize(false)
         }
 
@@ -165,19 +194,38 @@ class WidgetShelfController(
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
             override fun afterTextChanged(s: Editable?) {
-                adapter.filter(s?.toString().orEmpty())
+                val query = s?.toString().orEmpty()
+                val activeAdapter = pickerBinding.rvPickerApps.adapter
+                if (activeAdapter is WidgetAppGroupAdapter) {
+                    activeAdapter.filter(query)
+                } else if (activeAdapter is WidgetProviderAdapter) {
+                    activeAdapter.filter(query)
+                }
             }
         })
 
+        dialog.setOnKeyListener { _, keyCode, event ->
+            if (keyCode == KeyEvent.KEYCODE_BACK && event.action == KeyEvent.ACTION_UP && selectedGroup != null) {
+                showAppsList()
+                true
+            } else {
+                false
+            }
+        }
+
+        showAppsList()
         dialog.setOnDismissListener { onDialogChanged(null) }
         onDialogChanged(dialog)
         InsetsUtils.showDialogPreservingStatusBar(dialog, prefs.hideStatusBar)
 
         appRepo.executeInBackground {
-            val providers = loadSortedWidgetProviders()
+            val grouped = loadGroupedWidgetProviders()
             activity.runOnUiThread {
                 if (!activity.isFinishing && !activity.isDestroyed && dialog.isShowing) {
-                    adapter.submitList(providers)
+                    allGroups = grouped
+                    if (selectedGroup == null) {
+                        appAdapter.submitList(grouped)
+                    }
                 }
             }
         }
@@ -212,22 +260,72 @@ class WidgetShelfController(
             isEditMode = false
             btnEditWidgets.text = activity.getString(R.string.edit_widgets)
         }
+        if (!hasWidgets) return
 
         val density = activity.resources.displayMetrics.density
-        val cardGapPx = (14 * density).toInt()
+        val rowGapPx = (ROW_GAP_DP * density).toInt()
         val maxContainerWidthDp = computeMaxContainerWidthDp()
 
-        valid.forEachIndexed { index, item ->
-            val info = appWidgetManager.getAppWidgetInfo(item.appWidgetId) ?: return@forEachIndexed
-            val card = buildWidgetItemView(
-                item = item,
-                info = info,
-                index = index,
-                totalCount = valid.size,
+        data class PreparedWidget(
+            val item: Prefs.HostedWidgetItem,
+            val info: AppWidgetProviderInfo,
+            val index: Int,
+            val widthDp: Int,
+            val heightDp: Int
+        )
+
+        val prepared = valid.mapIndexedNotNull { index, item ->
+            val info = appWidgetManager.getAppWidgetInfo(item.appWidgetId) ?: return@mapIndexedNotNull null
+            val widthDp = if (item.widthDp in MIN_WIDGET_WIDTH_DP..maxContainerWidthDp) {
+                item.widthDp
+            } else {
+                maxContainerWidthDp
+            }
+            val heightDp = if (item.heightDp > 0) {
+                item.heightDp.coerceIn(MIN_WIDGET_HEIGHT_DP, MAX_WIDGET_HEIGHT_DP)
+            } else {
+                computeDefaultHeightDp(info)
+            }
+            PreparedWidget(item, info, index, widthDp, heightDp)
+        }
+
+        // Pack consecutive widgets onto the same horizontal row whenever their widths + gap fit
+        var currentRow: LinearLayout? = null
+        var currentRowWidthDp = 0
+
+        for (entry in prepared) {
+            val fitsInCurrentRow = currentRow != null &&
+                (currentRowWidthDp + ROW_GAP_DP + entry.widthDp <= maxContainerWidthDp)
+
+            if (!fitsInCurrentRow) {
+                currentRow = LinearLayout(activity).apply {
+                    orientation = LinearLayout.HORIZONTAL
+                    gravity = Gravity.TOP or Gravity.START
+                    layoutParams = LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT
+                    ).apply {
+                        bottomMargin = rowGapPx
+                    }
+                }
+                widgetsListContainer.addView(currentRow)
+                currentRowWidthDp = 0
+            }
+
+            val row = currentRow!!
+            val isFirstInRow = row.childCount == 0
+            val widgetView = buildWidgetItemView(
+                item = entry.item,
+                info = entry.info,
+                index = entry.index,
+                totalCount = prepared.size,
+                resolvedWidthDp = entry.widthDp,
+                resolvedHeightDp = entry.heightDp,
                 maxWidthDp = maxContainerWidthDp,
-                bottomMarginPx = if (index < valid.lastIndex) cardGapPx else 0
+                startMarginPx = if (isFirstInRow) 0 else rowGapPx
             )
-            widgetsListContainer.addView(card)
+            row.addView(widgetView)
+            currentRowWidthDp += (if (isFirstInRow) 0 else ROW_GAP_DP) + entry.widthDp
         }
     }
 
@@ -237,29 +335,26 @@ class WidgetShelfController(
         info: AppWidgetProviderInfo,
         index: Int,
         totalCount: Int,
+        resolvedWidthDp: Int,
+        resolvedHeightDp: Int,
         maxWidthDp: Int,
-        bottomMarginPx: Int
+        startMarginPx: Int
     ): View {
         val density = activity.resources.displayMetrics.density
-        val resolvedWidthDp = if (item.widthDp in MIN_WIDGET_WIDTH_DP..maxWidthDp) {
-            item.widthDp
+        val isFullWidth = item.widthDp !in MIN_WIDGET_WIDTH_DP until (maxWidthDp - 4)
+        val wrapperWidthPx = if (isFullWidth && startMarginPx == 0 && resolvedWidthDp >= maxWidthDp - 4) {
+            ViewGroup.LayoutParams.MATCH_PARENT
         } else {
-            maxWidthDp
-        }
-        val resolvedHeightDp = if (item.heightDp > 0) {
-            item.heightDp.coerceIn(MIN_WIDGET_HEIGHT_DP, MAX_WIDGET_HEIGHT_DP)
-        } else {
-            computeDefaultHeightDp(info)
+            (resolvedWidthDp * density).toInt()
         }
 
         val outerWrapper = LinearLayout(activity).apply {
             orientation = LinearLayout.VERTICAL
-            gravity = Gravity.CENTER_HORIZONTAL
             layoutParams = LinearLayout.LayoutParams(
-                ViewGroup.LayoutParams.MATCH_PARENT,
+                wrapperWidthPx,
                 ViewGroup.LayoutParams.WRAP_CONTENT
             ).apply {
-                bottomMargin = bottomMarginPx
+                marginStart = startMarginPx
             }
         }
 
@@ -271,7 +366,7 @@ class WidgetShelfController(
                     ViewGroup.LayoutParams.MATCH_PARENT,
                     ViewGroup.LayoutParams.WRAP_CONTENT
                 ).apply {
-                    bottomMargin = (6 * density).toInt()
+                    bottomMargin = (4 * density).toInt()
                 }
             }
 
@@ -289,25 +384,23 @@ class WidgetShelfController(
                 (info.widgetFeatures and AppWidgetProviderInfo.WIDGET_FEATURE_RECONFIGURABLE) != 0 &&
                 info.configure != null
             ) {
-                controls.addView(makeActionChip("Configure") {
+                controls.addView(makeActionChip("Config") {
                     reconfigureWidget(item.appWidgetId)
                 })
             }
-            controls.addView(makeActionChip("Remove") {
+            controls.addView(makeActionChip("✕") {
                 removeWidget(item.appWidgetId)
             })
             outerWrapper.addView(controls)
         }
 
-        val widthPx = if (item.widthDp in MIN_WIDGET_WIDTH_DP..maxWidthDp) {
-            (resolvedWidthDp * density).toInt()
-        } else {
-            ViewGroup.LayoutParams.MATCH_PARENT
-        }
         val heightPx = (resolvedHeightDp * density).toInt()
 
         val frame = FrameLayout(activity).apply {
-            layoutParams = LinearLayout.LayoutParams(widthPx, heightPx)
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                heightPx
+            )
             if (isEditMode) {
                 val strokeColor = resolveThemeColor(R.attr.primaryTextColor)
                 background = GradientDrawable().apply {
@@ -330,7 +423,6 @@ class WidgetShelfController(
         }
 
         if (hostView != null) {
-            // Long-press anywhere on the widget enters resize/edit mode without blocking normal taps
             val longPressDetector = GestureDetector(
                 activity,
                 object : GestureDetector.SimpleOnGestureListener() {
@@ -372,6 +464,7 @@ class WidgetShelfController(
 
         if (isEditMode && hostView != null) {
             attachResizeHandles(
+                outerWrapper = outerWrapper,
                 frame = frame,
                 hostView = hostView,
                 item = item,
@@ -388,6 +481,7 @@ class WidgetShelfController(
 
     @SuppressLint("ClickableViewAccessibility")
     private fun attachResizeHandles(
+        outerWrapper: LinearLayout,
         frame: FrameLayout,
         hostView: AppWidgetHostView,
         item: Prefs.HostedWidgetItem,
@@ -397,20 +491,22 @@ class WidgetShelfController(
         maxWidthDp: Int
     ) {
         val density = activity.resources.displayMetrics.density
-        val minW = ((info.minResizeWidth / density).toInt()).coerceIn(MIN_WIDGET_WIDTH_DP, maxWidthDp)
+        // Cap minimum width at half-row so two widgets can always be resized to sit side-by-side
+        val halfRowMaxMin = ((maxWidthDp - ROW_GAP_DP) / 2).coerceAtLeast(MIN_WIDGET_WIDTH_DP)
+        val minW = ((info.minResizeWidth / density).toInt()).coerceIn(MIN_WIDGET_WIDTH_DP, halfRowMaxMin)
         val minH = ((info.minResizeHeight / density).toInt()).coerceIn(MIN_WIDGET_HEIGHT_DP, MAX_WIDGET_HEIGHT_DP)
-        val canResizeH = (info.resizeMode and AppWidgetProviderInfo.RESIZE_HORIZONTAL) != 0 ||
-            info.resizeMode == AppWidgetProviderInfo.RESIZE_BOTH
-        val canResizeV = (info.resizeMode and AppWidgetProviderInfo.RESIZE_VERTICAL) != 0 ||
-            info.resizeMode == AppWidgetProviderInfo.RESIZE_BOTH ||
-            info.resizeMode == AppWidgetProviderInfo.RESIZE_NONE // allow vertical fallback so user can always adjust height
-
         val handleColor = resolveThemeColor(R.attr.primaryTextColor)
 
         var currentWidthDp = initialWidthDp
         var currentHeightDp = initialHeightDp
 
-        fun makeHandleView(widthDp: Int, heightDp: Int, gravity: Int, horizontal: Boolean, vertical: Boolean): View {
+        fun makeHandleView(
+            pillWidthDp: Int,
+            pillHeightDp: Int,
+            gravity: Int,
+            horizontalSign: Int, // -1 = left edge, +1 = right edge, 0 = none
+            vertical: Boolean
+        ): View {
             val pill = View(activity).apply {
                 background = GradientDrawable().apply {
                     setColor(handleColor)
@@ -426,8 +522,8 @@ class WidgetShelfController(
                 addView(
                     pill,
                     FrameLayout.LayoutParams(
-                        (widthDp * density).toInt(),
-                        (heightDp * density).toInt(),
+                        (pillWidthDp * density).toInt(),
+                        (pillHeightDp * density).toInt(),
                         Gravity.CENTER
                     )
                 )
@@ -451,24 +547,22 @@ class WidgetShelfController(
                     MotionEvent.ACTION_MOVE -> {
                         val dxDp = ((event.rawX - startRawX) / density).toInt()
                         val dyDp = ((event.rawY - startRawY) / density).toInt()
-                        if (horizontal) {
-                            currentWidthDp = (startW + dxDp).coerceIn(minW, maxWidthDp)
-                        }
-                        if (vertical) {
-                            currentHeightDp = (startH + dyDp).coerceIn(minH, MAX_WIDGET_HEIGHT_DP)
-                        }
-                        val lp = frame.layoutParams
-                        if (horizontal) {
-                            lp.width = if (currentWidthDp >= maxWidthDp - 4) {
+                        if (horizontalSign != 0) {
+                            currentWidthDp = (startW + dxDp * horizontalSign).coerceIn(minW, maxWidthDp)
+                            val wLp = outerWrapper.layoutParams
+                            wLp.width = if (currentWidthDp >= maxWidthDp - 4) {
                                 ViewGroup.LayoutParams.MATCH_PARENT
                             } else {
                                 (currentWidthDp * density).toInt()
                             }
+                            outerWrapper.layoutParams = wLp
                         }
                         if (vertical) {
-                            lp.height = (currentHeightDp * density).toInt()
+                            currentHeightDp = (startH + dyDp).coerceIn(minH, MAX_WIDGET_HEIGHT_DP)
+                            val fLp = frame.layoutParams
+                            fLp.height = (currentHeightDp * density).toInt()
+                            frame.layoutParams = fLp
                         }
-                        frame.layoutParams = lp
                         updateWidgetHostSize(hostView, currentWidthDp, currentHeightDp)
                         true
                     }
@@ -476,6 +570,7 @@ class WidgetShelfController(
                         v.parent?.requestDisallowInterceptTouchEvent(false)
                         val persistedWidth = if (currentWidthDp >= maxWidthDp - 4) -1 else currentWidthDp
                         saveWidgetSize(item.appWidgetId, persistedWidth, currentHeightDp)
+                        widgetsListContainer.post { renderWidgets() }
                         true
                     }
                     else -> false
@@ -484,15 +579,12 @@ class WidgetShelfController(
             return hitTarget
         }
 
-        if (canResizeV) {
-            frame.addView(makeHandleView(28, 5, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL, horizontal = false, vertical = true))
-        }
-        if (canResizeH) {
-            frame.addView(makeHandleView(5, 28, Gravity.END or Gravity.CENTER_VERTICAL, horizontal = true, vertical = false))
-        }
-        if (canResizeH && canResizeV) {
-            frame.addView(makeHandleView(12, 12, Gravity.BOTTOM or Gravity.END, horizontal = true, vertical = true))
-        }
+        // Left, Right, Bottom, Bottom-Left, and Bottom-Right handles
+        frame.addView(makeHandleView(5, 28, Gravity.START or Gravity.CENTER_VERTICAL, horizontalSign = -1, vertical = false))
+        frame.addView(makeHandleView(5, 28, Gravity.END or Gravity.CENTER_VERTICAL, horizontalSign = 1, vertical = false))
+        frame.addView(makeHandleView(28, 5, Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL, horizontalSign = 0, vertical = true))
+        frame.addView(makeHandleView(12, 12, Gravity.BOTTOM or Gravity.START, horizontalSign = -1, vertical = true))
+        frame.addView(makeHandleView(12, 12, Gravity.BOTTOM or Gravity.END, horizontalSign = 1, vertical = true))
     }
 
     private fun updateWidgetHostSize(hostView: AppWidgetHostView, widthDp: Int, heightDp: Int) {
@@ -537,7 +629,7 @@ class WidgetShelfController(
             text = label
             setTextColor(resolveThemeColor(R.attr.primaryTextColor))
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f)
-            setPadding((10 * density).toInt(), (4 * density).toInt(), (10 * density).toInt(), (4 * density).toInt())
+            setPadding((8 * density).toInt(), (4 * density).toInt(), (8 * density).toInt(), (4 * density).toInt())
             val ripple = TypedValue()
             if (activity.theme.resolveAttribute(android.R.attr.selectableItemBackground, ripple, true)) {
                 setBackgroundResource(ripple.resourceId)
@@ -675,31 +767,38 @@ class WidgetShelfController(
         pendingProvider = null
     }
 
-    private fun loadSortedWidgetProviders(): List<WidgetProviderEntry> {
+    private fun loadGroupedWidgetProviders(): List<WidgetAppGroup> {
         val pm = activity.packageManager
         val providers = appWidgetManager.installedProviders ?: emptyList()
-        val entries = ArrayList<WidgetProviderEntry>(providers.size)
+        val byPackage = LinkedHashMap<String, MutableList<WidgetProviderEntry>>()
+        val appNames = HashMap<String, String>()
 
         for (info in providers) {
             val pkg = info.provider?.packageName ?: continue
-            val appName = try {
-                val appInfo = pm.getApplicationInfo(pkg, 0)
-                pm.getApplicationLabel(appInfo).toString()
-            } catch (e: PackageManager.NameNotFoundException) {
-                pkg
+            val appName = appNames.getOrPut(pkg) {
+                try {
+                    val appInfo = pm.getApplicationInfo(pkg, 0)
+                    pm.getApplicationLabel(appInfo).toString()
+                } catch (e: PackageManager.NameNotFoundException) {
+                    pkg
+                }
             }
             val widgetLabel = try {
                 info.loadLabel(pm).toString().ifBlank { appName }
             } catch (e: Exception) {
                 appName
             }
-            entries.add(WidgetProviderEntry(info, appName, widgetLabel))
+            byPackage.getOrPut(pkg) { ArrayList() }
+                .add(WidgetProviderEntry(info, appName, widgetLabel))
         }
 
-        return entries.sortedWith(
-            compareBy<WidgetProviderEntry> { it.appName.lowercase() }
-                .thenBy { it.widgetLabel.lowercase() }
-        )
+        return byPackage.entries.map { (pkg, list) ->
+            WidgetAppGroup(
+                packageName = pkg,
+                appName = appNames[pkg] ?: pkg,
+                widgets = list.sortedBy { it.widgetLabel.lowercase() }
+            )
+        }.sortedBy { it.appName.lowercase() }
     }
 
     private fun resolveThemeColor(attrId: Int): Int {
@@ -708,11 +807,68 @@ class WidgetShelfController(
         return tv.data
     }
 
+    private data class WidgetAppGroup(
+        val packageName: String,
+        val appName: String,
+        val widgets: List<WidgetProviderEntry>
+    )
+
     private data class WidgetProviderEntry(
         val info: AppWidgetProviderInfo,
         val appName: String,
         val widgetLabel: String
     )
+
+    private class WidgetAppGroupAdapter(
+        private val onSelect: (WidgetAppGroup) -> Unit
+    ) : RecyclerView.Adapter<WidgetAppGroupAdapter.ViewHolder>() {
+
+        private var allItems: List<WidgetAppGroup> = emptyList()
+        private var filteredItems: List<WidgetAppGroup> = emptyList()
+        private var query: String = ""
+
+        fun submitList(items: List<WidgetAppGroup>) {
+            allItems = items
+            applyFilter()
+        }
+
+        fun filter(newQuery: String) {
+            query = newQuery.trim().lowercase()
+            applyFilter()
+        }
+
+        private fun applyFilter() {
+            filteredItems = if (query.isEmpty()) {
+                allItems
+            } else {
+                allItems.filter { group ->
+                    group.appName.lowercase().contains(query) ||
+                        group.widgets.any { it.widgetLabel.lowercase().contains(query) }
+                }
+            }
+            notifyDataSetChanged()
+        }
+
+        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+            val view = LayoutInflater.from(parent.context)
+                .inflate(R.layout.item_app, parent, false)
+            return ViewHolder(view)
+        }
+
+        override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+            val group = filteredItems[position]
+            val count = group.widgets.size
+            val suffix = if (count == 1) "1 widget" else "$count widgets"
+            holder.tvName.text = "${group.appName}  ($suffix)"
+            holder.itemView.setOnClickListener { onSelect(group) }
+        }
+
+        override fun getItemCount(): Int = filteredItems.size
+
+        class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
+            val tvName: TextView = view.findViewById(R.id.tvAppName)
+        }
+    }
 
     private class WidgetProviderAdapter(
         private val activity: AppCompatActivity,
@@ -831,11 +987,7 @@ class WidgetShelfController(
                 holder.previewContainer.addView(holder.previewImage)
             }
 
-            holder.caption.text = if (item.widgetLabel.equals(item.appName, ignoreCase = true)) {
-                item.widgetLabel
-            } else {
-                "${item.appName} • ${item.widgetLabel}"
-            }
+            holder.caption.text = item.widgetLabel
             holder.itemView.setOnClickListener { onSelect(item) }
         }
 

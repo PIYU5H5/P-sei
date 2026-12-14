@@ -61,6 +61,9 @@
     <string name="pref_shortcut_swipe_left">Swipe Left Shortcut</string>
     <string name="pref_shortcut_swipe_right">Swipe Right Shortcut</string>
     <string name="pref_widget_swipe_direction">Widget Section Swipe Direction</string>
+    <string name="pref_enable_widgets_section">Enable Widgets Section</string>
+    <string name="pref_enable_widgets_section_summary">Swipe on the home screen to view and manage app widgets</string>
+    <string name="back_to_apps">← Apps</string>
     <string name="widget_swipe_right">Left to Right (Swipe Right)</string>
     <string name="widget_swipe_left">Right to Left (Swipe Left)</string>
     <string name="widget_swipe_both">Both Directions</string>

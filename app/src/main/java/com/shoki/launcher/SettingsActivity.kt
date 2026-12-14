@@ -404,6 +404,15 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
 
+        // Enable Widgets Section
+        binding.rowEnableWidgetsSection.setOnClickListener {
+            binding.switchEnableWidgetsSection.toggle()
+        }
+        binding.switchEnableWidgetsSection.setOnCheckedChangeListener { _, isChecked ->
+            prefs.isWidgetsSectionEnabled = isChecked
+            updateUiState()
+        }
+
         // Widget Section Swipe Direction
         binding.rowWidgetSwipeDirection.setOnClickListener {
             showWidgetSwipeDirectionDialog()
@@ -555,6 +564,9 @@ class SettingsActivity : AppCompatActivity() {
             binding.switchBiometricLock.isChecked = prefs.isProUser && prefs.isBiometricLockEnabled
 
             // Shortcuts
+            val widgetsEnabled = prefs.isWidgetsSectionEnabled
+            binding.switchEnableWidgetsSection.isChecked = widgetsEnabled
+            binding.rowWidgetSwipeDirection.isVisible = widgetsEnabled
             binding.tvWidgetSwipeDirection.text = when (prefs.widgetSwipeDirection) {
                 Prefs.WIDGET_SWIPE_LEFT -> getString(R.string.widget_swipe_left)
                 Prefs.WIDGET_SWIPE_BOTH -> getString(R.string.widget_swipe_both)

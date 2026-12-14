@@ -597,6 +597,9 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         isLaunchingApp = false
         AppLimitMonitorService.onLauncherResumed(this)
         AppLimitMonitorService.syncMonitoringState(this)
+        if (!prefs.isWidgetsSectionEnabled && binding.widgetsContainer.isVisible) {
+            closeWidgetsSection()
+        }
 
         if (!hasCheckedPostNotifications &&
             Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
@@ -1007,7 +1010,9 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
 
             override fun onSwipeLeft() {
                 val dir = prefs.widgetSwipeDirection
-                if (dir == Prefs.WIDGET_SWIPE_LEFT || dir == Prefs.WIDGET_SWIPE_BOTH) {
+                if (prefs.isWidgetsSectionEnabled &&
+                    (dir == Prefs.WIDGET_SWIPE_LEFT || dir == Prefs.WIDGET_SWIPE_BOTH)
+                ) {
                     openWidgetsSection()
                 } else {
                     handleCustomShortcut(prefs.shortcutSwipeLeft)
@@ -1016,7 +1021,9 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
 
             override fun onSwipeRight() {
                 val dir = prefs.widgetSwipeDirection
-                if (dir == Prefs.WIDGET_SWIPE_RIGHT || dir == Prefs.WIDGET_SWIPE_BOTH) {
+                if (prefs.isWidgetsSectionEnabled &&
+                    (dir == Prefs.WIDGET_SWIPE_RIGHT || dir == Prefs.WIDGET_SWIPE_BOTH)
+                ) {
                     openWidgetsSection()
                 } else {
                     handleCustomShortcut(prefs.shortcutSwipeRight)
@@ -2014,7 +2021,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
     }
 
     fun openWidgetsSection() {
-        if (binding.widgetsContainer.isVisible) return
+        if (!prefs.isWidgetsSectionEnabled || binding.widgetsContainer.isVisible) return
 
         widgetShelfController.renderWidgets()
         binding.widgetsContainer.animate().cancel()

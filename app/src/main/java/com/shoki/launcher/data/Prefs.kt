@@ -90,6 +90,7 @@ class Prefs private constructor(context: Context) {
         private const val KEY_COMPLETED_TOUR = "pref_completed_tour"
         private const val KEY_WIDGET_SWIPE_DIRECTION = "pref_widget_swipe_direction"
         private const val KEY_HOSTED_WIDGETS = "pref_hosted_widgets_json"
+        private const val KEY_ENABLE_WIDGETS_SECTION = "pref_enable_widgets_section"
 
         const val SPECIAL_SHORTCUT_PHONE = "__DEFAULT_PHONE__"
         const val SPECIAL_SHORTCUT_CAMERA = "__DEFAULT_CAMERA__"
@@ -430,6 +431,10 @@ class Prefs private constructor(context: Context) {
     var hasCompletedTour: Boolean
         get() = sp.getBoolean(KEY_COMPLETED_TOUR, false)
         set(value) = sp.edit().putBoolean(KEY_COMPLETED_TOUR, value).apply()
+
+    var isWidgetsSectionEnabled: Boolean
+        get() = sp.getBoolean(KEY_ENABLE_WIDGETS_SECTION, true)
+        set(value) = sp.edit().putBoolean(KEY_ENABLE_WIDGETS_SECTION, value).apply()
 
     var widgetSwipeDirection: String
         get() = sp.getString(KEY_WIDGET_SWIPE_DIRECTION, WIDGET_SWIPE_RIGHT) ?: WIDGET_SWIPE_RIGHT

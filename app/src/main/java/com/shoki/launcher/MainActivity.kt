@@ -2023,7 +2023,10 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
     fun openWidgetsSection() {
         if (!prefs.isWidgetsSectionEnabled || binding.widgetsContainer.isVisible) return
 
-        widgetShelfController.renderWidgets()
+        widgetShelfController.onStart()
+        if (binding.widgetsListContainer.childCount == 0 && prefs.getHostedWidgets().isNotEmpty()) {
+            widgetShelfController.renderWidgets()
+        }
         binding.widgetsContainer.animate().cancel()
         binding.widgetsContainer.alpha = 0f
         binding.widgetsContainer.visibility = View.VISIBLE

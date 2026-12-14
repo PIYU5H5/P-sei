@@ -15,6 +15,7 @@ import android.os.Build
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
+import android.util.Log
 import android.util.SizeF
 import android.util.TypedValue
 import android.view.GestureDetector
@@ -68,7 +69,23 @@ class WidgetShelfController(
     }
 
     private val appWidgetManager: AppWidgetManager = AppWidgetManager.getInstance(activity)
-    private val appWidgetHost: AppWidgetHost = AppWidgetHost(activity, APPWIDGET_HOST_ID)
+    private val appWidgetHost: AppWidgetHost = object : AppWidgetHost(activity, APPWIDGET_HOST_ID) {
+        override fun onCreateView(
+            context: android.content.Context,
+            appWidgetId: Int,
+            appWidget: AppWidgetProviderInfo?
+        ): AppWidgetHostView {
+            return object : AppWidgetHostView(context) {
+                override fun updateAppWidget(remoteViews: RemoteViews?) {
+                    try {
+                        super.updateAppWidget(remoteViews)
+                    } catch (e: Exception) {
+                        Log.e("WidgetShelf", "Failed updating widget $appWidgetId (${appWidget?.provider})", e)
+                    }
+                }
+            }
+        }
+    }
 
     private var pendingAppWidgetId: Int = AppWidgetManager.INVALID_APPWIDGET_ID
     private var pendingProvider: AppWidgetProviderInfo? = null
@@ -415,10 +432,15 @@ class WidgetShelfController(
 
         val hostView: AppWidgetHostView? = try {
             appWidgetHost.createView(activity, item.appWidgetId, info).apply {
-                setAppWidget(item.appWidgetId, info)
-                updateWidgetHostSize(this, resolvedWidthDp, resolvedHeightDp)
+                val existingOpts = appWidgetManager.getAppWidgetOptions(item.appWidgetId)
+                val curMinW = existingOpts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0)
+                val curMinH = existingOpts.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT, 0)
+                if (curMinW != resolvedWidthDp || curMinH != resolvedHeightDp) {
+                    updateWidgetHostSize(this, resolvedWidthDp, resolvedHeightDp)
+                }
             }
         } catch (e: Exception) {
+            Log.e("WidgetShelf", "Failed creating widget view ${item.appWidgetId} (${info.provider})", e)
             null
         }
 

@@ -91,6 +91,8 @@ class Prefs private constructor(context: Context) {
         private const val KEY_WIDGET_SWIPE_DIRECTION = "pref_widget_swipe_direction"
         private const val KEY_HOSTED_WIDGETS = "pref_hosted_widgets_json"
         private const val KEY_ENABLE_WIDGETS_SECTION = "pref_enable_widgets_section"
+        private const val KEY_LAST_UPDATE_PROMPT_MS = "pref_last_update_prompt_ms"
+        private const val KEY_SKIPPED_UPDATE_VERSION = "pref_skipped_update_version"
 
         const val SPECIAL_SHORTCUT_PHONE = "__DEFAULT_PHONE__"
         const val SPECIAL_SHORTCUT_CAMERA = "__DEFAULT_CAMERA__"
@@ -431,6 +433,14 @@ class Prefs private constructor(context: Context) {
     var hasCompletedTour: Boolean
         get() = sp.getBoolean(KEY_COMPLETED_TOUR, false)
         set(value) = sp.edit().putBoolean(KEY_COMPLETED_TOUR, value).apply()
+
+    var lastUpdatePromptTimeMs: Long
+        get() = sp.getLong(KEY_LAST_UPDATE_PROMPT_MS, 0L)
+        set(value) = sp.edit().putLong(KEY_LAST_UPDATE_PROMPT_MS, value).apply()
+
+    var skippedUpdateVersionCode: Int
+        get() = sp.getInt(KEY_SKIPPED_UPDATE_VERSION, -1)
+        set(value) = sp.edit().putInt(KEY_SKIPPED_UPDATE_VERSION, value).apply()
 
     var isWidgetsSectionEnabled: Boolean
         get() = sp.getBoolean(KEY_ENABLE_WIDGETS_SECTION, true)

@@ -21,7 +21,7 @@ android {
         applicationId = "com.shoki.launcher"
         minSdk = 26
         targetSdk = 36
-        versionCode = 5
+        versionCode = 7
         versionName = "1.0.3"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -99,6 +99,9 @@ dependencies {
 
     // 4. Google Play Billing Library (8.0.0+ required by Google Play Store policy)
     implementation("com.android.billingclient:billing:8.0.0")
+
+    // 5. Google Play In-App Updates (uses Play Store Binder IPC; requires no INTERNET permission)
+    implementation("com.google.android.play:app-update-ktx:2.1.0")
 
     // NO Material Components library (com.google.android.material:material is intentionally omitted to stay sub-2MB)
     // NO Jetpack Compose

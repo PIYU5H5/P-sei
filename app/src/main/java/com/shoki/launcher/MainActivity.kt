@@ -83,6 +83,7 @@ import com.shoki.launcher.ui.AppLimitDialogHelper
 import com.shoki.launcher.ui.AppListAdapter
 import com.shoki.launcher.ui.GestureHandler
 import com.shoki.launcher.ui.HomeRoleHelper
+import com.shoki.launcher.ui.InAppUpdateHelper
 import com.shoki.launcher.ui.InsetsUtils
 import com.shoki.launcher.ui.ScreenUtils
 import com.shoki.launcher.ui.ThemeUtils
@@ -104,6 +105,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
         const val EXTRA_LOCKOUT_PACKAGE = "extra_lockout_package"
         const val EXTRA_LOCKOUT_USED_MINUTES = "extra_lockout_used_minutes"
         const val EXTRA_LOCKOUT_LIMIT_MINUTES = "extra_lockout_limit_minutes"
+        const val EXTRA_DEMO_UPDATE = "extra_demo_update"
 
         @Volatile
         var isForeground: Boolean = false
@@ -138,6 +140,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
     private val smoothInterpolator = FastOutSlowInInterpolator()
     private var gestureHandler: GestureHandler? = null
     private lateinit var widgetShelfController: WidgetShelfController
+    private var inAppUpdateHelper: InAppUpdateHelper? = null
 
     // UI state trackers to prevent unnecessary layout passes and IPC churn on gesture transitions
     private var lastAppliedSlotCount: Int = -1
@@ -288,6 +291,19 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
 
         setupInsets()
         setupWidgetsSection()
+        inAppUpdateHelper = InAppUpdateHelper(
+            activity = this,
+            prefs = prefs,
+            canShowDialog = {
+                isForeground &&
+                    !isFinishing &&
+                    !isDestroyed &&
+                    activeDialog?.isShowing != true &&
+                    !binding.drawerContainer.isVisible &&
+                    !binding.widgetsContainer.isVisible
+            },
+            onDialogChanged = { dialog -> activeDialog = dialog }
+        )
         setupHomeLayoutAutoFit()
         applyResponsiveHomeLayout()
         val bgColor = getThemeColor(R.attr.launcherBackground)
@@ -737,6 +753,7 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
                 renderScreenTimeGlance(force = forceScreenTime)
             }
             loadTodayCalendarEvents(force = forceCalendar)
+            inAppUpdateHelper?.checkForUpdates()
         }
         deferredResumeRunnable = runnable
         binding.rootLayout.postDelayed(runnable, 220L)
@@ -789,6 +806,13 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
     }
 
     private fun handleLockoutIntent(intent: Intent?) {
+        if (intent?.getBooleanExtra(EXTRA_DEMO_UPDATE, false) == true) {
+            intent.removeExtra(EXTRA_DEMO_UPDATE)
+            binding.rootLayout.post {
+                inAppUpdateHelper?.showDemoUpdateDialog()
+            }
+            return
+        }
         val blockedPkg = intent?.getStringExtra(EXTRA_LOCKOUT_PACKAGE) ?: return
         intent.removeExtra(EXTRA_LOCKOUT_PACKAGE)
         val usedMinutes = intent.getIntExtra(EXTRA_LOCKOUT_USED_MINUTES, 0)
@@ -1214,6 +1238,8 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
                 isInterceptingSwipe = false
                 dragMode = DragMode.NONE
                 recycleVelocityTracker()
+        inAppUpdateHelper?.onDestroy()
+        inAppUpdateHelper = null
                 velocityTracker = VelocityTracker.obtain().apply { addMovement(ev) }
                 handler.onTouch(binding.homeContainer, ev)
                 return super.dispatchTouchEvent(ev)
@@ -1282,6 +1308,8 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
                 val vx = velocityTracker?.xVelocity ?: 0f
                 val vy = velocityTracker?.yVelocity ?: 0f
                 recycleVelocityTracker()
+        inAppUpdateHelper?.onDestroy()
+        inAppUpdateHelper = null
 
                 when (dragMode) {
                     DragMode.OPEN_DRAWER -> {
@@ -1332,6 +1360,8 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
                 touchStartY = ev.y
                 dragMode = DragMode.NONE
                 recycleVelocityTracker()
+        inAppUpdateHelper?.onDestroy()
+        inAppUpdateHelper = null
                 velocityTracker = VelocityTracker.obtain().apply { addMovement(ev) }
                 return super.dispatchTouchEvent(ev)
             }
@@ -1367,6 +1397,8 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
                     velocityTracker?.computeCurrentVelocity(1000)
                     val vy = velocityTracker?.yVelocity ?: 0f
                     recycleVelocityTracker()
+        inAppUpdateHelper?.onDestroy()
+        inAppUpdateHelper = null
                     val rootH = binding.rootLayout.height.takeIf { it > 0 }?.toFloat()
                         ?: resources.displayMetrics.heightPixels.toFloat()
                     val shouldClose = ev.actionMasked == MotionEvent.ACTION_UP &&
@@ -1376,6 +1408,8 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
                     return true
                 }
                 recycleVelocityTracker()
+        inAppUpdateHelper?.onDestroy()
+        inAppUpdateHelper = null
                 return super.dispatchTouchEvent(ev)
             }
             else -> return super.dispatchTouchEvent(ev)
@@ -1393,6 +1427,8 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
                 touchStartY = ev.y
                 dragMode = DragMode.NONE
                 recycleVelocityTracker()
+        inAppUpdateHelper?.onDestroy()
+        inAppUpdateHelper = null
                 velocityTracker = VelocityTracker.obtain().apply { addMovement(ev) }
                 return super.dispatchTouchEvent(ev)
             }
@@ -1435,6 +1471,8 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
                     velocityTracker?.computeCurrentVelocity(1000)
                     val vx = velocityTracker?.xVelocity ?: 0f
                     recycleVelocityTracker()
+        inAppUpdateHelper?.onDestroy()
+        inAppUpdateHelper = null
                     val rootW = binding.rootLayout.width.takeIf { it > 0 }?.toFloat()
                         ?: resources.displayMetrics.widthPixels.toFloat()
                     val towardEdgeVel = vx * widgetSlideSign
@@ -1446,6 +1484,8 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
                     return true
                 }
                 recycleVelocityTracker()
+        inAppUpdateHelper?.onDestroy()
+        inAppUpdateHelper = null
                 return super.dispatchTouchEvent(ev)
             }
             else -> return super.dispatchTouchEvent(ev)
@@ -2405,6 +2445,8 @@ class MainActivity : AppCompatActivity(), AppRepository.OnAppsChangedListener {
     override fun onDestroy() {
         super.onDestroy()
         recycleVelocityTracker()
+        inAppUpdateHelper?.onDestroy()
+        inAppUpdateHelper = null
         deferredResumeRunnable?.let { binding.rootLayout.removeCallbacks(it) }
         deferredResumeRunnable = null
         activeDialog?.dismiss()

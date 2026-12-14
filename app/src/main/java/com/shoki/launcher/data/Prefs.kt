@@ -437,7 +437,8 @@ class Prefs private constructor(context: Context) {
 
     data class HostedWidgetItem(
         val appWidgetId: Int,
-        val heightMode: String = WIDGET_HEIGHT_MEDIUM
+        val widthDp: Int = -1,
+        val heightDp: Int = 0
     )
 
     fun getHostedWidgets(): List<HostedWidgetItem> {
@@ -449,8 +450,17 @@ class Prefs private constructor(context: Context) {
                 val obj = arr.optJSONObject(i) ?: continue
                 val id = obj.optInt("id", -1)
                 if (id < 0) continue
-                val height = obj.optString("height", WIDGET_HEIGHT_MEDIUM)
-                list.add(HostedWidgetItem(id, height))
+                val widthDp = obj.optInt("widthDp", -1)
+                val heightDp = if (obj.has("heightDp")) {
+                    obj.optInt("heightDp", 0)
+                } else {
+                    when (obj.optString("height", WIDGET_HEIGHT_MEDIUM)) {
+                        WIDGET_HEIGHT_SMALL -> 120
+                        WIDGET_HEIGHT_TALL -> 320
+                        else -> 0
+                    }
+                }
+                list.add(HostedWidgetItem(id, widthDp, heightDp))
             }
             list
         } catch (e: Exception) {
@@ -463,7 +473,8 @@ class Prefs private constructor(context: Context) {
         for (item in items) {
             val obj = JSONObject()
             obj.put("id", item.appWidgetId)
-            obj.put("height", item.heightMode)
+            obj.put("widthDp", item.widthDp)
+            obj.put("heightDp", item.heightDp)
             arr.put(obj)
         }
         sp.edit().putString(KEY_HOSTED_WIDGETS, arr.toString()).apply()
